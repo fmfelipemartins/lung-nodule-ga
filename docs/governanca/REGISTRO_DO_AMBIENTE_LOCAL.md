@@ -1,0 +1,179 @@
+# Registro do ambiente local — Lung Nodule GA
+
+**Projeto:** Lung Nodule GA — PPGCC/IFCE  
+**Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
+**Data das evidências:** 04/12/2026  
+**Revisão documental:** 0.1 — proposta para revisão do pesquisador  
+**Escopo:** Genesis 16 — configuração e validação inicial do ambiente local  
+**Referência:** [Roadmap, revisão 0.3](https://github.com/fmfelipemartins/lung-nodule-ga/blob/4e47f7892639a39b912a5ab333c44bdc3f69eeab/docs/governanca/ROADMAP_DO_PROJETO.md)
+
+## 1. Finalidade e limites
+
+Consolidar as evidências de configuração local apresentadas pelo pesquisador por meio das saídas do PowerShell nas etapas 16.1–16.5. O registro documenta a infraestrutura disponível e sua validação básica, não constitui uma especificação definitiva de dependências, um benchmark ou uma validação científica da aplicação. A atividade GEN-16 permanece pendente de formalização no roadmap e na matriz; esta proposta não altera recursos oficiais.
+
+As verificações descritas foram executadas pelo pesquisador em seu computador. A conferência consiste na análise das saídas fornecidas, não em acesso direto ou auditoria independente da máquina.
+
+## 2. Ambiente computacional identificado
+
+| Componente | Identificação observada |
+|---|---|
+| Sistema/plataforma reportada por `platform.platform()` | `Windows-10-10.0.26300-SP0` |
+| Arquitetura (`platform.machine()`) | `AMD64` |
+| Processador | Intel Core i3-1115G4 de 11ª geração @ 3.00 GHz |
+| Núcleos físicos / processadores lógicos | 2 / 4 |
+| Memória física reportada | 15,73 GiB (divisão por 1 GiB no PowerShell) |
+| Shell | PowerShell no VS Code; versão do PowerShell não registrada |
+| VS Code | 1.149.0, x64 |
+| Commit do VS Code | `fd90a6deb021003d28f232fd2199a70348aa3d28` |
+| Git | 2.56.0.windows.1 |
+| uv | 0.13.13 (`f213d1e48`, `x86_64-pc-windows-msvc`) |
+| Interpretador selecionado | CPython 3.11.18, x86-64, gerenciado pelo uv |
+| Interpretador alternativo disponível | Python 3.14.7 (não utilizado na venv do projeto) |
+
+A identificação retornada por `platform.platform()` foi preservada literalmente: não confirma por si só a edição comercial do Windows. A configuração de GPU, armazenamento e versão do PowerShell não foi investigada, pois não constitui requisito da validação inicial. Dados de identidade Git e caminhos absolutos com nome de usuário são omitidos deliberadamente; a configuração de identidade foi confirmada pelas saídas fornecidas.
+
+## 3. Repositório e integridade inicial
+
+- Repositório: <https://github.com/fmfelipemartins/lung-nodule-ga>.
+- Remote `origin` (fetch e push): `https://github.com/fmfelipemartins/lung-nodule-ga.git`.
+- Branch local: `main`.
+- HEAD local e `origin/main`, após `git fetch origin`: `4e47f7892639a39b912a5ab333c44bdc3f69eeab`.
+- Referência: [merge do PR #3](https://github.com/fmfelipemartins/lung-nodule-ga/pull/3), revisão 0.3 do roadmap.
+- Diretório de trabalho: limpo (`nothing to commit, working tree clean`).
+- Conteúdo inicial observado: `.git/`, `docs/`, `.gitignore`, `README.md`.
+- Acesso de leitura ao repositório privado confirmado por `git ls-remote`, `git clone` e `git fetch`. Não foi realizado teste de escrita/push local.
+- `git check-ignore -v -- .venv/Scripts/python.exe`: regra `.venv` na linha 155 de `.gitignore`.
+- `git ls-files -- .venv`: nenhuma saída; nenhum arquivo do ambiente virtual estava rastreado.
+
+O commit indicado corresponde ao estado observado na validação, não a uma promessa de que a `main` permanecerá nesse commit.
+
+## 4. Configuração do Python e isolamento
+
+Foi identificado inicialmente um CPython 3.11.18 registrado como `Astral/CPython3.11.18`, cujo executável pertencia à infraestrutura histórica `iris-ga-minimal-r64-validation`. O atalho `py -3.11` não encontrou esse runtime; o seletor completo funcionou. Para evitar dependência dessa infraestrutura, o uv foi instalado via WinGet e utilizado para provisionar uma nova instalação gerenciada do CPython 3.11.18, fora dos repositórios Iris e Lung Nodule.
+
+O interpretador base validado está no diretório gerenciado `uv/python`, sob `%APPDATA%`. O caminho relativo ao diretório gerenciado é `cpython-3.11.18-windows-x86_64-none/python.exe`. A venv foi criada com o módulo nativo `venv`, a partir desse executável. O aviso do uv sobre `.local/bin` fora do PATH não impediu as operações; foi utilizado o caminho explícito retornado por `uv python find --managed-python 3.11.18`, sem necessidade de alterar o PATH.
+
+Configuração observada:
+
+| Verificação | Evidência |
+|---|---|
+| Executável ativo | `<raiz-do-projeto>/.venv/Scripts/python.exe` |
+| `VIRTUAL_ENV` | `<raiz-do-projeto>/.venv` |
+| `sys.base_prefix` | instalação gerenciada independente pelo uv |
+| `sys.prefix != sys.base_prefix` | `True` |
+| `include-system-site-packages` em `pyvenv.cfg` | `false` |
+| Versão em `pyvenv.cfg` | `3.11.18` |
+| Ativação em novo terminal integrado | evidenciada pelo prompt `(.venv)`, executável e `VIRTUAL_ENV` |
+
+A venv depende do interpretador base gerenciado: não é um ambiente portável autossuficiente. A independência estabelecida é em relação à infraestrutura histórica da Iris, não em relação à instalação base do Python. O uso do uv para provisionamento não implica adoção de `uv.lock`, `uv init` ou definição do gerenciador de dependências científicas.
+
+## 5. Extensões do VS Code
+
+Inventário observado por `code --list-extensions --show-versions`:
+
+| Identificador | Versão |
+|---|---|
+| `ms-python.python` | 2026.10.0 |
+| `ms-python.vscode-pylance` | 2026.4.1 |
+| `ms-python.debugpy` | 2026.6.0 |
+| `ms-python.vscode-python-envs` | 1.46.0 |
+| `ms-toolsai.jupyter` | 2025.9.1 |
+| `ms-toolsai.jupyter-keymap` | 1.1.2 |
+| `ms-toolsai.jupyter-renderers` | 1.3.0 |
+| `ms-toolsai.vscode-jupyter-cell-tags` | 0.1.9 |
+| `ms-toolsai.vscode-jupyter-slideshow` | 0.1.6 |
+| `james-yu.latex-workshop` | 10.20.1 |
+
+A presença das extensões foi confirmada; não foram executados testes funcionais de depuração ou de kernels Jupyter. O diretório do terminal integrado corresponde à raiz de `lung-nodule-ga`.
+
+## 6. Inventário inicial de pacotes
+
+Saída de `python -m pip freeze --all`:
+
+```text
+pip==26.3
+setuptools==79.0.1
+```
+
+Saída de `python -m pip check`:
+
+```text
+No broken requirements found.
+```
+
+Não foram identificadas bibliotecas científicas de terceiros na listagem. Este inventário é uma fotografia do ambiente inicial, não um arquivo de dependências da aplicação. A especificação, instalação e validação das dependências de pesquisa serão tratadas na fundação de dados, bloco B1 da v0.1.0, mediante planejamento e revisão. Não confundir `pip check` com verificação de segurança ou compatibilidade de pacotes ainda não instalados.
+
+## 7. Validação integrada — etapa 16.5
+
+| Teste | Evidência fornecida | Resultado no escopo Genesis |
+|---|---|---|
+| Plataforma | `Windows-10-10.0.26300-SP0`, `AMD64`, `CPython` | Aprovado |
+| Biblioteca padrão | `import csv, ast, json, hashlib, pathlib, statistics, random, unittest`; saída `OK: biblioteca padrao` | Aprovado |
+| Dependências instaladas | `pip check`: `No broken requirements found.` | Aprovado |
+| Inventário | pip 26.3 e setuptools 79.0.1 | Aprovado |
+| Proteção Git | `.gitignore:155:.venv`; `git ls-files -- .venv` sem saída | Aprovado |
+| Comunicação com GitHub | `git fetch origin` sem erro reportado; HEAD local igual a `origin/main` | Aprovado |
+| Diretório de trabalho | limpo | Aprovado |
+| Hardware | i3-1115G4; 2 núcleos, 4 processadores lógicos, 15,73 GiB | Aprovado |
+
+Não houve execução de testes de código da aplicação, treinamento, geração sintética, experimentos ou avaliação de desempenho. A importação de módulos padrão não substitui testes automatizados da futura aplicação.
+
+## 8. Procedimento de reprodução e conferência
+
+O roteiro abaixo consolida os comandos utilizados. Para uma instalação futura, verificar previamente a existência do repositório e da venv; não sobrescrever ambientes válidos. Executar em PowerShell, na raiz correta do projeto. A instalação por WinGet depende de sua disponibilidade no computador. Não executar `uv init` nem instalar bibliotecas científicas por implicação.
+
+Provisionamento, se necessário:
+
+```powershell
+winget install --id=astral-sh.uv -e
+# Reabrir o terminal após instalar o uv.
+uv --version
+uv python install 3.11.18
+uv python find --managed-python 3.11.18
+```
+
+Clonagem, caso o repositório ainda não exista no local escolhido:
+
+```powershell
+git clone https://github.com/fmfelipemartins/lung-nodule-ga.git
+cd lung-nodule-ga
+```
+
+Criação do ambiente somente se `.venv` não existir (conferir antes o caminho retornado pelo uv):
+
+```powershell
+$pythonBase = uv python find --managed-python 3.11.18
+& $pythonBase --version
+& $pythonBase -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+```
+
+No VS Code, selecionar `.venv/Scripts/python.exe` com `Python: Select Interpreter`. Conferir a ativação em um novo terminal. A mudança de política de execução aplicada pelo comando acima tem escopo apenas do processo PowerShell atual.
+
+Comandos de conferência:
+
+```powershell
+python --version
+python -c "import sys; print(sys.executable); print(sys.base_prefix); print(sys.prefix != sys.base_prefix)"
+Get-Content .venv\pyvenv.cfg
+python -m pip check
+python -m pip freeze --all
+python -c "import csv, ast, json, hashlib, pathlib, statistics, random, unittest; print('OK: biblioteca padrao')"
+git check-ignore -v -- .venv/Scripts/python.exe
+git ls-files -- .venv
+git fetch origin
+git rev-parse HEAD
+git rev-parse origin/main
+git status
+```
+
+A sequência é um roteiro de reprodução da configuração, não uma reexecução independente em segunda máquina. Versões de ferramentas, disponibilidade de distribuições, pacotes de bootstrap e HEAD podem variar; registrar as diferenças e não presumir identidade de ambiente.
+
+## 9. Estado da Genesis e portão de encerramento
+
+As etapas 16.1 (auditoria), 16.2 (clone), 16.3 (workspace), 16.4 (venv) e 16.5 (validação integrada) atendem aos critérios operacionais definidos, conforme evidências fornecidas. A etapa 16.6 corresponde à consolidação e revisão deste documento; sua publicação ainda não foi autorizada. A etapa 16.7 requer auditoria final e regularização documental.
+
+Proposta de versionamento: `docs/governanca/REGISTRO_DO_AMBIENTE_LOCAL.md`, em branch dedicada, com Pull Request submetido à revisão; merge somente mediante autorização específica. Propor a revisão 0.4 do roadmap para formalizar GEN-16 e o encerramento da Genesis, após aprovação das evidências; reconciliar a matriz experimental e registrar o evento no diário de pesquisa após o merge autorizado. Conferir 16/16 atividades e o painel calculado em 100% antes de declarar encerramento oficial.
+
+Até a formalização, o estado oficial permanece 15/16 (93,75%). O percentual mede a configuração Genesis, não o progresso científico. Não implica conclusão de B1, aprovação acadêmica, implementação do motor evolutivo ou autorização de release v0.1.0. As questões P001–P010 e as propostas científicas mantêm seus estados. A auditoria complementar do legado Iris continua recomendada conforme roadmap 0.3, sem alteração do inventário Genesis.
