@@ -1,6 +1,6 @@
 # Reprodução do ambiente
 
-**Revisão 0.1 · 05/12/2026**
+**Revisão 0.2 · 05/12/2026 — minuta G-B1-08B.1; não integrada**
 
 ## 1. Objetivo e escopo
 
@@ -12,11 +12,13 @@ Use Git, uv **0.13.13** e CPython **3.11.18** gerenciado pelo uv. Execute os com
 
 ## 3. Obtenção do código e identidade
 
-Use a cópia autorizada pelo pesquisador. O commit-base local auditado é `273ba724924996dfee8d0cc014db45de82ca6d01`, e a infraestrutura de B1.4 a B1.7 foi preparada na árvore local de `feat/b1-ambiente`. O SHA do commit-base, sozinho, não identifica o conteúdo ainda presente apenas na árvore local. Confira branch, status e manifesto SHA-256 dos arquivos fornecidos:
+Use um checkout Git autorizado. A base histórica de B1.4–B1.7 foi `273ba724924996dfee8d0cc014db45de82ca6d01`. A infraestrutura refinada foi publicada no [candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634) e integrada no [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8); ambos possuem árvore `002c7b8e07deab4feab66aca4334c77f247486a5` (21 arquivos). Para reprodução dessa fotografia, use um desses SHAs em checkout próprio, sem alterar a árvore oficial. Revisões documentais futuras podem mudar a árvore; registre o SHA efetivo e não presuma igualdade. Confira branch, status, árvore, índice real e manifesto SHA-256 dos arquivos fornecidos:
 
 ```text
 git rev-parse HEAD
+git rev-parse "HEAD^{tree}"
 git status --short --branch
+git ls-files --cached
 uv --version
 ```
 
@@ -45,7 +47,7 @@ uv run --no-sync --no-python-downloads --offline python -B -m pytest tests/ --co
 uv run --no-sync --no-python-downloads --offline python -B -m pytest tests/ -v -p no:cacheprovider
 ```
 
-A suíte deve coletar 47 casos, sendo oito de ambiente e 39 de proteção. Os testes de ambiente verificam a versão, o isolamento, a origem do namespace e das dependências e os resultados de operações artificiais. Para inventário, use `uv pip list --offline` ou `importlib.metadata` pelo Python da venv. Para diagnósticos, confira `sys.executable`, `sys.prefix`, `sys.base_prefix`, `pyvenv.cfg`, `site.ENABLE_USER_SITE` e os atributos `__file__` e `__version__` dos módulos importados.
+A suíte deve coletar 47 casos, sendo oito de ambiente e 39 de proteção. Antes de executar TD39 (`test_tracked_paths_are_not_ignored`), confirme que existe um repositório Git válido na raiz e que o índice está preenchido com o conjunto de caminhos autorizado para o SHA escolhido. Uma cópia sem `.git` não reproduz o controle, e um índice vazio pode produzir aprovação vacuamente verdadeira. Para a baseline do PR #6 são 21 caminhos; em revisões posteriores confronte o manifesto da revisão, não um número fixo. Não prepare o índice oficial sem autorização. Em reprodução descartável autorizada, use inclusão seletiva dos caminhos do manifesto e verifique os blobs. TD39 avalia nomes do índice contra as regras da raiz, não conteúdo, histórico completo, segurança de acesso ou todos os formatos possíveis. Os testes de ambiente verificam a versão, o isolamento, a origem do namespace e das dependências e os resultados de operações artificiais. Para inventário, use `uv pip list --offline` ou `importlib.metadata` pelo Python da venv. Para diagnósticos, confira `sys.executable`, `sys.prefix`, `sys.base_prefix`, `pyvenv.cfg`, `site.ENABLE_USER_SITE` e os atributos `__file__` e `__version__` dos módulos importados.
 
 ## 6. Diretórios privados
 
@@ -84,10 +86,20 @@ R01 foi criada sem pacotes de bootstrap. R02 recebeu do Python base pip 26.3 e s
 
 Os documentos foram consolidados após as duas execuções integrais. A validação final do índice e do manifesto documental foi separada da execução da suíte completa.
 
-O workflow de CI foi revisado estaticamente. A execução remota permanece pendente e requer autorização própria. As verificações tratam da infraestrutura e não constituem evidência científica nem demonstram disponibilidade de cache em outra máquina.
+O workflow inicial de B1.6 foi refinado em B1.8.2a com checksums explícitos do uv 0.13.13 para Windows x86-64 e Linux x86-64 GNU, `require-checksums: true`, preservando os demais controles. [Workflow integrado](https://github.com/fmfelipemartins/lung-nodule-ga/blob/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8/.github/workflows/ci.yml), blob `907c9543232505027602ff6611138d474ce6282a`.
+
+| CI remota (primeira tentativa) | Distribuições externas do lock | Testes | Tempo pytest |
+|---|---:|---:|---:|
+| [Windows 2025](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304/job/145654708204) | 10 | 47/47 | 4,65 s |
+| [Ubuntu 24.04](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304/job/145654708440) | 9 | 47/47 | 1,10 s |
+
+A [CI](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304) foi concluída com sucesso no candidato `8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634`, com CPython 3.11.18 e uv 0.13.13. Os logs confirmaram os checksums explícitos recebidos e instalação bem-sucedida; não houve recálculo independente dos arquivos compactados baixados. O merge possui árvore idêntica. A diferença de plataforma é coerente com colorama; não equivale a contagem total da venv original. RC01 reportou sincronização fast-forward e 47/47 em 10,54 s, TD39 sobre índice real e venv preservada. O [registro de implementação](governanca/REGISTRO_DE_IMPLEMENTACAO_B1.md) consolida as evidências.
+
+A reprodução offline R01/R02 demonstrou disponibilidade do cache então existente, não cache frio ou qualquer outra máquina offline. A CI demonstrou reconstrução autorizada com downloads em dois runners específicos, não toda combinação de plataforma, arquitetura ou dependências futuras. N1–N4 têm evidências tecnológicas nos escopos registrados; N5 (reprodução científica) não executado. As verificações não constituem evidência científica, benchmark, certificação de segurança ou autorização de acesso ao dataset. B1 permanece em reconciliação até G-B1-09.
 
 ## 10. Histórico
 
 | Revisão | Data | Registro |
 |---|---|---|
-| 0.1 | 05/12/2026 | Procedimento inicial e evidências locais de reprodução da infraestrutura. |
+| 0.1 | 05/12/2026 | Procedimento inicial e evidências locais; integrado no PR #6. |
+| 0.2 | 05/12/2026 | Minuta de reconciliação: SHA integrado, CI remota, RC01 e exigência de índice preenchido. |

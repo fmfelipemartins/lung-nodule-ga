@@ -2,8 +2,8 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão proposta:** 04/12/2026 · 0.5 — candidata revisada tecnicamente em ACL8.2; aceite e formalização pendentes  
-**Base canônica do destino:** [commit `5732b51`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/5732b518b1325a3800b60db8b63303c33205bcaa); [revisão 0.4](https://github.com/fmfelipemartins/lung-nodule-ga/blob/5732b518b1325a3800b60db8b63303c33205bcaa/docs/governanca/ROADMAP_DO_PROJETO.md), blob `6afca89715c23c5da343051aacb42954f160f6f0`.  
+**Revisão proposta:** 05/12/2026 · 0.6 — minuta de reconciliação G-B1-08B.1; não integrada  
+**Base canônica desta minuta:** [merge do PR #6](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8); [revisão 0.5](https://github.com/fmfelipemartins/lung-nodule-ga/blob/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8/docs/governanca/ROADMAP_DO_PROJETO.md), blob `db3418d453550d96391d8aa09635f3f7724f7a7c`.  
 **Origem do legado:** [recorte original `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884); [release científica v1.0.0 `50b1b6b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/50b1b6b0c8775d626428bf16030e511c1e554ed6); [estado editorial/engenharia NC13 `9c2757b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/9c2757b061e06fcc9c0156a3f09bb97cb15fcd24).
 
 ## 1. Finalidade e estado
@@ -12,9 +12,9 @@ Plano incremental, sem cronograma de datas ou releases prometidas. As versões e
 
 Recursos oficiais: [GitHub](https://github.com/fmfelipemartins/lung-nodule-ga) | [Drive](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) | [Matriz](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit).
 
-**Estado de referência verificado na ACL8.1 e reconfirmado documentalmente na ACL8.2:** Genesis encerrada em 04/12/2026, 16/16 atividades e 100% calculado. ACL1–ACL7 concluídas no escopo documental; ACL8.1 produziu as minutas; revisão cruzada técnica ACL8.2 realizada, com correções documentadas. O aceite explícito do pesquisador (parte da ACL8.2) e ACL8.3 permanecem pendentes. B1–B8 e F1–F7 permanecem propostas, P001–P010 pendentes; zero experimentos, execuções, resultados válidos, evoluções concluídas e sínteses formalizadas na matriz. Nenhum motor evolutivo ou dataset expandido implementado pela ACL.
+**Estado factual em 05/12/2026:** Genesis encerrada em 04/12/2026 (16/16); ACL encerrada documentalmente (24/24), conforme [PR #5](https://github.com/fmfelipemartins/lung-nodule-ga/pull/5), [parecer ACL](https://drive.google.com/file/d/1R89fxoDry_yERCLWInsPTJPWnRLlgKAa/view) e [LNG-EVT0010](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A13:L13). O PR #5 foi ratificado posteriormente à integração, conforme o diário. B1.1–B1.7 estão concluídas (7/8 em B1); B1.8 está em execução (6/8), com infraestrutura integrada pelo [PR #6](https://github.com/fmfelipemartins/lung-nodule-ga/pull/6), CI Windows/Linux aprovada e RC01 aceita. **B1 ainda não está formalmente encerrada.** B2–B8 e F1–F7 permanecem propostas, DC006–DC015 propostas e P001–P010 pendentes. Nenhum experimento, execução científica, resultado válido, evolução ou síntese foi registrado como resultado de B1. O painel oficial ainda refletia o encerramento ACL na última leitura; a reconciliação da matriz depende de G-B1-08D. A v0.1.0 permanece proposta, sem release.
 
-**Estado-alvo desta revisão:** após ACL8.2/ACL8.3 e conferência final, registrar a ACL encerrada documentalmente em 24/24, com parecer, evidências, ressalvas e vínculos efetivos. A revisão 0.5 não é versão de aplicação. O texto de estado-alvo não pode ser tratado como confirmação de aprovação, publicação ou reconciliação ainda não ocorridas. Não acrescentar atividade à Genesis nem computar a ACL no progresso científico. A v0.1.0 continua proposta.
+**Progresso operacional:** Genesis 16/16 (100%); ACL 24/24 (100%); B1 7/8 (87,5%); B1.8 6/8 (75%); reconciliação RC01–RC06 1/6 (16,67%) no início de G-B1-08B.1. Fundação de dados 0/8 até aceite formal de B1; fases científicas 0/7. Não confundir denominadores. Esta minuta registra fatos anteriores e o estado na elaboração, sem antecipar aceite, publicação documental, custódia, reconciliação externa ou encerramento. Consultar [Registro de implementação de B1](REGISTRO_DE_IMPLEMENTACAO_B1.md).
 
 ## 2. Genesis — infraestrutura e migração (encerrada)
 
@@ -151,13 +151,13 @@ Revisão 0.3 exigia aceite, publicação em branch/PR, merge autorizado, atualiz
 - Reprodutibilidade: dataset/hash, split, commits, ambiente, seeds, parâmetros, orçamento e artefatos; não misturar plataformas sem análise. Integridade não equivale a validade científica.
 - Antes de cada marco, consultar [decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md), [contexto](CONTEXTO_CIENTIFICO_DO_PROJETO.md), [índice](REFERENCIAS_OFICIAIS_DO_PROJETO.md), [matriz de transferência](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) e [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md).
 
-A revisão não altera DC006–DC015, P001–P010 ou o status das etapas B/F. Revisões do contexto, índice e registro de decisões requerem justificativa e aprovação separadas. Nenhum registro de experimento fictício deve ser criado para representar a ACL.
+A revisão registra exclusivamente o avanço tecnológico de B1, sem alterar DC006–DC015, P001–P010 ou as propostas B2–B8/F1–F7. Revisões do contexto, índice e registro de decisões requerem justificativa e aprovação específica. Nenhum registro de experimento fictício deve representar a ACL ou B1.
 
-## 7. Auditoria complementar e próxima ação
+## 7. Auditoria complementar — encerrada
 
 A ACL é uma trilha documental entre Genesis e fundação de dados, não uma 17ª atividade Genesis. Seu próprio denominador é 24 subatividades, distinto de progresso científico. A cobertura científica encerra-se na v1.0.0; NC13 é referência tecnológica/editorial. A ACL não reexecuta ciência Iris e não valida portabilidade.
 
-| Etapa | Subatividades | Estado na minuta 0.5 |
+| Etapa | Subatividades | Estado reconciliado na minuta 0.6 |
 |---|---:|---|
 | ACL1 — Inventário e autenticidade | 3 | Concluídas no escopo documental |
 | ACL2 — Reconstrução histórica | 3 | Concluídas |
@@ -167,14 +167,31 @@ A ACL é uma trilha documental entre Genesis e fundação de dados, não uma 17�
 | ACL6 — Auditoria tecnológica | 3 | Concluídas |
 | ACL7 — Transferibilidade | 3 | Concluídas |
 | ACL8.1 — Minutas | 1 | Elaboradas; aceitas para continuidade |
-| ACL8.2 — Revisão cruzada e aceite | 1 | Revisão técnica realizada; aceite explícito pendente |
-| ACL8.3 — Publicação autorizada, reconciliação e auditoria | 1 | Pendente |
+| ACL8.2 — Revisão cruzada e aceite | 1 | Concluída e aceita |
+| ACL8.3 — Publicação, reconciliação e auditoria | 1 | Concluída; integração ratificada |
 
-Estado no fechamento desta minuta ACL8.2: **22/24 (91,67%)** subatividades integralmente concluídas; revisão técnica da 23ª realizada, mas o aceite explícito ainda não foi registrado. Após aceite, 23/24 (95,83%); somente após ACL8.3, 24/24 (100%). O diário administrativo poderá registrar a conclusão efetiva e seus vínculos sem alterar retrospectivamente esta fotografia documental; não preencher fatos futuros. O [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md) define a entrega e seus limites. A publicação das seis minutas deve ser precedida de revisão cruzada e aceite; registrar aprovação e autorização específicas, confirmar base, branch dedicada, diff de seis documentos, hashes e PR; merge somente autorizado. Após integração, reconciliar matriz/diário com evento real e metadados do painel, mantendo os 41 IDs iniciais, as fórmulas e o denominador Genesis. Conferir readback de GitHub/planilha, custódia privada e estado de todos os B/F/P, sem criar resultados científicos. Reconciliar as cópias do projeto ChatGPT e o checkout local quando autorizado; não presumir sincronização. Registrar data, PR/commit e evidências efetivas em versão final do parecer ou registro administrativo correspondente, sem preencher marcadores com fatos futuros.
+A fotografia de ACL8.2 (22/24; 23/24 após aceite) está preservada na [revisão 0.5](https://github.com/fmfelipemartins/lung-nodule-ga/blob/273ba724924996dfee8d0cc014db45de82ca6d01/docs/governanca/ROADMAP_DO_PROJETO.md). O [PR #5](https://github.com/fmfelipemartins/lung-nodule-ga/pull/5), [merge `273ba72`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/273ba724924996dfee8d0cc014db45de82ca6d01), foi integrado em 04/12/2026 às 21h55min12s (Fortaleza) e ratificado posteriormente, conforme LNG-EVT0009. A auditoria final ACL8.3.7 registrou 24/24 no [LNG-EVT0010](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A13:L13) e no [parecer final](https://drive.google.com/file/d/1R89fxoDry_yERCLWInsPTJPWnRLlgKAa/view). O [acervo privado ACL](https://drive.google.com/drive/folders/1aLwse40Ect4x6YAqatqp7NdMCcZ7zABt) é distinto de B1. Limites e ressalvas do [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md) permanecem. CI original Iris, NBFormat histórico, NC01 sem recibo individual, inspeção visual NC13, infográficos e direitos mantêm sua trilha; não há nova validação de ciência Iris.
 
-**Próxima ação após o encerramento efetivo da ACL8.3:** deliberar o escopo e iniciar B1 da fundação de dados, reaproveitando GEN-16. Se a revisão exigir ajustes, corrigir as minutas antes de publicar. A CI original Iris, NBFormat histórico, NC01 sem recibo individual, inspeção visual NC13, sincronização, infográficos e direitos ficam em trilha própria; não bloqueiam automaticamente B1, mas permissões e lacunas de origem aplicáveis à base devem ser resolvidas antes das operações pertinentes. Nenhum motor evolutivo deve ser implementado na fundação de dados.
+## 8. B1 — Ambiente: implementação e integração
 
-## 8. Histórico de revisões
+| Atividade | Estado nesta minuta | Evidência |
+|---|---|---|
+| B1.1 | Concluída | ENT-B1-01, sincronização inicial |
+| B1.2 | Concluída | ENT-B1-02, 18 referências e manifesto |
+| B1.3 | Concluída | ENT-B1-03, especificação aprovada |
+| B1.4 | Concluída | ENT-B1-04, ambiente e lock |
+| B1.5 | Concluída | ENT-B1-05, política PP01–PP10 e estrutura |
+| B1.6 | Concluída | ENT-B1-06, 47 testes, workflow inicial |
+| B1.7 | Concluída | ENT-B1-07, README, guia, R01/R02 |
+| B1.8 | Em execução (6/8) | PR #6, CI e RC01; RC02–RC06 e encerramento pendentes |
+
+Infraestrutura: CPython 3.11.18, uv 0.13.13, pandas direto, NumPy transitivo, pytest no grupo dev, lock por plataforma; 47 casos (8 ambiente + 39 proteção). O [commit candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634) foi avaliado na [CI](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304) com 47/47 em Windows 2025 e 47/47 em Ubuntu 24.04. O [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8) tem os mesmos 21 blobs e árvore `002c7b8e07deab4feab66aca4334c77f247486a5`. RC01 reportou main local sincronizada, árvore limpa, 47/47 em 10,54 s e venv preservada; auditoria e aceite G-B1-08A concluídos. As evidências detalhadas e seus limites estão no [Registro de implementação de B1](REGISTRO_DE_IMPLEMENTACAO_B1.md) e no [guia](../REPRODUCAO_DO_AMBIENTE.md).
+
+**Portões:** G-B1-01–07 cumpridos no escopo registrado; G-B1-08A concluído; G-B1-08B.1 autorizado para minutas e evidências, sem publicação. G-B1-08B.2 (publicação documental), G-B1-08C (merge documental), G-B1-08D (reconciliação ChatGPT/Drive/matriz) e G-B1-09 (encerramento) permanecem fechados na elaboração. RC01 aceita; RC02 e RC03 em elaboração; RC04–RC06 pendentes. Não declarar B1 concluída, modificar critérios, registrar resultados científicos, iniciar B2 ou liberar dados sem portão pertinente.
+
+**Próxima ação:** revisar as seis minutas e o acervo de B1, deliberar G-B1-08B.2, auditar o PR documental e a CI antes de G-B1-08C, reconciliar referências e matriz em G-B1-08D, e somente então deliberar G-B1-09. Após encerramento, B2 — Proveniência poderá ser planejado mediante autorização própria. Preservar os 41 IDs da matriz, seus denominadores e as propostas/pendências; não criar linhas de experimentos para operações de infraestrutura.
+
+## 9. Histórico de revisões
 
 | Revisão | Data | Escopo | Evidência / status |
 |---|---|---|---|
@@ -182,6 +199,7 @@ Estado no fechamento desta minuta ACL8.2: **22/24 (91,67%)** subatividades integ
 | 0.2 | 04/12/2026 | Estado Genesis e próximos passos | PR #2, `df4fc6f` |
 | 0.3 | 04/12/2026 | GEN-15 e arquitetura da matriz | PR #3, `4e47f78`, LNG-EVT0007 |
 | 0.4 | 04/12/2026 | GEN-16 e encerramento-alvo | PR #4, `5732b51`, reconciliação LNG-EVT0008 |
-| 0.5 | 04/12/2026 | Encerramento real Genesis, ACL, portão de formalização e próxima ação B1 | Minuta ACL8.1 revisada tecnicamente em ACL8.2; não publicada; aceite e ACL8.3 pendentes |
+| 0.5 | 04/12/2026 | Fotografia Genesis e ACL8.2; estado-alvo ACL | PR #5 integrado; encerramento posterior registrado em LNG-EVT0010. Redação histórica preservada no Git. |
+| 0.6 | 05/12/2026 | Estado B1, integração e reconciliação | Minuta G-B1-08B.1; sem publicação nesta elaboração. |
 
-A revisão 0.5 consolida editorialmente a 0.4, preservada integralmente no Git. Não houve alterações externas nesta elaboração.
+As revisões anteriores permanecem preservadas integralmente no Git. Esta revisão é uma minuta, não uma nova versão da aplicação. Nenhum registro oficial foi alterado nesta elaboração.
