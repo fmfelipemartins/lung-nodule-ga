@@ -1,0 +1,14 @@
+{
+  "scope": "artificial",
+  "real_data_authorized": false,
+  "seed": 123,
+  "partition_weights": [
+    2,
+    1,
+    1
+  ],
+  "strategy": "SG01-sha256-v0.1",
+  "group_by": "Patient ID",
+  "max_samples": 200000,
+  "config_version": "0.1-candidate"
+}
