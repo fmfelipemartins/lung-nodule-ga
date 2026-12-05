@@ -2,92 +2,78 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 04/12/2026 · 0.4 — proposta para aprovação  
-**Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)  
-**Base desta revisão:** [Lung Nodule GA, commit `4e47f78`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/4e47f7892639a39b912a5ab333c44bdc3f69eeab)
+**Revisão proposta:** 04/12/2026 · 0.5 — candidata revisada tecnicamente em ACL8.2; aceite e formalização pendentes  
+**Base canônica do destino:** [commit `5732b51`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/5732b518b1325a3800b60db8b63303c33205bcaa); [revisão 0.4](https://github.com/fmfelipemartins/lung-nodule-ga/blob/5732b518b1325a3800b60db8b63303c33205bcaa/docs/governanca/ROADMAP_DO_PROJETO.md), blob `6afca89715c23c5da343051aacb42954f160f6f0`.  
+**Origem do legado:** [recorte original `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884); [release científica v1.0.0 `50b1b6b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/50b1b6b0c8775d626428bf16030e511c1e554ed6); [estado editorial/engenharia NC13 `9c2757b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/9c2757b061e06fcc9c0156a3f09bb97cb15fcd24).
 
 ## 1. Finalidade e estado
 
-Plano incremental, sem cronograma de datas ou releases prometidas. As versões e etapas futuras são propostas sujeitas a revisão científica. Não confundir tarefas de engenharia com experimentos de pesquisa. Nenhum ID histórico da Iris será reutilizado automaticamente no Lung Nodule. E01–E08 e E09 condicional pertencem ao recorte de legado originalmente transferido; os registros posteriores da Iris requerem auditoria complementar (seção 7). A convenção própria `LNG-E###` integra a arquitetura aprovada da matriz; nenhum experimento foi cadastrado.
+Plano incremental, sem cronograma de datas ou releases prometidas. As versões e etapas futuras são propostas sujeitas a revisão científica. Não confundir tarefas de engenharia com experimentos de pesquisa. Nenhum ID histórico da Iris será reutilizado automaticamente no Lung Nodule. E01–E08 são antecedentes, AV-01/02, E10/E11/E14 são estudos posteriores concluídos na Iris, E09 adiado e E12/E13 dispensados. NC13 é consolidação tecnológica/editorial, não nova ciência. A convenção própria `LNG-E###` integra a arquitetura aprovada da matriz; nenhum experimento Lung Nodule foi cadastrado.
 
 Recursos oficiais: [GitHub](https://github.com/fmfelipemartins/lung-nodule-ga) | [Drive](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) | [Matriz](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit).
 
-**Estado vigente (04/12/2026):** Genesis com 15 de 16 atividades formalizadas (93,75%). A documentação inicial foi integrada pelo PR #1; as revisões 0.2 e 0.3, pelos PRs #2 e #3. GEN-15 foi reconciliada na matriz após o merge autorizado do PR #3. GEN-16 possui configuração local e validação básica concluídas no escopo técnico, com o registro de evidências aprovado pelo pesquisador em 04/12/2026; permanece pendente de formalização administrativa. A leitura da matriz nesta revisão confirmou GEN-15 `Concluída`, GEN-16 `Pendente` e 15/16 (93,75%).
+**Estado de referência verificado na ACL8.1 e reconfirmado documentalmente na ACL8.2:** Genesis encerrada em 04/12/2026, 16/16 atividades e 100% calculado. ACL1–ACL7 concluídas no escopo documental; ACL8.1 produziu as minutas; revisão cruzada técnica ACL8.2 realizada, com correções documentadas. O aceite explícito do pesquisador (parte da ACL8.2) e ACL8.3 permanecem pendentes. B1–B8 e F1–F7 permanecem propostas, P001–P010 pendentes; zero experimentos, execuções, resultados válidos, evoluções concluídas e sínteses formalizadas na matriz. Nenhum motor evolutivo ou dataset expandido implementado pela ACL.
 
-**Estado-alvo da revisão 0.4:** Genesis encerrada, com 16 de 16 atividades concluídas (100%). O [registro do ambiente local](REGISTRO_DO_AMBIENTE_LOCAL.md) (novo documento proposto para integração conjunta) consolida as evidências de GEN-16, incluindo as limitações da validação. O aceite desse registro pelo pesquisador não equivale à autorização de publicar ou mesclar documentos.
+**Estado-alvo desta revisão:** após ACL8.2/ACL8.3 e conferência final, registrar a ACL encerrada documentalmente em 24/24, com parecer, evidências, ressalvas e vínculos efetivos. A revisão 0.5 não é versão de aplicação. O texto de estado-alvo não pode ser tratado como confirmação de aprovação, publicação ou reconciliação ainda não ocorridas. Não acrescentar atividade à Genesis nem computar a ACL no progresso científico. A v0.1.0 continua proposta.
 
-**Regra de vigência:** o estado-alvo depende da aprovação desta revisão, da integração autorizada dos dois documentos à `main`, da reconciliação da matriz e da conferência final conforme a seção 2.4. Até esse portão, não declarar o encerramento oficial da Genesis. O denominador permanece 16; o percentual refere-se exclusivamente à configuração Genesis, não ao progresso científico. A `v0.1.0` permanece proposta, sem implementação ou release declarada nesta revisão.
-
-## 2. Genesis — infraestrutura e migração
+## 2. Genesis — infraestrutura e migração (encerrada)
 
 ### 2.1. Diretrizes estabelecidas
 
 - Dataset principal: `lung_nodule_image_metadata.csv` (DC001).
 - Uma anotação por amostra, sem consenso; expansão simultânea das listas, preservando rastreabilidade e dependências por paciente/nódulo (DC002). A correspondência semântica das posições ainda deve ser confirmada.
 
-Essas duas diretrizes são pressupostos da fase e não atividades adicionais no cálculo de progresso. Consultar o [registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md) para distinguir decisões definidas de propostas.
+As diretrizes são pressupostos da fase, não atividades adicionais. Consultar o [registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md) para distinguir decisões definidas de propostas.
 
 ### 2.2. Inventário de atividades
 
-| Nº | Atividade | Estado-alvo da revisão 0.4 | Evidência/portão |
+| Nº | Atividade | Estado verificado | Evidência/portão |
 |---:|---|---|---|
 | 01 | Criar repositório GitHub | Concluída | Repositório privado, `main`, acesso confirmado |
 | 02 | Criar projeto ChatGPT | Concluída | Projeto ativo; comunicação do pesquisador |
 | 03 | Criar pasta oficial no Google Drive | Concluída | Pasta localizada por ID e acesso confirmado |
 | 04 | Criar matriz experimental | Concluída | Planilha localizada por ID; pertencimento à pasta confirmado |
-| 05 | Verificar integrações | Concluída | Leitura do GitHub, da pasta Drive e da matriz realizada; não implica sincronização automática |
+| 05 | Verificar integrações | Concluída | Leitura de GitHub, Drive e matriz; não implica sincronização automática |
 | 06 | Inserir os oito arquivos originais | Concluída | CSV, dois relatórios de 2024 e cinco referências disponíveis no ChatGPT |
 | 07 | Elaborar quatro documentos de legado | Concluída | Documentos em `docs/legado/` no commit de referência |
 | 08 | Elaborar quatro documentos de governança | Concluída | Documentos em `docs/governanca/` no commit de referência |
-| 09 | Consolidar referências online | Concluída | Índice mestre publicado; não equivale à revisão integral de todas as fontes |
+| 09 | Consolidar referências online | Concluída | Índice mestre publicado; não equivale a revisão integral das fontes |
 | 10 | Publicar documentação inicial | Concluída | Oito Markdown submetidos no PR #1 |
-| 11 | Auditar integridade documental | Concluída | Auditoria dos oito blobs registrada no PR #1; seis cópias anexadas novamente comparadas aos blobs canônicos |
-| 12 | Integrar Pull Request #1 | Concluída | Merge confirmado em 04/12/2026, às 18h23 (Fortaleza), commit `eebdaa5` |
-| 13 | Inserir seis documentos selecionados no ChatGPT | Concluída | Quatro de legado, referências e contexto; total de 14 arquivos de referência |
-| 14 | Aplicar instruções personalizadas | Concluída | Instruções disponíveis no projeto; aplicação confirmada pelo pesquisador |
-| 15 | Estruturar matriz experimental | Concluída | Arquitetura de 13 abas aprovada; conferência técnica em [LNG-EVT0006](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A9:L9); PR #3 integrado e reconciliação em [LNG-EVT0007](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A10:L10), conforme seção 5.4 |
-| 16 | Configurar ambiente local no VS Code | Concluída após formalização | Clone, VS Code, Git, CPython 3.11.18 independente, `.venv` isolada e validação integrada; [registro do ambiente local](REGISTRO_DO_AMBIENTE_LOCAL.md) aprovado pelo pesquisador; portão de encerramento na seção 2.4 |
+| 11 | Auditar integridade documental | Concluída | Auditoria dos oito blobs no PR #1; seis cópias anexadas comparadas aos blobs canônicos |
+| 12 | Integrar Pull Request #1 | Concluída | Merge 04/12/2026, 18h23 (Fortaleza), `eebdaa5` |
+| 13 | Inserir seis documentos selecionados no ChatGPT | Concluída | Quatro de legado, referências e contexto; 14 arquivos de referência à época |
+| 14 | Aplicar instruções personalizadas | Concluída | Instruções disponíveis; aplicação confirmada pelo pesquisador |
+| 15 | Estruturar matriz experimental | Concluída | Arquitetura de 13 abas aprovada; [LNG-EVT0006](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A9:L9); PR #3 e [LNG-EVT0007](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A10:L10) |
+| 16 | Configurar ambiente local no VS Code | Concluída | Clone, VS Code, Git, CPython 3.11.18 independente, `.venv` isolada; [registro local](REGISTRO_DO_AMBIENTE_LOCAL.md); PR #4 e [LNG-EVT0008](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A11:M11) |
 
-**Progresso Genesis após formalização e reconciliação:** 16/16 (100%); nenhuma atividade Genesis pendente. Até a conclusão do portão da seção 2.4, o estado oficial permanece 15/16 (93,75%), com GEN-16 pendente de formalização.
+**Progresso Genesis: 16/16 (100%).** Nenhuma atividade Genesis pendente; denominador fixo. O encerramento não certifica os dados, não aprova propostas científicas, não conclui B1 e não autoriza release.
 
 ### 2.3. Evidências e limites da validação
 
-- [PR #1](https://github.com/fmfelipemartins/lung-nodule-ga/pull/1): integrado, oito arquivos Markdown; [merge commit](https://github.com/fmfelipemartins/lung-nodule-ga/commit/eebdaa56a7d0ce6447fce317b28fdeb9653db55e) referência histórica da revisão 0.2.
-- [PR #2](https://github.com/fmfelipemartins/lung-nodule-ga/pull/2): integrado em 04/12/2026 às 19h25min46s (Fortaleza); [merge commit `df4fc6f`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/df4fc6f2303b45e44f46c1c6ad6981e5d927a1a6) referência histórica da revisão 0.2; blob da revisão 0.2 `2c49f0fb0e0f5776f64e26f6a279526f4176938d`.
-- [PR #3](https://github.com/fmfelipemartins/lung-nodule-ga/pull/3): integrado em 04/12/2026 às 19h45min58s (Fortaleza); [merge commit `4e47f78`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/4e47f7892639a39b912a5ab333c44bdc3f69eeab), base desta revisão e HEAD local/remoto observado na validação de GEN-16; blob da revisão 0.3 `76f5b4c3c7c46631c2608956d2d1bb979369a2f3`.
-- Seis documentos Markdown disponíveis no ChatGPT apresentam hashes Git idênticos aos respectivos blobs canônicos do commit de referência. A auditoria anterior dos oito documentos publicados está registrada no PR #1. O roadmap e o registro de decisões permanecem canônicos no GitHub.
-- CSV bruto: SHA-256 `742f927821230fced1459ed19795ed38da093e9d8c921c58a8de606dcc37c7dc`, 1.440.812 bytes, 2.625 registros, 17 colunas, 875 pacientes, 13 colunas de listas com comprimentos compatíveis por registro e 6.789 anotações esperadas antes da curadoria. Não foi gravado dataset expandido nesta revisão.
-- Matriz experimental: a aba original `Página1` foi verificada como vazia antes da implementação. A arquitetura aprovada de 13 abas foi implantada no mesmo arquivo, com localidade `pt_BR` e fuso `America/Fortaleza`. Evidências, registros, limites e portão de formalização na seção 5.
-- Ambiente local: configuração e validação básica realizadas em 04/12/2026 pelo pesquisador, com evidências de terminal consolidadas no [registro do ambiente local](REGISTRO_DO_AMBIENTE_LOCAL.md), revisão 0.1 aprovada nesta conversa. Identificados VS Code 1.149.0, Git 2.56.0.windows.1, uv 0.13.13, CPython 3.11.18, pip 26.3 e setuptools 79.0.1. Plataforma reportada `Windows-10-10.0.26300-SP0`, AMD64; Intel Core i3-1115G4, 2 núcleos/4 processadores lógicos, 15,73 GiB de memória física reportada. O identificador de plataforma não confirma a edição comercial do Windows.
-- Validação local: interpretador base gerenciado pelo uv fora da infraestrutura histórica Iris; `.venv` própria, `include-system-site-packages = false`, executável e `VIRTUAL_ENV` verificados no terminal integrado; importação de módulos padrão bem-sucedida; `pip check` sem dependências quebradas; nenhum arquivo `.venv` rastreado; acesso de leitura ao GitHub confirmado, `git fetch origin`, HEAD e `origin/main` iguais a `4e47f7892639a39b912a5ab333c44bdc3f69eeab` e diretório de trabalho limpo na conferência. O registro descreve a configuração inicial, não a especificação de dependências científicas.
-- Limites locais: análise das saídas fornecidas, sem acesso direto ou auditoria independente do computador; sem teste de escrita/push local, de kernel Jupyter, de depuração, de código da aplicação, benchmark ou execução científica. O uv foi utilizado para provisionar o interpretador; a adoção de gerenciador de dependências do projeto permanece por definir em B1.
+- [PR #1](https://github.com/fmfelipemartins/lung-nodule-ga/pull/1): integrado, oito Markdown; [merge `eebdaa5`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/eebdaa56a7d0ce6447fce317b28fdeb9653db55e).
+- [PR #2](https://github.com/fmfelipemartins/lung-nodule-ga/pull/2): integrado em 04/12/2026, 19h25min46s Fortaleza; [merge `df4fc6f`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/df4fc6f2303b45e44f46c1c6ad6981e5d927a1a6); blob roadmap 0.2 `2c49f0fb0e0f5776f64e26f6a279526f4176938d`.
+- [PR #3](https://github.com/fmfelipemartins/lung-nodule-ga/pull/3): integrado em 04/12/2026, 19h45min58s Fortaleza; [merge `4e47f78`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/4e47f7892639a39b912a5ab333c44bdc3f69eeab), HEAD local/remoto observado em GEN-16; blob 0.3 `76f5b4c3c7c46631c2608956d2d1bb979369a2f3`.
+- [PR #4](https://github.com/fmfelipemartins/lung-nodule-ga/pull/4): integrado conforme registro LNG-EVT0008, 04/12/2026 20h22min00s Fortaleza; [merge `5732b51`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/5732b518b1325a3800b60db8b63303c33205bcaa). Roadmap 0.4 e registro local integrados; aceite do escopo e ressalvas pelo pesquisador registrado; 16/16 reconciliadas. A ACL8.1 confirmou novamente o painel, os estados e o diário por leitura delimitada. Não se inferiu novo HEAD local.
+- Seis documentos Markdown disponíveis no ChatGPT tiveram hashes Git coincidentes com blobs canônicos na Genesis. A auditoria dos oito originais está no PR #1. O roadmap e as decisões permanecem canônicos no GitHub. Nesta ACL8.1 os três legados originais locais foram novamente confrontados com as identidades documentadas na ACL7.
+- CSV bruto: SHA-256 `742f927821230fced1459ed19795ed38da093e9d8c921c58a8de606dcc37c7dc`, 1.440.812 bytes, 2.625 registros, 17 colunas, 875 pacientes, 13 listas com comprimentos compatíveis por registro, 6.789 anotações esperadas antes da curadoria; nenhum dataset expandido gravado pela ACL. Compatibilidade de comprimentos não comprova alinhamento semântico, proveniência completa ou validade de domínio.
+- Matriz experimental: `Página1` vazia antes da implantação; 13 abas no mesmo arquivo, `pt_BR`, `America/Fortaleza`. Evidências e limites na seção 5.
+- Ambiente local: evidências de terminal de 04/12/2026, [registro do ambiente](REGISTRO_DO_AMBIENTE_LOCAL.md) 0.1 aprovado. VS Code 1.149.0, Git 2.56.0.windows.1, uv 0.13.13, CPython 3.11.18, pip 26.3, setuptools 79.0.1. Plataforma `Windows-10-10.0.26300-SP0`, AMD64; Intel Core i3-1115G4, 2 núcleos/4 processadores lógicos, 15,73 GiB. O identificador não certifica edição comercial do Windows.
+- Interpretador independente da Iris, `.venv` própria, `include-system-site-packages = false`, executável e `VIRTUAL_ENV` conferidos; importações padrão e `pip check` aprovados; nenhum arquivo `.venv` rastreado, leitura GitHub e fetch confirmados, HEAD/origin/main `4e47f78` e árvore limpa à época. Sem dependências científicas certificadas; gerenciador de dependências a deliberar em B1.
+- Limites: análise das saídas fornecidas, sem acesso direto/auditoria independente do computador, push local, teste de kernel Jupyter, depuração, código de aplicação, benchmark ou execução científica. Sincronização posterior não presumida.
 
-A publicação documental não constitui aprovação acadêmica das propostas. A integridade do CSV e a compatibilidade dos comprimentos das listas não demonstram proveniência completa, alinhamento semântico ou validade de domínio. Permanecem abertas as questões P001–P010 do registro de decisões, incluindo origem do CSV, unidades, anotações acima de quatro, códigos inválidos, representação, split e condições de uso.
+### 2.4. Portão de formalização de GEN-16 — concluído
 
-### 2.4. Portão de formalização de GEN-16 e encerramento da Genesis (proposto)
-
-GEN-15 encontra-se formalizada (seção 5.4). As subetapas de GEN-16 são controles internos de uma única atividade, não novas atividades Genesis:
-
-| Subetapa | Estado na elaboração da revisão 0.4 | Evidência |
+| Subetapa | Estado | Evidência |
 |---|---|---|
-| 16.1 — Auditoria do ambiente local | Concluída no escopo técnico | Versões, identidade Git, acesso remoto e interpretadores conferidos |
-| 16.2 — Clonagem | Concluída no escopo técnico | Clone, branch, remote e HEAD verificados |
-| 16.3 — Workspace | Concluída no escopo técnico | Diretório e inventário de extensões do VS Code conferidos |
-| 16.4 — Ambiente virtual | Concluída no escopo técnico | CPython independente, `.venv`, isolamento e ativação conferidos |
-| 16.5 — Validação integrada | Concluída no escopo técnico | Testes básicos, Git, pacotes e hardware registrados |
-| 16.6 — Registro de evidências | Documento aprovado; integração pendente | `REGISTRO_DO_AMBIENTE_LOCAL.md`, revisão 0.1, aprovado pelo pesquisador em 04/12/2026 |
-| 16.7 — Auditoria e encerramento | Pendente | Aprovação desta revisão, merge autorizado, reconciliação e auditoria final |
+| 16.1 — Auditoria do ambiente local | Concluída no escopo técnico | Versões, identidade Git, leitura remota e interpretadores |
+| 16.2 — Clonagem | Concluída no escopo técnico | Clone, branch, remote e HEAD |
+| 16.3 — Workspace | Concluída no escopo técnico | Diretório e extensões VS Code |
+| 16.4 — Ambiente virtual | Concluída no escopo técnico | CPython independente, isolamento e ativação |
+| 16.5 — Validação integrada | Concluída no escopo técnico | Testes básicos, Git, pacotes, hardware |
+| 16.6 — Registro de evidências | Formalizado | Documento aprovado e integrado via PR #4 |
+| 16.7 — Auditoria e encerramento | Concluída | Merge, reconciliação e auditoria em LNG-EVT0008 |
 
-O registro aprovado é preservado como fotografia da configuração e da proposta anterior ao aceite; suas menções à publicação pendente refletem esse momento. A aprovação pelo pesquisador está registrada nesta revisão proposta, sem modificar o conteúdo aprovado do registro.
-
-Fluxo de formalização:
-
-1. Aprovar a revisão 0.4 e aceitar explicitamente o escopo e os limites da validação local da seção 2.3 e do registro aprovado. Nenhuma aprovação acadêmica é inferida.
-2. Após autorização de publicação, preparar branch dedicada (sugestão: `docs/genesis-environment-completion`) e Pull Request contendo somente `docs/governanca/REGISTRO_DO_AMBIENTE_LOCAL.md` e `docs/governanca/ROADMAP_DO_PROJETO.md`. Conferir a base vigente, o diff e a integridade dos arquivos; integrar à `main` somente mediante autorização específica de merge. Não criar tag ou release.
-3. Após o merge confirmado e a autorização pertinente para reconciliar a matriz, localizar `GEN-16` por ID na aba `02 Roadmap`; registrar `Concluída`, data efetiva da formalização, revisão 0.4, evidências do registro/PR/commit, limites e próxima ação. Preservar GEN-01–GEN-15, os IDs existentes e o denominador de 16. Registrar evento administrativo correspondente em `13 Diário de pesquisa` com ID disponível, data e evidências reais. Atualizar metadados e próxima ação do painel `01 Visão geral`, sem substituir as fórmulas de progresso por valores fixos.
-4. Conferir os dois documentos canônicos integrados e a correspondência dos 16 estados da matriz com o inventário desta revisão; verificar 16/16 e 100% calculados no painel, nenhuma atividade Genesis pendente e registro do evento. Conferir que não foram alteradas decisões científicas, dados, protocolos ou registros experimentais. Somente após confirmação desse portão declarar oficialmente a Genesis encerrada. Se algum passo falhar, registrar a divergência e não declarar encerramento até a reconciliação.
-
-Na elaboração desta proposta, os documentos não foram publicados, a matriz não foi editada e o encerramento oficial ainda não ocorreu. A regularização documental integra GEN-16, não constitui uma 17ª atividade. O encerramento da Genesis não certifica a qualidade dos dados, não aprova as propostas científicas, não conclui B1 e não autoriza por si só uma release. A validação técnica e científica da `v0.1.0` possui critérios próprios.
+O fluxo prescrito na revisão 0.4 exigia aceite do escopo, autorização de publicação/merge, integração dos dois documentos, reconciliação de GEN-16 e conferência final do painel/diário. LNG-EVT0008 documenta o cumprimento. As subetapas são controles internos de GEN-16, não atividades extras. O registro do ambiente e a [revisão 0.4 congelada no Git](https://github.com/fmfelipemartins/lung-nodule-ga/blob/5732b518b1325a3800b60db8b63303c33205bcaa/docs/governanca/ROADMAP_DO_PROJETO.md) conservam a redação e o portão da época; nenhuma revisão retroativa de sua evidência. O relatório ACL não certifica o computador local.
 
 ## 3. v0.1.0 — fundação de dados (proposta)
 
@@ -102,9 +88,7 @@ Na elaboração desta proposta, os documentos não foram publicados, a matriz n�
 | B7 — Segregação | Protocolo de split e manifesto | Grupos disjuntos, distribuição reportada e transformações ajustadas apenas onde permitido |
 | B8 — Consolidação | Testes, documentação, revisão e release candidata | Todos os testes aprovados no ambiente declarado; decisão explícita de release |
 
-A configuração inicial do ambiente na Genesis (atividade 16) é pré-requisito de B1. Reaproveitar suas evidências em B1, que consolida dependências, configuração e documentação versionáveis; não duplicar a configuração nem contabilizar B1 como concluído apenas pelo clone e criação de `.venv`.
-
-O escopo detalhado de v0.1.0 pode ser reduzido ou repartido por PR. Nenhum motor evolutivo deverá ser considerado validado nessa versão. Caso proveniência permaneça incompleta, registrar limitação e decisão de prosseguir ou não, sem ocultá-la.
+Reaproveitar GEN-16 em B1, que consolida dependências, configuração e documentação versionáveis. Não duplicar a configuração ou contabilizar B1 concluído por clone/venv. O escopo pode ser reduzido ou repartido por PR. Não iniciar motor evolutivo nessa fase. Registrar limitações de proveniência e decisão explícita de prosseguir ou não. A [matriz de transferência proposta](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) vincula TR01–TR40 às etapas, sem alterar os critérios de aceite ou promover sua implementação. A proteção contra vazamento deve ser planejada antes da EDA que possa orientar modelagem, mesmo que o manifesto formal do split seja entregue em B7; esta é uma salvaguarda proposta, não mudança de numeração.
 
 ## 4. Fases científicas posteriores (sem versão comprometida)
 
@@ -118,85 +102,86 @@ O escopo detalhado de v0.1.0 pode ser reduzido ou repartido por PR. Nenhum motor
 | F6 — Avaliação comparativa | Avaliar populações completas e baselines adequados | Fidelidade, novidade, plausibilidade, BA e ROC-AUC, incerteza; não ajustar pelo teste final |
 | F7 — Robustez e síntese | Validade externa, custo, limitações, redação científica | Experimentos e auditoria compatíveis com escopo aprovado |
 
-Geometria isolada é opção de transição contínua; semântica isolada é alternativa alinhada aos trabalhos de 2024. Não fixar escolha sem discussão. Geração condicional e utilidade downstream são investigações candidatas, não promessas de execução. Separar tarefa de discriminação real × sintético da classificação de suspeita radiológica.
+Geometria isolada é opção de transição contínua; semântica isolada é alternativa alinhada aos trabalhos de 2024. Não fixar escolha sem discussão. Geração condicional e utilidade downstream são investigações candidatas, não promessas. Separar real × sintético de suspeita radiológica de malignidade. As métricas indicadas são candidatas, a pré-especificar. Preservar controles e qualidade conjunta sem importar as margens P2, configuração A-S0 ou resultados E14. F5 é condicional, não gate obrigatório para todo desenho. Fases B e F não avançam automaticamente por transferência documental.
 
 ## 5. Matriz de experimentos — estrutura implementada
 
 ### 5.1. Identidade e arquitetura
 
-[Matriz oficial](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit), ID `1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo`. Arquitetura de 13 abas aprovada pelo pesquisador em 04/12/2026, registrada em `LNG-EVT0004`; implementação e conferência técnica registradas em `LNG-EVT0006`. O arquivo original foi mantido. Localidade `pt_BR`; fuso `America/Fortaleza`.
+[Matriz oficial](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit), ID `1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo`. Arquitetura de 13 abas aprovada em 04/12/2026, LNG-EVT0004; implantação e conferência LNG-EVT0006. Arquivo original mantido; localidade `pt_BR`; fuso `America/Fortaleza`.
 
 | Aba | Responsabilidade | Registros iniciais confirmados |
 |---|---|---:|
 | [01 Visão geral](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=0) | Painel e navegação | Indicadores calculados |
-| [02 Roadmap](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1501) | 16 atividades Genesis, B1–B8, F1–F7 e P001–P010 | 41 |
+| [02 Roadmap](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1501) | 16 Genesis, B1–B8, F1–F7, P001–P010 | 41 |
 | 03 Matriz experimental | Investigações, hipóteses, protocolos e aprovação acadêmica | 0 |
 | 04 Condições experimentais | Controle, intervenção, baseline e ablação | 0 |
 | 05 Execuções | Tentativas, sementes, ambiente, orçamento e avaliações subordinadas | 0 |
-| 06 Resultados | Métricas por execução e recorte, em formato longo | 0 |
+| 06 Resultados | Métricas por execução e recorte, formato longo | 0 |
 | 07 Sínteses científicas | Contrastes, incerteza, limitações e decisões | 0 |
 | 08 Hiperparâmetros | Configurações versionadas e parâmetros | 0 |
 | [09 Dados](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1508) | Identidade, proveniência e metadados agregados | 1 |
 | 10 Particionamentos | Manifestos de split e controles de segregação | 0 |
 | 11 Baselines | Catálogo preliminar de métodos candidatos | 7 |
 | 12 Dicionário de métricas | Definições preliminares e famílias candidatas | 15 |
-| [13 Diário de pesquisa](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512) | Eventos efetivamente ocorridos e suas evidências | 6 |
+| [13 Diário de pesquisa](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512) | Eventos efetivamente ocorridos e evidências | 6 |
 
-Total inicial: 70 registros estruturados nas abas tabulares, sem contar cabeçalhos, indicadores, links ou futuras entradas de reconciliação. Os sete baselines e as quinze métricas/famílias possuem status candidato/candidata; não equivalem a aprovação ou implementação científica. `LNG-D001` identifica o CSV bruto, com 6.789 anotações esperadas antes da curadoria, não linhas expandidas. Nenhum split, execução ou resultado fictício foi cadastrado; nenhum identificador individual de paciente foi inserido.
+Total inicial 70 registros tabulares, anterior às reconciliações GEN-15/16. Sete baselines e quinze famílias de métricas candidatas, não aprovadas; `LNG-D001` identifica o CSV bruto, não dataset expandido. Não cadastrar experimento, split ou resultados fictícios, nem identificadores individuais de pacientes na matriz.
 
 ### 5.2. Governança e granularidade
 
-- Identificadores estáveis: `GEN-NN`, B1–B8, F1–F7, P001–P010; `LNG-E###` (investigação), `LNG-E###-C##` (condição), `LNG-E###-C##-R###` (execução), sufixo `-A##` (avaliação subordinada), `LNG-RES######`, `LNG-SIN###`, `LNG-CFG###`, `LNG-D###`, `LNG-SPL###`, `LNG-BL###`, `LNG-M###` e `LNG-EVT####`. Configuração + parâmetro constitui chave composta na aba Hiperparâmetros. Não renumerar IDs existentes.
-- Cada experimento deve registrar hipótese, objetivo, condições/controle, unidade experimental e inferencial, protocolo/revisão/hash, commit, dataset/hash/split, sementes, orçamento, métricas primárias, critério de adoção, artefatos, resultados, incerteza, limitações e decisão. Repetições do discriminador permanecem subordinadas à execução geradora; não contam como novas evoluções independentes.
-- Ciclo experimental: proposto → planejado → protocolo aprovado e congelado → em execução → executado → auditado → decisão registrada. Preservar bloqueios, adiamentos, cancelamentos, dispensas e tentativas malsucedidas. Distinguir estado operacional, auditoria, resultado científico e aprovação acadêmica.
-- Implementação inclui filtros, cabeçalhos congelados, validação de formato/unicidade dos IDs, listas suspensas, vínculos por IDs existentes, formatação condicional e painel calculado. A proteção das fórmulas é por aviso; a validação de planilha não equivale à integridade referencial de um banco relacional. Não há sincronização automática com o GitHub. Configurações, decisões, protocolos e evidências permanecem nas fontes canônicas; a matriz organiza e referencia essas informações.
-- A matriz histórica da Iris foi consultada como referência, sem alteração. Hiperparâmetros, operadores, métricas, resultados e hipóteses históricos não foram promovidos automaticamente ao Lung Nodule.
+- IDs estáveis: `GEN-NN`, B1–B8, F1–F7, P001–P010; `LNG-E###` (investigação), `LNG-E###-C##` (condição), `LNG-E###-C##-R###` (execução), sufixo `-A##` (avaliação subordinada), `LNG-RES######`, `LNG-SIN###`, `LNG-CFG###`, `LNG-D###`, `LNG-SPL###`, `LNG-BL###`, `LNG-M###`, `LNG-EVT####`. Configuração + parâmetro é chave composta em Hiperparâmetros. Não renumerar IDs existentes.
+- Registrar hipótese, objetivo, condição/controle, unidades experimental e inferencial, protocolo/revisão/hash, commit, dataset/hash/split, sementes, orçamento, métricas primárias, critérios de adoção, artefatos, resultados, incerteza, limites e decisão. Repetições subordinadas ao gerador não são evoluções independentes.
+- Ciclo: proposto → planejado → protocolo aprovado e congelado → em execução → executado → auditado → decisão registrada. Preservar bloqueios, adiamentos, cancelamentos, dispensas, tentativas malsucedidas; distinguir operação, auditoria, resultado e aprovação acadêmica.
+- Filtros, cabeçalhos congelados, validação de formato/unicidade, listas suspensas, vínculos por IDs, formatação condicional e painel calculado; proteção de fórmulas por aviso, não integridade referencial relacional. Não há sincronização automática com GitHub. Matriz organiza e referencia fontes canônicas.
+- A matriz Iris é histórica, somente leitura na ACL. Não transferir automaticamente resultados, hipóteses, operadores, métricas ou parâmetros.
 
 ### 5.3. Evidência técnica e limites
 
-Em 04/12/2026, as consultas à API do Google Sheets confirmaram as 13 abas, os cabeçalhos, a formatação, amostras das regras de validação, os registros iniciais sem IDs duplicados observados, a configuração de fuso horário e os indicadores do painel sem erros nas fórmulas conferidas. A contagem de experimentos e execuções vazias foi corrigida e revalidada em zero. A primeira coluna não foi congelada nas abas tabulares, para evitar conflito com os títulos mesclados; os cabeçalhos permanecem congelados. A leitura de confirmação desta revisão encontrou 10 pendências de governança, 0 experimentos, 0 execuções, 0 evoluções concluídas e 0 resultados válidos cadastrados.
+Na Genesis, API Sheets confirmou 13 abas, cabeçalhos, formatação, amostras de validação, ausência de IDs duplicados observados, fuso e indicadores sem erros nas fórmulas conferidas; contagens vazias corrigidas e revalidadas em zero. Primeira coluna não congelada nas abas tabulares por conflito com títulos mesclados. Não houve inspeção visual nativa ou testes interativos exaustivos; ressalvas aceitas no LNG-EVT0007. A ACL7 e ACL8.1 leram painel e roadmap; a ACL8.1 também conferiu diário A10:M12: 16/16, 100%, dez pendências, zero experimentos/execuções/resultados, B e F propostas. Não foi repetida auditoria integral de fórmulas, abas ou regras. A ACL8.1 não editou a planilha.
 
-A inspeção visual no navegador e os testes interativos de todas as combinações futuras de entrada não foram realizados. Não se declara validação exaustiva de usabilidade ou integridade referencial. A aceitação da atividade 15 deve considerar explicitamente essa limitação; se o pesquisador exigir verificações adicionais antes do aceite, manter GEN-15 em andamento até sua conclusão. Não foram realizados experimentos científicos, alterados dados brutos ou aprovadas propostas acadêmicas por efeito da implementação.
+### 5.4. Portão de GEN-15 — concluído
 
-### 5.4. Portão de formalização de GEN-15 — concluído
-
-A estruturação e a conferência inicial foram concluídas no escopo acima. A revisão 0.3 estabeleceu o seguinte fluxo de encerramento administrativo, preservado como registro histórico:
-
-1. Aprovar a revisão e aceitar o escopo de validação, incluindo as ressalvas de inspeção visual e testes interativos; realizar verificações adicionais se exigidas pelo pesquisador.
-2. Publicar exclusivamente este roadmap em branch dedicada e Pull Request; integrar à `main` somente mediante autorização específica de merge.
-3. Após o merge confirmado, reconciliar `GEN-15` na aba `02 Roadmap` (linha identificada pelo ID, não por posição fixa): status `Concluída`, data efetiva, revisão 0.3, evidência do PR/commit e próxima ação GEN-16; registrar o evento correspondente no diário. Atualizar os metadados do painel que ainda remetem à revisão 0.2 e conferir as fórmulas, sem sobrescrever resultados.
-4. Confirmar 15/16 (93,75%) no painel e concordância com o roadmap canônico, preservando GEN-16 pendente. Somente então considerar a regularização documental encerrada.
-
-Na inspeção que fundamentou a revisão 0.3, GEN-15 permanecia `Em andamento`, GEN-16 `Pendente` e o painel em 14/16 (87,50%). O portão foi cumprido em 04/12/2026: aprovação e aceite do escopo pelo pesquisador, merge autorizado do [PR #3](https://github.com/fmfelipemartins/lung-nodule-ga/pull/3) às 19h45min58s (Fortaleza), reconciliação e registro em [LNG-EVT0007](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A10:L10).
-
-A consulta de leitura da matriz para a revisão 0.4 confirmou 13 abas, GEN-01–GEN-15 `Concluída`, GEN-16 `Pendente`, painel com 15/16 (93,75%), 10 pendências de governança e zero experimentos, execuções, evoluções concluídas, resultados válidos e sínteses formalizadas cadastrados. Os 70 registros da seção 5.1 correspondem à fotografia inicial da implantação, anterior ao evento de reconciliação de GEN-15. A atividade GEN-16 seguirá o portão da seção 2.4. A elaboração desta revisão não alterou a planilha.
+Revisão 0.3 exigia aceite, publicação em branch/PR, merge autorizado, atualização por ID GEN-15, evento no diário e painel calculado, conferência 15/16 preservando GEN-16 pendente. O portão foi cumprido conforme LNG-EVT0007 e PR #3, merge 04/12/2026 19h45min58s Fortaleza. A leitura na revisão 0.4 registrava 15/16, 93,75%, dez pendências e zero registros científicos; posteriormente, GEN-16 foi reconciliada conforme seção 2.4. A fotografia anterior não descreve o estado atual. Preservar a redação integral dos portões históricos no Git.
 
 ## 6. Fluxo de trabalho e portões
 
-- Discussão no ChatGPT; decisão científica registrada com origem; planejamento na matriz; alteração em branch/PR no GitHub; teste local/CI; relatório e artefato; revisão e atualização da matriz e do contexto.
-- Mudanças de engenharia: preservar lógica e validar equivalência no mesmo ambiente. Mudanças científicas: especificar nova condição e não alterar resultados históricos.
-- Reprodutibilidade: hash de dados e artefatos, commits, ambiente, seeds, parâmetros e orçamento; não misturar plataformas sem análise.
-- Antes de cada marco, verificar [decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md), [contexto](CONTEXTO_CIENTIFICO_DO_PROJETO.md), [índice](REFERENCIAS_OFICIAIS_DO_PROJETO.md) e [matriz de transferência](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md).
+- Discussão no ChatGPT; decisão científica com origem; planejamento na matriz; branch/PR; testes locais e CI; evidências, revisão e atualização de registros. Merge, releases e divulgação exigem autorização pertinente.
+- Engenharia: preservar lógica e validar equivalência no mesmo ambiente. Ciência: nova condição e protocolo, sem alterações retrospectivas. Separar aprovação, congelamento, preflight, autorização de execução, resultado, auditoria e decisão.
+- Reprodutibilidade: dataset/hash, split, commits, ambiente, seeds, parâmetros, orçamento e artefatos; não misturar plataformas sem análise. Integridade não equivale a validade científica.
+- Antes de cada marco, consultar [decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md), [contexto](CONTEXTO_CIENTIFICO_DO_PROJETO.md), [índice](REFERENCIAS_OFICIAIS_DO_PROJETO.md), [matriz de transferência](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) e [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md).
 
-A revisão deste roadmap não altera automaticamente o status de DC006–DC015 nem encerra P001–P010. Harmonizações futuras do registro de decisões exigem revisão própria, distinguindo diretrizes operacionais, propostas científicas e validação acadêmica.
+A revisão não altera DC006–DC015, P001–P010 ou o status das etapas B/F. Revisões do contexto, índice e registro de decisões requerem justificativa e aprovação separadas. Nenhum registro de experimento fictício deve ser criado para representar a ACL.
 
-## 7. Próxima ação imediata
+## 7. Auditoria complementar e próxima ação
 
-Sequência proposta a partir da revisão 0.4:
+A ACL é uma trilha documental entre Genesis e fundação de dados, não uma 17ª atividade Genesis. Seu próprio denominador é 24 subatividades, distinto de progresso científico. A cobertura científica encerra-se na v1.0.0; NC13 é referência tecnológica/editorial. A ACL não reexecuta ciência Iris e não valida portabilidade.
 
-1. Concluir o portão da seção 2.4: aprovar esta revisão, autorizar a publicação e o merge em momentos próprios, reconciliar a matriz e auditar o encerramento oficial em 16/16 (100%).
-2. Após o encerramento da Genesis, como atividade documental complementar, investigar o legado Iris GA Minimal entre o commit histórico `384821c` e a release v1.0.0, distinguindo a tag científica `50b1b6b` da edição de leitura/engenharia da `main` (`9c2757b`, na consulta de 04/12/2026). A matriz histórica registra estudos e atividades posteriores ao recorte de transferência original, incluindo E10, E11, E14, AV-01/AV-02 e NC13. Consultar os [registros históricos](https://docs.google.com/spreadsheets/d/1G1vaUTJHm-T406Hp-w_qTzt_wdo4lRNZHUSa0FFbMbI/edit) e a [release de referência](https://github.com/fmfelipemartins/iris-ga-minimal/tree/v1.0.0); propor atualização dos documentos de legado após auditoria e aprovação. Não reexecutar estudos históricos por implicação nem acrescentar uma 17ª atividade à Genesis. A auditoria ainda não foi realizada; recomenda-se fazê-la antes do desenvolvimento científico que dependa desses conhecimentos.
-3. Iniciar a fundação de dados conforme o escopo aprovado para a `v0.1.0` e a governança científica, reaproveitando as evidências de GEN-16 em B1 sem antecipar sua conclusão.
+| Etapa | Subatividades | Estado na minuta 0.5 |
+|---|---:|---|
+| ACL1 — Inventário e autenticidade | 3 | Concluídas no escopo documental |
+| ACL2 — Reconstrução histórica | 3 | Concluídas |
+| ACL3 — Auditoria metodológica | 3 | Concluídas |
+| ACL4 — Auditoria experimental | 3 | Concluídas |
+| ACL5 — Auditoria científica e epistemológica | 3 | Concluídas |
+| ACL6 — Auditoria tecnológica | 3 | Concluídas |
+| ACL7 — Transferibilidade | 3 | Concluídas |
+| ACL8.1 — Minutas | 1 | Elaboradas; aceitas para continuidade |
+| ACL8.2 — Revisão cruzada e aceite | 1 | Revisão técnica realizada; aceite explícito pendente |
+| ACL8.3 — Publicação autorizada, reconciliação e auditoria | 1 | Pendente |
 
-Não iniciar a implementação do motor evolutivo nesta fase. A proveniência, a ingestão, a expansão, a curadoria, a representação e o particionamento constituem o foco da etapa seguinte. Nenhuma execução experimental Lung Nodule GA foi declarada nesta revisão.
+Estado no fechamento desta minuta ACL8.2: **22/24 (91,67%)** subatividades integralmente concluídas; revisão técnica da 23ª realizada, mas o aceite explícito ainda não foi registrado. Após aceite, 23/24 (95,83%); somente após ACL8.3, 24/24 (100%). O diário administrativo poderá registrar a conclusão efetiva e seus vínculos sem alterar retrospectivamente esta fotografia documental; não preencher fatos futuros. O [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md) define a entrega e seus limites. A publicação das seis minutas deve ser precedida de revisão cruzada e aceite; registrar aprovação e autorização específicas, confirmar base, branch dedicada, diff de seis documentos, hashes e PR; merge somente autorizado. Após integração, reconciliar matriz/diário com evento real e metadados do painel, mantendo os 41 IDs iniciais, as fórmulas e o denominador Genesis. Conferir readback de GitHub/planilha, custódia privada e estado de todos os B/F/P, sem criar resultados científicos. Reconciliar as cópias do projeto ChatGPT e o checkout local quando autorizado; não presumir sincronização. Registrar data, PR/commit e evidências efetivas em versão final do parecer ou registro administrativo correspondente, sem preencher marcadores com fatos futuros.
+
+**Próxima ação após o encerramento efetivo da ACL8.3:** deliberar o escopo e iniciar B1 da fundação de dados, reaproveitando GEN-16. Se a revisão exigir ajustes, corrigir as minutas antes de publicar. A CI original Iris, NBFormat histórico, NC01 sem recibo individual, inspeção visual NC13, sincronização, infográficos e direitos ficam em trilha própria; não bloqueiam automaticamente B1, mas permissões e lacunas de origem aplicáveis à base devem ser resolvidas antes das operações pertinentes. Nenhum motor evolutivo deve ser implementado na fundação de dados.
 
 ## 8. Histórico de revisões
 
 | Revisão | Data | Escopo | Evidência / status |
 |---|---|---|---|
-| 0.1 | 04/12/2026 | Roadmap inicial: Genesis, fundação de dados e fases científicas | Publicado no PR #1, commit `eebdaa5`; escopo científico sujeito à validação |
-| 0.2 | 04/12/2026 | Atualização de estado da Genesis, evidências, pendências e próximas ações; preservação de B1–B8 e F1–F7 | Publicada e integrada pelo PR #2, commit `df4fc6f` |
-| 0.3 | 04/12/2026 | Formalização de GEN-15, arquitetura e evidências da matriz, progresso-alvo 15/16 e preparação de GEN-16 | Publicada e integrada pelo PR #3, commit `4e47f78`; reconciliação confirmada (LNG-EVT0007) |
-| 0.4 | 04/12/2026 | Formalização de GEN-16, registro do ambiente local e encerramento-alvo da Genesis em 16/16; preservação do escopo científico | Proposta baseada em `4e47f78`; vigência condicionada ao portão da seção 2.4 |
+| 0.1 | 04/12/2026 | Roadmap inicial | PR #1, `eebdaa5` |
+| 0.2 | 04/12/2026 | Estado Genesis e próximos passos | PR #2, `df4fc6f` |
+| 0.3 | 04/12/2026 | GEN-15 e arquitetura da matriz | PR #3, `4e47f78`, LNG-EVT0007 |
+| 0.4 | 04/12/2026 | GEN-16 e encerramento-alvo | PR #4, `5732b51`, reconciliação LNG-EVT0008 |
+| 0.5 | 04/12/2026 | Encerramento real Genesis, ACL, portão de formalização e próxima ação B1 | Minuta ACL8.1 revisada tecnicamente em ACL8.2; não publicada; aceite e ACL8.3 pendentes |
 
-Nesta elaboração não houve alterações no GitHub, Google Drive, matriz experimental ou dataset bruto. A revisão 0.4 deste documento não corresponde à versão da aplicação.
+A revisão 0.5 consolida editorialmente a 0.4, preservada integralmente no Git. Não houve alterações externas nesta elaboração.
