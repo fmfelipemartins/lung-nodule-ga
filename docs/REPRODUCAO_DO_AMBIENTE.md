@@ -1,6 +1,6 @@
 # Reprodução do ambiente
 
-**Revisão 0.2 · 05/12/2026 — minuta G-B1-08B.1; não integrada**
+**Revisão 0.3 · 05/12/2026 — consolidação documental de G-B1-09; encerramento condicionado**
 
 ## 1. Objetivo e escopo
 
@@ -12,7 +12,7 @@ Use Git, uv **0.13.13** e CPython **3.11.18** gerenciado pelo uv. Execute os com
 
 ## 3. Obtenção do código e identidade
 
-Use um checkout Git autorizado. A base histórica de B1.4–B1.7 foi `273ba724924996dfee8d0cc014db45de82ca6d01`. A infraestrutura refinada foi publicada no [candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634) e integrada no [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8); ambos possuem árvore `002c7b8e07deab4feab66aca4334c77f247486a5` (21 arquivos). Para reprodução dessa fotografia, use um desses SHAs em checkout próprio, sem alterar a árvore oficial. Revisões documentais futuras podem mudar a árvore; registre o SHA efetivo e não presuma igualdade. Confira branch, status, árvore, índice real e manifesto SHA-256 dos arquivos fornecidos:
+Use um checkout Git autorizado. A base histórica de B1.4–B1.7 foi `273ba724924996dfee8d0cc014db45de82ca6d01`. A infraestrutura refinada foi publicada no [candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634) e integrada no [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8); ambos possuem árvore `002c7b8e07deab4feab66aca4334c77f247486a5` (21 arquivos). Para reprodução dessa fotografia, use um desses SHAs em checkout próprio, sem alterar a árvore oficial. O [PR #7](https://github.com/fmfelipemartins/lung-nodule-ga/pull/7) integrou a árvore `7c0013502a5180ee43e3fc2a29c15502fe5f44f9` no merge `23b2fa60b9303aa6199b0a84a7587d9e11f37d83` (22 arquivos), com os mesmos blobs do candidato `93fdc6ec034e238137480c0094aec93e7a84ddbe`. Consulte o [manifesto histórico de 22 caminhos](https://drive.google.com/file/d/1Ew6mJYip2kaAIXx4bkwuDm81Ztlj5WFq/view). Revisões documentais posteriores mudam a árvore; registre o SHA efetivo e confronte seu manifesto correspondente, não o da fotografia anterior. Confira branch, status, árvore, índice real e manifesto SHA-256 dos arquivos fornecidos:
 
 ```text
 git rev-parse HEAD
@@ -95,11 +95,12 @@ O workflow inicial de B1.6 foi refinado em B1.8.2a com checksums explícitos do 
 
 A [CI](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304) foi concluída com sucesso no candidato `8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634`, com CPython 3.11.18 e uv 0.13.13. Os logs confirmaram os checksums explícitos recebidos e instalação bem-sucedida; não houve recálculo independente dos arquivos compactados baixados. O merge possui árvore idêntica. A diferença de plataforma é coerente com colorama; não equivale a contagem total da venv original. RC01 reportou sincronização fast-forward e 47/47 em 10,54 s, TD39 sobre índice real e venv preservada. O [registro de implementação](governanca/REGISTRO_DE_IMPLEMENTACAO_B1.md) consolida as evidências.
 
-A reprodução offline R01/R02 demonstrou disponibilidade do cache então existente, não cache frio ou qualquer outra máquina offline. A CI demonstrou reconstrução autorizada com downloads em dois runners específicos, não toda combinação de plataforma, arquitetura ou dependências futuras. N1–N4 têm evidências tecnológicas nos escopos registrados; N5 (reprodução científica) não executado. As verificações não constituem evidência científica, benchmark, certificação de segurança ou autorização de acesso ao dataset. B1 permanece em reconciliação até G-B1-09.
+A reprodução offline R01/R02 demonstrou disponibilidade do cache então existente, não cache frio ou qualquer outra máquina offline. A CI demonstrou reconstrução autorizada com downloads em dois runners específicos, não toda combinação de plataforma, arquitetura ou dependências futuras. N1–N4 têm evidências tecnológicas nos escopos registrados; N5 (reprodução científica) não executado. As verificações não constituem evidência científica, benchmark, certificação de segurança ou autorização de acesso ao dataset. A CI do PR #7 passou em Windows (47/47, 7,15 s) e Ubuntu (47/47, 3,19 s) no [run 47521535715](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47521535715); C.4 reportou 47/47 em 17,47 s com 22 caminhos e venv preservada. Na baseline de 05/12/2026, B1.1–B1.7 e B1.8.1–B1.8.7 estavam aceitas e B1.8.8 aguardava formalização. O encerramento de B1 somente se torna efetivo após aceite expresso do pesquisador, publicação e integração documental auditadas, reconciliação final e cumprimento de G-B1-09D, comprovados conjuntamente por LNG-EVT0014 na matriz e ENT-B1-08 custodiado no acervo privado. A presença desta revisão no Git não basta para declarar B1 encerrada. Nenhum resultado futuro é antecipado. Consulte [matriz oficial](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit) e [acervo privado de B1](https://drive.google.com/drive/folders/1COWSwlzuqo3KRjJ_Aq562qa7zjpFHk4r).
 
 ## 10. Histórico
 
 | Revisão | Data | Registro |
 |---|---|---|
 | 0.1 | 05/12/2026 | Procedimento inicial e evidências locais; integrado no PR #6. |
-| 0.2 | 05/12/2026 | Minuta de reconciliação: SHA integrado, CI remota, RC01 e exigência de índice preenchido. |
+| 0.2 | 05/12/2026 | Reconciliação publicada pelo PR #7: SHA integrado, CI remota, RC01 e índice preenchido; redação histórica preservada no Git. |
+| 0.3 | 05/12/2026 | Evidências do PR #7 e C.4, condição de encerramento G-B1-09; procedimentos técnicos preservados. |

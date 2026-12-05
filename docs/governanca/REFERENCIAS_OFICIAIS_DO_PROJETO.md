@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 05/12/2026 · 0.2 (minuta G-B1-08B.1; não integrada)  
+**Revisão:** 05/12/2026 · 0.3 — consolidação documental G-B1-09; encerramento condicionado  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Finalidade e precedência
@@ -17,9 +17,9 @@
 | Pasta acadêmica | [lung-nodule-ga](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) | Materiais de orientação, apresentações, relatórios acadêmicos e acompanhamento |
 | Matriz experimental | [Matriz de experimentos - lung-nodule-ga](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit) | Planejamento, cenários, execuções e resultados consolidados vinculados à evidência |
 | Projeto ChatGPT | `lung-nodule-ga` | Discussões, estudo e planejamento; cópias de referência, não versão canônica |
-| Ambiente local | [Registro do ambiente](REGISTRO_DO_AMBIENTE_LOCAL.md) | Desenvolvimento e execução; CPython 3.11.18, uv 0.13.13, venv isolada; RC01 reportada e aceita |
+| Ambiente local | [Registro do ambiente](REGISTRO_DO_AMBIENTE_LOCAL.md) | Desenvolvimento e execução; CPython 3.11.18, uv 0.13.13, venv isolada; RC01 e C.4 reportadas e aceitas |
 
-Pasta e matriz localizadas e relação de pertencimento confirmada em 04/12/2026. Em B1.8.7, metadados confirmaram 13 abas; leitura delimitada de painel, roadmap e diário mostrou B1 ainda Proposta e último evento LNG-EVT0010. A reconciliação externa permanece condicionada a G-B1-08D. Não pressupor sincronia automática dos ambientes. Após revisão e publicação dos Markdown no GitHub, registrar commit nas cópias do ChatGPT; atualizar cópias somente quando necessário. Documentos de decisões e roadmap ficam canônicos no GitHub.
+Pasta e matriz localizadas em 04/12/2026. RC04 reconciliou 21 anexos (13 Markdown, sete PDFs e CSV); RC05 e D.4 consolidaram 37 objetos privados; RC06 reconciliou 39 células da matriz, mantendo 13 abas, 41 IDs e 13 eventos. G-B1-08D/B1.8.7 encerrados por aceite do pesquisador. Na baseline de 05/12/2026, B1.1–B1.7 e B1.8.1–B1.8.7 estavam aceitas e B1.8.8 aguardava formalização. O encerramento de B1 somente se torna efetivo após aceite expresso do pesquisador, publicação e integração documental auditadas, reconciliação final e cumprimento de G-B1-09D, comprovados conjuntamente por LNG-EVT0014 na matriz e ENT-B1-08 custodiado no acervo privado. A presença desta revisão no Git não basta para declarar B1 encerrada. Nenhum resultado futuro é antecipado. Não pressupor sincronia automática. Após publicação, atualizar as cinco cópias documentais do ChatGPT mediante autorização. Documentos de decisões e roadmap ficam canônicos no GitHub.
 
 ## 3. Dataset e proveniência
 
@@ -94,9 +94,9 @@ Verificar versões efetivamente instaladas; links atuais não certificam compati
 
 | Recurso | Identidade e papel |
 |---|---|
-| [Roadmap](ROADMAP_DO_PROJETO.md) | Estado operacional e portões; revisão 0.6 proposta |
-| [Registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) | Cadeia de entregáveis, PR, testes e limites; minuta 0.1 |
-| [Registro local](REGISTRO_DO_AMBIENTE_LOCAL.md) | Genesis histórica, B1 e RC01 |
+| [Roadmap](ROADMAP_DO_PROJETO.md) | Estado operacional e portões; revisão 0.7 de consolidação |
+| [Registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) | Cadeia de entregáveis, PR, testes e limites; revisão 0.2 |
+| [Registro local](REGISTRO_DO_AMBIENTE_LOCAL.md) | Genesis histórica, B1, RC01 e C.4; revisão 0.3 |
 | [Guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) | Procedimento offline e evidências remotas |
 | [Política de dados](POLITICA_PROTECAO_DADOS.md) | PP01–PP10; não constitui autorização ética |
 | [Configuração](../../pyproject.toml) / [lock](../../uv.lock) | Dependências e versões selecionadas por plataforma |
@@ -105,12 +105,20 @@ Verificar versões efetivamente instaladas; links atuais não certificam compati
 | [Commit candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634) | SHA executado na CI |
 | [Merge commit](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8) | Árvore integrada idêntica ao candidato |
 | [CI Windows e Linux](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304) | 94 aprovações de 47 casos distintos em duas plataformas; não resultados científicos |
+| [PR #7](https://github.com/fmfelipemartins/lung-nodule-ga/pull/7) | Reconciliação documental integrada |
+| [CI PR #7](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47521535715) | 94 aprovações históricas em duas plataformas |
+| [Baseline PR #7](https://drive.google.com/file/d/1Ew6mJYip2kaAIXx4bkwuDm81Ztlj5WFq/view) | 22 caminhos; LF/CRLF e blobs |
+| [Acervo B1](https://drive.google.com/drive/folders/1COWSwlzuqo3KRjJ_Aq562qa7zjpFHk4r) | 37 arquivos privados na fotografia D.4 |
+| [Manifesto de custódia](https://drive.google.com/file/d/19YhdDz4XP26gkDTaEdT4ST6PUrD15_jF/view) | 31 evidências-base; preservado historicamente |
+| [Aditamento de custódia](https://drive.google.com/file/d/1vmTPE1NVfmOzroiOXCxOF-bIB4a7tWRh/view) | Entregáveis RC06 |
+| [Parecer de auditoria cruzada](https://drive.google.com/file/d/1JFWdR5VV-tuNcDYR0V021QyYuuqldDjL/view) | Evidência D.4; custódia e aceite confirmados posteriormente |
+| [LNG-EVT0011–0013](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A14:L16) | Registros administrativos RC06 |
 | [Parecer ACL final](https://drive.google.com/file/d/1R89fxoDry_yERCLWInsPTJPWnRLlgKAa/view) | Encerramento ACL documentado em LNG-EVT0010 |
 
-Os recibos ENT-B1-01–07, os manifestos e o parecer de integração são evidências administrativas de custódia privada, ainda não reconciliadas no Drive. ENT-B1-08 será emitido após o aceite final. Não inserir URLs de arquivos futuros nem presumir upload. As referências técnicas acima não alteram o catálogo científico nem aprovam dependências adiadas.
+Os recibos ENT-B1-01–07, manifestos, logs e pareceres estão no [acervo privado de B1](https://drive.google.com/drive/folders/1COWSwlzuqo3KRjJ_Aq562qa7zjpFHk4r). O inventário de 37 arquivos refere-se à auditoria D.4 aceita, não ao inventário futuro de encerramento. ENT-B1-08 será emitido sob G-B1-09D após os controles finais; consultar o acervo e a matriz para a evidência efetiva. Não inserir URLs de arquivos futuros nem presumir upload. As referências técnicas acima não alteram o catálogo científico nem aprovam dependências adiadas.
 
 ## 10. Política de atualização e uso
 
 Para cada experimento, registrar hipótese, dados e hash, unidades/grupos, split, versão de código, configuração, seeds, orçamento, métricas primárias, ambiente, baselines, resultados, artefatos, auditoria e decisão. Resultados históricos não mudam com novos objetivos. Distinguir métricas internas de geração das avaliações externas; preservar dados de teste final da adaptação. Registrar data e origem de orientações. Não prometer privacidade por novidade ou BA próxima de 0,5.
 
-Revisar este índice quando houver nova decisão, versão, artigo essencial ou mudança de fonte. A versão canônica fica em `docs/governanca/`; o arquivo anexado ao ChatGPT será uma cópia datada, atualizada somente mediante autorização. Antes de substituir, preservar a revisão anterior no Git. A revisão 0.1 registrou consultas a TCIA, pylidc, arXiv v1 e registro bibliográfico NSGA-II; a revisão 0.2 preserva essas referências, sem alegar nova revisão bibliográfica. GitHub, PR e CI foram reconsultados no escopo B1. Nenhuma alteração de repositório, Drive ou planilha foi realizada nesta minuta.
+Revisar este índice quando houver nova decisão, versão, artigo essencial ou mudança de fonte. A versão canônica fica em `docs/governanca/`; as cópias no ChatGPT são atualizadas somente mediante autorização. Preservar revisões anteriores no Git. A revisão 0.1 registrou consultas a TCIA, pylidc, arXiv v1 e registro bibliográfico NSGA-II; as revisões 0.2 e 0.3 preservam essas referências, sem alegar nova revisão bibliográfica. A revisão 0.3 consolida a reconciliação B1.8.7 e o protocolo de encerramento condicionado; não equivale a aprovação científica.
