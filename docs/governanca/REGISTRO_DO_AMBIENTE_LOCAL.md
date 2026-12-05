@@ -3,13 +3,13 @@
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
 **Data das evidências:** 04–05/12/2026  
-**Revisão documental:** 0.2 — minuta G-B1-08B.1, não integrada  
+**Revisão documental:** 0.3 — consolidação G-B1-09; encerramento condicionado  
 **Escopo:** Genesis 16 (fotografia histórica) e B1 — configuração, reprodução e sincronização pós-merge  
 **Referência:** [Roadmap, revisão 0.3](https://github.com/fmfelipemartins/lung-nodule-ga/blob/4e47f7892639a39b912a5ab333c44bdc3f69eeab/docs/governanca/ROADMAP_DO_PROJETO.md)
 
 ## 1. Finalidade e limites
 
-Consolidar as evidências de configuração local apresentadas pelo pesquisador por meio das saídas do PowerShell nas etapas 16.1–16.5. O registro documenta a infraestrutura disponível e sua validação básica, não constitui uma especificação definitiva de dependências, um benchmark ou uma validação científica da aplicação. A revisão 0.1 documentou GEN-16 antes da formalização. A revisão 0.2 preserva a fotografia histórica das seções 2–8 e acrescenta as evidências de B1 nas seções 10–12. Nenhum registro oficial foi alterado nesta elaboração.
+Consolidar as evidências locais apresentadas pelo pesquisador. O registro documenta a infraestrutura e sua validação básica, não especificação de desempenho, benchmark ou validação científica. A revisão 0.1 documentou GEN-16 antes da formalização; a 0.2 preservou a fotografia histórica das seções 2–8 e acrescentou B1 e RC01. A 0.3 acrescenta a fotografia C.4 sem presumir nova inspeção do computador.
 
 As verificações locais descritas foram executadas pelo pesquisador e pelo Codex em seu computador. A conferência local consiste na análise das saídas fornecidas e dos anexos, não em acesso direto à máquina. As consultas GitHub e os logs da CI são evidências remotas distintas.
 
@@ -199,13 +199,18 @@ Arquivos declarativos: [.python-version](../../.python-version), [pyproject.toml
 - `.venv` e diretórios privados preservados conforme relato; `data/raw/`, `data/interim/`, `data/processed/` vazios e ignorados. Sem acesso a dados em RC01. A aprovação de TD39 não constitui controle de acesso ou análise de conteúdo.
 - RC01: 47/47 em 10,54 s, exit 0, TD39 aprovado com índice real. [CI](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304): 47/47 Windows (4,65 s) e 47/47 Linux (1,10 s). Não são benchmarks nem resultados científicos.
 
+- C.4 (G-B1-08C.4): main local sincronizada via fetch seletivo, switch e fast-forward até `23b2fa60b9303aa6199b0a84a7587d9e11f37d83`; árvore `7c0013502a5180ee43e3fc2a29c15502fe5f44f9`, 22 caminhos, HEAD/main/origin/main iguais e status limpo, conforme relatório aceito. Branches documentais e histórica preservadas, nenhum commit novo ou push. 16 arquivos mantiveram bytes brutos; seis documentos LF→CRLF (+791 bytes); total LF 316.920, CRLF 319.915. [Manifesto da baseline](https://drive.google.com/file/d/1Ew6mJYip2kaAIXx4bkwuDm81Ztlj5WFq/view).
+- C.4: 47/47 em 17,47 s, exit 0, TD39 aprovado sobre índice de 22 caminhos. Venv original isolada, hashes e 12 distribuições preservados; diretórios privados vazios/ignorados segundo relatório. Nenhuma nova execução foi realizada na auditoria cruzada. [CI PR #7](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47521535715): 47/47 Windows (7,15 s) e 47/47 Ubuntu (3,19 s).
+- O [parecer de auditoria cruzada](https://drive.google.com/file/d/1JFWdR5VV-tuNcDYR0V021QyYuuqldDjL/view) reconfirmou a correspondência do relatório local, não uma leitura atual do computador. OBS-B1.8-05 (parâmetros históricos) corrigida e aceita.
+
 ## 12. Procedimento vigente e limites
 
-O [guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) substitui o roteiro histórico das seções 4 e 8 para reconstrução da infraestrutura B1. Reproduzir somente em checkout autorizado e índice preenchido; não instalar ou modificar a venv original por implicação. O [registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) consolida a cadeia de evidências e autorizações. A fotografia RC01 não presume sincronização posterior após o futuro PR documental. B1 permanece em reconciliação; G-B1-09 não autorizado. Não foram validados kernel Jupyter, depuração, desempenho, uso dos dados ou método evolutivo.
+O [guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) substitui o roteiro histórico das seções 4 e 8 para reconstrução de B1. Reproduzir somente em checkout autorizado e índice preenchido; não instalar ou modificar a venv original por implicação. O [registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) consolida evidências e autorizações. Na baseline de 05/12/2026, B1.1–B1.7 e B1.8.1–B1.8.7 estavam aceitas e B1.8.8 aguardava formalização. O encerramento de B1 somente se torna efetivo após aceite expresso do pesquisador, publicação e integração documental auditadas, reconciliação final e cumprimento de G-B1-09D, comprovados conjuntamente por LNG-EVT0014 na matriz e ENT-B1-08 custodiado no acervo privado. A presença desta revisão no Git não basta para declarar B1 encerrada. Nenhum resultado futuro é antecipado. A fotografia C.4 não presume sincronização futura; o novo checkout, se autorizado, será comprovado por relatório separado e ENT-B1-08. Não foram validados kernel Jupyter, depuração, desempenho, uso dos dados ou método evolutivo.
 
 ## 13. Histórico de revisões
 
 | Revisão | Data | Registro |
 |---|---|---|
 | 0.1 | 04/12/2026 | GEN-16; integrada no PR #4; fotografia inicial preservada. |
-| 0.2 | 05/12/2026 | Minuta G-B1-08B.1: acrescenta B1 e RC01; não publicada. |
+| 0.2 | 05/12/2026 | Reconciliação: B1 e RC01, integrada pelo PR #7; fotografia preservada. |
+| 0.3 | 05/12/2026 | Evidência C.4 e condições de encerramento; não presume novo checkout. |
