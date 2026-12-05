@@ -10,6 +10,7 @@ from typing import Any  # Descreve estruturas heterogêneas.
 from .curation import CurationReport, CurationResult, curate_records  # Reutiliza o contrato público de B5.
 from .expansion import ExpansionReport, ExpansionResult  # Reconstrói a entrada de B5 para verificação.
 from .provenance import validate_schema  # Valida a minuta de B2.
+from .split import PartitionReceipt, PartitionView, SplitError, validate_partition  # Reutiliza validação independente de B7.
 
 _IDENTIFIERS = ("Patient ID", "Study UID", "Series UID", "Nodule ID")  # Define os quatro campos opacos.
 _CONTINUOUS = ("Nodule Diameter", "Nodule Surface Area", "Nodule Volume")  # Separa medidas.
@@ -25,6 +26,8 @@ _MESSAGES = {  # Define erros sem informações da entrada.
     "EDA-E004": "Limite computacional excedido.",  # Não trunca.
     "EDA-E005": "Estatística fora da representação numérica.",  # Não retorna infinito ou NaN.
     "EDA-E006": "Representação candidata incompatível.",  # Não aprova genes.
+    "EDA-E007": "Partição não permitida para EDA de desenvolvimento.",  # Rejeita reserva e validação.
+    "EDA-E008": "Evidência ou seleção de partição inconsistente.",  # Não expõe conteúdo.
 }  # Encerra catálogo.
 
 
@@ -55,6 +58,17 @@ class EDAReport:  # Reúne somente resultados agregados.
     geometry_units_confirmed: bool = False  # Não confirma unidades.
     analysis_unit: str = "annotation"  # Não implica independência.
     independent_observations_assumed: bool = False  # Não realiza inferência.
+
+
+@dataclass(frozen=True, repr=False)  # Protege metadados e estatísticas no repr.
+class PartitionEDAReport:  # Contextualiza estatísticas sem incorporar amostras.
+    partition: str  # Declara escopo de treino.
+    partition_sha256: str  # Vincula conteúdo selecionado.
+    schema_sha256: str  # Vincula contrato.
+    snapshot_sha256: str  # Vincula origem integral.
+    manifest_sha256: str  # Vincula atribuições.
+    statistics: EDAReport  # Reutiliza contrato estatístico sem alterar sua interface.
+    access_control_enforced: bool = False  # Não alega isolamento institucional.
 
 
 def _schema(schema: dict[str, Any]) -> None:  # Confere a estrutura e a semântica candidata exata.
@@ -191,10 +205,8 @@ def _histogram(counts: Counter) -> dict[int, int]:  # Remove chaves individuais 
     return dict(sorted(Counter(counts.values()).items()))  # Frequência de tamanhos de grupos.
 
 
-def describe_records(curation: CurationResult, schema: dict[str, Any]) -> EDAReport:  # Interface pública de B6.
-    """Descreve anotações preservadas, sem I/O, ajustes ou inferência."""  # Exige entrada previamente autorizada.
-    _validate(curation, schema)  # Revalida contrato e relatório.
-    records, definitions = curation.records, schema["annotation_fields"]  # Acessa entrada em memória.
+def _describe(records: list[dict[str, Any]], schema: dict[str, Any], warning_counts: dict[str, int], global_limitations: tuple[str, ...]) -> EDAReport:  # Núcleo compartilhado após validação.
+    definitions = schema["annotation_fields"]  # Acessa contrato em memória.
     columns = {name: [row[name] for row in records] for name in (*_CONTINUOUS, *_ORDINAL, *_NOMINAL)}  # Extrai somente escalares.
     patients = Counter(row["Patient ID"] for row in records)  # Conta anotações por paciente.
     sources = Counter(row["source_record_number"] for row in records)  # Conta anotações por registro lógico.
@@ -209,7 +221,28 @@ def describe_records(curation: CurationResult, schema: dict[str, Any]) -> EDARep
     except (OverflowError, ArithmeticError, ValueError):  # Rejeita saída não representável.
         raise EDAError("EDA-E005") from None  # Não expõe valores.
     centroid = {"count": len(records), "dimension": 3, "pooled_coordinates": False, "reference_frame_confirmed": False}  # Não agrega coordenadas não comparáveis.
-    return EDAReport(schema["schema_version"], len(records), len(sources), len(patients), len(keys), groups, continuous, ordinal, nominal, centroid, spearman, contingency, dict(curation.report.warning_counts), curation.report.global_limitations)  # Entrega agregados independentes.
+    return EDAReport(schema["schema_version"], len(records), len(sources), len(patients), len(keys), groups, continuous, ordinal, nominal, centroid, spearman, contingency, dict(warning_counts), global_limitations)  # Entrega agregados independentes.
+
+
+def describe_records(curation: CurationResult, schema: dict[str, Any]) -> EDAReport:  # Preserva interface pública integral de B6.
+    """Descreve anotações preservadas, sem I/O, ajustes ou inferência."""  # Exige entrada integral autorizada.
+    _validate(curation, schema)  # Revalida contrato anterior sem relaxamento.
+    return _describe(curation.records, schema, curation.report.warning_counts, curation.report.global_limitations)  # Reutiliza núcleo estatístico.
+
+
+def describe_partition(view: PartitionView, receipt: PartitionReceipt, schema: dict[str, Any]) -> PartitionEDAReport:  # Caracteriza somente treino autorizado.
+    """Descreve seleção de treino contra evidência confiável, sem origem integral."""  # Não controla acesso institucional.
+    if type(view) is not PartitionView or type(view.partition) is not str or view.partition != "train":  # Rejeita validação, reserva e nomes desconhecidos antes de estatísticas.
+        raise EDAError("EDA-E007")  # Não divulga nome fornecido.
+    _schema(schema)  # Preserva exigências semânticas de B6.
+    if type(view.records) is list and len(view.records) > _MAX_SAMPLES:  # Preserva limite operacional de B6.
+        raise EDAError("EDA-E004")  # Não trunca.
+    try:  # Confere evidência sem acesso à população completa.
+        validate_partition(view, receipt, schema)  # Reutiliza contrato público de seleção.
+    except SplitError:  # Encapsula falha da seleção.
+        raise EDAError("EDA-E008") from None  # Mantém erro fixo.
+    statistics = _describe(view.records, schema, receipt.warning_counts, receipt.global_limitations)  # Calcula somente sobre treino.
+    return PartitionEDAReport(view.partition, receipt.partition_sha256, receipt.schema_sha256, receipt.snapshot_sha256, receipt.manifest_sha256, statistics)  # Vincula contexto sem registros.
 
 
 def validate_representation(representation: dict[str, Any], schema: dict[str, Any]) -> None:  # Valida contrato candidato separado de B2.
