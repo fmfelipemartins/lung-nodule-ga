@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 05/12/2026 · 0.3 — consolidação documental G-B1-09; encerramento condicionado  
+**Revisão:** 05/12/2026 · 0.4 — reconciliação de evidências B2/B3 e G-PD; candidata  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Finalidade e precedência
@@ -19,7 +19,7 @@
 | Projeto ChatGPT | `lung-nodule-ga` | Discussões, estudo e planejamento; cópias de referência, não versão canônica |
 | Ambiente local | [Registro do ambiente](REGISTRO_DO_AMBIENTE_LOCAL.md) | Desenvolvimento e execução; CPython 3.11.18, uv 0.13.13, venv isolada; RC01 e C.4 reportadas e aceitas |
 
-Pasta e matriz localizadas em 04/12/2026. RC04 reconciliou 21 anexos (13 Markdown, sete PDFs e CSV); RC05 e D.4 consolidaram 37 objetos privados; RC06 reconciliou 39 células da matriz, mantendo 13 abas, 41 IDs e 13 eventos. G-B1-08D/B1.8.7 encerrados por aceite do pesquisador. Na baseline de 05/12/2026, B1.1–B1.7 e B1.8.1–B1.8.7 estavam aceitas e B1.8.8 aguardava formalização. O encerramento de B1 somente se torna efetivo após aceite expresso do pesquisador, publicação e integração documental auditadas, reconciliação final e cumprimento de G-B1-09D, comprovados conjuntamente por LNG-EVT0014 na matriz e ENT-B1-08 custodiado no acervo privado. A presença desta revisão no Git não basta para declarar B1 encerrada. Nenhum resultado futuro é antecipado. Não pressupor sincronia automática. Após publicação, atualizar as cinco cópias documentais do ChatGPT mediante autorização. Documentos de decisões e roadmap ficam canônicos no GitHub.
+Pasta e matriz localizadas em 04/12/2026. RC04 reconciliou 21 anexos (13 Markdown, sete PDFs e CSV); RC05 e D.4 consolidaram 37 objetos privados; RC06 reconciliou 39 células da matriz, mantendo 13 abas, 41 IDs e 13 eventos. G-B1-08D/B1.8.7 encerrados por aceite. B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. G-RD-01 confirmou 13 abas, 41 IDs, 13 fórmulas de painel e 14 eventos; o estado administrativo ainda é anterior a B2. G-RD-01 reportou a divergência da cópia de contexto científico entre as referências do ChatGPT e a versão corrigida no GitHub; substituir somente mediante autorização e confirmar efetivação. G-RD-01 foi aceito; G-RD-02A/B autoriza apenas publicação e validação documental. Merge documental, custódia das novas evidências, matriz, substituição das referências do ChatGPT e sincronização local dependem das autorizações e verificações subsequentes. A matriz permanece na fotografia administrativa de B1 durante esta preparação; não pressupor sincronia automática. A próxima deliberação, após reconciliação, poderá tratar B2.3 protegida ou planejamento artificial de B4, sem autorização implícita para dados reais ou para iniciar B4.
 
 ## 3. Dataset e proveniência
 
@@ -94,9 +94,9 @@ Verificar versões efetivamente instaladas; links atuais não certificam compati
 
 | Recurso | Identidade e papel |
 |---|---|
-| [Roadmap](ROADMAP_DO_PROJETO.md) | Estado operacional e portões; revisão 0.7 de consolidação |
+| [Roadmap](ROADMAP_DO_PROJETO.md) | Estado operacional e portões; revisão 0.8 candidata |
 | [Registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) | Cadeia de entregáveis, PR, testes e limites; revisão 0.2 |
-| [Registro local](REGISTRO_DO_AMBIENTE_LOCAL.md) | Genesis histórica, B1, RC01 e C.4; revisão 0.3 |
+| [Registro local](REGISTRO_DO_AMBIENTE_LOCAL.md) | Genesis histórica, B1 e distinção da baseline remota; revisão 0.4 candidata |
 | [Guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) | Procedimento offline e evidências remotas |
 | [Política de dados](POLITICA_PROTECAO_DADOS.md) | PP01–PP10; não constitui autorização ética |
 | [Configuração](../../pyproject.toml) / [lock](../../uv.lock) | Dependências e versões selecionadas por plataforma |
@@ -115,10 +115,34 @@ Verificar versões efetivamente instaladas; links atuais não certificam compati
 | [LNG-EVT0011–0013](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A14:L16) | Registros administrativos RC06 |
 | [Parecer ACL final](https://drive.google.com/file/d/1R89fxoDry_yERCLWInsPTJPWnRLlgKAa/view) | Encerramento ACL documentado em LNG-EVT0010 |
 
-Os recibos ENT-B1-01–07, manifestos, logs e pareceres estão no [acervo privado de B1](https://drive.google.com/drive/folders/1COWSwlzuqo3KRjJ_Aq562qa7zjpFHk4r). O inventário de 37 arquivos refere-se à auditoria D.4 aceita, não ao inventário futuro de encerramento. ENT-B1-08 será emitido sob G-B1-09D após os controles finais; consultar o acervo e a matriz para a evidência efetiva. Não inserir URLs de arquivos futuros nem presumir upload. As referências técnicas acima não alteram o catálogo científico nem aprovam dependências adiadas.
+Os recibos ENT-B1-01–07, manifestos, logs e pareceres estão no [acervo privado de B1](https://drive.google.com/drive/folders/1COWSwlzuqo3KRjJ_Aq562qa7zjpFHk4r). O inventário de 37 arquivos refere-se à auditoria D.4 aceita; o inventário final de 47 arquivos e ENT-B1-08 foram confirmados em G-RD-01. B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. As referências técnicas acima não alteram o catálogo científico nem aprovam dependências adiadas.
 
-## 10. Política de atualização e uso
+## 10. Evidências canônicas de B2, B3 e proteção documental
+
+| Intervenção | Evidência | Candidato / resultado |
+|---|---|---|
+| G-B2-01 / G-B2-03A | [Proveniência](../dados/PROVENIENCIA_DO_DATASET.md) | Investigação e minutas aceitas, com lacunas; consultas preparadas, sem envio pelo copiloto |
+| G-B2-03B | [CI 47553600850](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47553600850) | `af24974f6194e9db03ef715a9c38d0935d58e18c`; 101/101 por plataforma |
+| G-PD-01–03 | [PR #10](https://github.com/fmfelipemartins/lung-nodule-ga/pull/10), [CI 47554917996](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47554917996) | `25c9162a40c1ccf5a8a2649b9117bf39a00baaec`; 47/47 por plataforma; merge `61cdd5960ae0f6c4e61c7ed1691bbebdec625e27` |
+| G-B2-03C/D | [PR #9](https://github.com/fmfelipemartins/lung-nodule-ga/pull/9), [CI 47555987015](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47555987015) | `799423baeb735d8b9f317e5b6a55a2f285410967`; 101/101 por plataforma; merge `5cfb7467da705f3371307739aa7ad3219c5e73ea` |
+| G-B3-01/02 | [PR #11](https://github.com/fmfelipemartins/lung-nodule-ga/pull/11), [CI 47558463027](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47558463027) | `358f27ff0124ec4e931acc19b1497fd797e43280`; 172/172 por plataforma; merge `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9` |
+
+| Contrato ou código | Escopo |
+|---|---|
+| [Schema](../dados/schema.json) e [dicionário](../dados/DICIONARIO_DE_DADOS.md) | Contratos preliminares de B2; não autenticam o CSV |
+| [Proveniência](../dados/PROVENIENCIA_DO_DATASET.md) | Evidências documentais, licenças e lacunas |
+| [Contrato de ingestão](../dados/CONTRATO_DE_INGESTAO.md) | Gramática candidata, diagnósticos e limites |
+| [provenance.py](https://github.com/fmfelipemartins/lung-nodule-ga/blob/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9/lung_nodule_ga/provenance.py) e [loader.py](https://github.com/fmfelipemartins/lung-nodule-ga/blob/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9/lung_nodule_ga/loader.py) | Implementação preliminar integrada |
+| [test_provenance.py](https://github.com/fmfelipemartins/lung-nodule-ga/blob/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9/tests/test_provenance.py) e [test_loader.py](https://github.com/fmfelipemartins/lung-nodule-ga/blob/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9/tests/test_loader.py) | 54 e 71 casos artificiais/documentais |
+
+A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-nodule-ga/tree/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9), commit `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9`, árvore `0ebd03591f21b9b7550cf5f80ab8f1eb334f6d24`, 30 arquivos contém 172 casos distintos: 47 de B1, 54 de B2 e 71 de B3, aprovados em Ubuntu 24.04 e Windows Server 2025 na [CI 47558463027](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47558463027), do candidato `358f27ff0124ec4e931acc19b1497fd797e43280`. A árvore do merge é idêntica à do candidato; não houve execução adicional no SHA de merge. Todos os testes de registros usam fixtures artificiais.
+
+Até o encerramento de B1: 18 execuções integrais, 846 aprovações acumuladas (564 locais, 282 remotas). Depois de B1: quatro workflows, oito jobs e 842 aprovações adicionais, total histórico de 26 execuções integrais e 1.688 aprovações (564 locais, 1.124 remotas). Cada aprovação corresponde a um caso executado em uma plataforma/execução; não são 1.688 casos distintos, evoluções independentes, benchmarks ou resultados científicos. Contagem encerrada no marco tecnológico de G-B3-02; a CI desta revisão documental ainda não é contabilizada.
+
+As fontes científicas e institucionais investigadas em G-B2-01 constam na seção 6 da [proveniência](../dados/PROVENIENCIA_DO_DATASET.md); esta revisão referencia essas evidências, sem nova validação bibliográfica, jurídica ou ética. A futura custódia privada de logs e manifesto de código/documentação permanece condicionada; nenhum URL de objeto futuro é inventado.
+
+## 11. Política de atualização e uso
 
 Para cada experimento, registrar hipótese, dados e hash, unidades/grupos, split, versão de código, configuração, seeds, orçamento, métricas primárias, ambiente, baselines, resultados, artefatos, auditoria e decisão. Resultados históricos não mudam com novos objetivos. Distinguir métricas internas de geração das avaliações externas; preservar dados de teste final da adaptação. Registrar data e origem de orientações. Não prometer privacidade por novidade ou BA próxima de 0,5.
 
-Revisar este índice quando houver nova decisão, versão, artigo essencial ou mudança de fonte. A versão canônica fica em `docs/governanca/`; as cópias no ChatGPT são atualizadas somente mediante autorização. Preservar revisões anteriores no Git. A revisão 0.1 registrou consultas a TCIA, pylidc, arXiv v1 e registro bibliográfico NSGA-II; as revisões 0.2 e 0.3 preservam essas referências, sem alegar nova revisão bibliográfica. A revisão 0.3 consolida a reconciliação B1.8.7 e o protocolo de encerramento condicionado; não equivale a aprovação científica.
+Revisar este índice quando houver nova decisão, versão, artigo essencial ou mudança de fonte. A versão canônica fica em `docs/governanca/`; as cópias no ChatGPT são atualizadas somente mediante autorização. Preservar revisões anteriores no Git. A revisão 0.1 registrou consultas a TCIA, pylidc, arXiv v1 e registro bibliográfico NSGA-II; as revisões 0.2 e 0.3 preservam essas referências, sem alegar nova revisão bibliográfica. A revisão 0.3 consolida a reconciliação B1.8.7 e o protocolo de encerramento condicionado; não equivale a aprovação científica. A revisão 0.4 acrescenta evidências de B2/B3 e G-PD; não altera o catálogo científico nem declara concluídas as pendências.
