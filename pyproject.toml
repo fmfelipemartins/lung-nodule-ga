@@ -1,0 +1,17 @@
+[project]
+name = "lung-nodule-ga"
+version = "0.1.0.dev0"
+description = "Evolutionary computation for synthetic lung nodule tabular data"
+requires-python = ">=3.11,<3.12"
+
+dependencies = [
+    "pandas>=3.0,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+]
+
+[tool.uv]
+package = false

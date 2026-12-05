@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lung Nodule GA — private research data
+/data/
+/artifacts/
+/results/
+/outputs/
+
+# Tabular data and derived datasets
+*.[cC][sS][vV]
+*.[tT][sS][vV]
+*.[pP][aA][rR][qQ][uU][eE][tT]
+*.[xX][lL][sS][xX]
+
+# Compressed tabular datasets
+*.[cC][sS][vV].[gG][zZ]
+*.[tT][sS][vV].[gG][zZ]
+
+# Medical imaging formats
+*.[dD][cC][mM]
+*.[dD][iI][cC][oO][mM]
+*.[nN][iI][iI]
+*.[nN][iI][iI].[gG][zZ]
