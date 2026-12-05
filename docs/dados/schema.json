@@ -1,0 +1,344 @@
+{
+  "schema_version": "0.1-draft",
+  "status": "preliminary",
+  "dataset_id": "LNG-D001",
+  "source_file": "lung_nodule_image_metadata.csv",
+  "format": {
+    "type": "csv",
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "column_count": 17,
+    "column_order_confirmed": false
+  },
+  "historical_reference": {
+    "date": "2026-12-04",
+    "records": 2625,
+    "patients": 875,
+    "expected_annotations": 6789,
+    "file_size_bytes": 1440812,
+    "sha256": "742f927821230fced1459ed19795ed38da093e9d8c921c58a8de606dcc37c7dc",
+    "revalidated": false
+  },
+  "identifiers": {
+    "Patient ID": "string",
+    "Study UID": "string",
+    "Series UID": "string",
+    "Nodule ID": "string"
+  },
+  "identifier_evidence": {
+    "existence": "HIST",
+    "logical_type": "PROP",
+    "nodule_id_rule": "PEND"
+  },
+  "annotation_fields": {
+    "Nodule Centroid": {
+      "type": "vector3",
+      "nature": "geometric",
+      "cardinality": "annotation_list",
+      "source_reference_unit": "image_index",
+      "csv_unit": null,
+      "reference_domain": null,
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "INF",
+        "source": "pylidc-annotation",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Diameter": {
+      "type": "real",
+      "nature": "continuous",
+      "cardinality": "annotation_list",
+      "source_reference_unit": "mm",
+      "csv_unit": null,
+      "reference_domain": null,
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "INF",
+        "source": "pylidc-annotation",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Surface Area": {
+      "type": "real",
+      "nature": "continuous",
+      "cardinality": "annotation_list",
+      "source_reference_unit": "mm2",
+      "csv_unit": null,
+      "reference_domain": null,
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "INF",
+        "source": "pylidc-annotation",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Volume": {
+      "type": "real",
+      "nature": "continuous",
+      "cardinality": "annotation_list",
+      "source_reference_unit": "mm3",
+      "csv_unit": null,
+      "reference_domain": null,
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "INF",
+        "source": "pylidc-annotation",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Subtlety": {
+      "type": "integer",
+      "nature": "ordinal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "FONTE",
+        "source": "lidc-protocol",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Internal Structure": {
+      "type": "integer",
+      "nature": "nominal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "FONTE",
+        "source": "tcia-known-issues",
+        "actual_mapping": "PEND"
+      },
+      "historical_anomaly": [
+        5
+      ]
+    },
+    "Nodule Calcification": {
+      "type": "integer",
+      "nature": "nominal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "DIV",
+        "source": "lidc-protocol",
+        "actual_mapping": "PEND"
+      },
+      "documentation_discrepancy": true
+    },
+    "Nodule Sphericity": {
+      "type": "integer",
+      "nature": "ordinal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "FONTE",
+        "source": "lidc-protocol",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Margin": {
+      "type": "integer",
+      "nature": "ordinal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "FONTE",
+        "source": "lidc-protocol",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Lobulation": {
+      "type": "integer",
+      "nature": "ordinal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "DIV",
+        "source": "tcia-known-issues",
+        "actual_mapping": "PEND"
+      },
+      "source_scale_issue": true
+    },
+    "Nodule Spiculation": {
+      "type": "integer",
+      "nature": "ordinal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "DIV",
+        "source": "tcia-known-issues",
+        "actual_mapping": "PEND"
+      },
+      "source_scale_issue": true
+    },
+    "Nodule Texture": {
+      "type": "integer",
+      "nature": "ordinal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "FONTE",
+        "source": "lidc-protocol",
+        "actual_mapping": "PEND"
+      }
+    },
+    "Nodule Malignancy": {
+      "type": "integer",
+      "nature": "ordinal",
+      "cardinality": "annotation_list",
+      "source_reference_unit": null,
+      "csv_unit": null,
+      "reference_domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "csv_domain_confirmed": false,
+      "evidence": {
+        "existence": "HIST",
+        "logical_type": "PROP",
+        "reference": "FONTE",
+        "source": "lidc-protocol",
+        "actual_mapping": "PEND"
+      },
+      "clinical_diagnosis": false,
+      "model_role": null
+    }
+  },
+  "sources": {
+    "historical": "../governanca/CONTEXTO_CIENTIFICO_DO_PROJETO.md",
+    "lidc-protocol": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2176079/",
+    "tcia-known-issues": "https://www.cancerimagingarchive.net/collection/lidc-idri/",
+    "pylidc-annotation": "https://pylidc.github.io/annotation.html",
+    "pylidc-scan": "https://pylidc.github.io/scan.html"
+  },
+  "constraints": {
+    "required_identifiers": 4,
+    "required_annotation_fields": 13,
+    "minimum_annotations_per_record": 1,
+    "maximum_annotations_per_record": null,
+    "annotation_list_lengths_must_match": true,
+    "semantic_alignment_confirmed": false,
+    "allow_automatic_correction": false,
+    "allow_automatic_imputation": false,
+    "preserve_source_values": true,
+    "allow_raw_data_mutation": false
+  },
+  "provenance": {
+    "source_collection": "LIDC-IDRI",
+    "extraction_library_confirmed": false,
+    "extraction_version": null,
+    "extraction_script": null,
+    "dataset_specific_usage_conditions_confirmed": false,
+    "institutional_clearance_confirmed": false
+  },
+  "open_issues": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010"
+  ]
+}
