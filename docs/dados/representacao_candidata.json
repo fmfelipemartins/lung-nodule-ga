@@ -1,0 +1,41 @@
+{
+  "version": "0.1-candidate",
+  "schema_version": "0.1-draft",
+  "status": "candidate",
+  "candidate_attributes": {
+    "Nodule Diameter": "continuous",
+    "Nodule Surface Area": "continuous",
+    "Nodule Volume": "continuous",
+    "Nodule Subtlety": "ordinal",
+    "Nodule Sphericity": "ordinal",
+    "Nodule Margin": "ordinal",
+    "Nodule Lobulation": "ordinal",
+    "Nodule Spiculation": "ordinal",
+    "Nodule Texture": "ordinal",
+    "Nodule Internal Structure": "nominal",
+    "Nodule Calcification": "nominal"
+  },
+  "under_deliberation": {
+    "Nodule Malignancy": "P006",
+    "Nodule Centroid": "P006"
+  },
+  "metadata": [
+    "Patient ID",
+    "Study UID",
+    "Series UID",
+    "Nodule ID",
+    "source_record_number",
+    "annotation_index"
+  ],
+  "definitive_genes": null,
+  "fitted_transformations": null,
+  "malignancy_reference_levels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "holdout_policy": "reserve-before-adaptive-real-eda",
+  "real_data_authorized": false
+}
