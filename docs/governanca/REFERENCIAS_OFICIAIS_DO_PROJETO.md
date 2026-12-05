@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 04/12/2026 · 0.1 (minuta para revisão do pesquisador)  
+**Revisão:** 05/12/2026 · 0.2 (minuta G-B1-08B.1; não integrada)  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Finalidade e precedência
@@ -17,9 +17,9 @@
 | Pasta acadêmica | [lung-nodule-ga](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) | Materiais de orientação, apresentações, relatórios acadêmicos e acompanhamento |
 | Matriz experimental | [Matriz de experimentos - lung-nodule-ga](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit) | Planejamento, cenários, execuções e resultados consolidados vinculados à evidência |
 | Projeto ChatGPT | `lung-nodule-ga` | Discussões, estudo e planejamento; cópias de referência, não versão canônica |
-| Ambiente local | VS Code, Python, Git, .venv | Desenvolvimento e execução; versões a verificar |
+| Ambiente local | [Registro do ambiente](REGISTRO_DO_AMBIENTE_LOCAL.md) | Desenvolvimento e execução; CPython 3.11.18, uv 0.13.13, venv isolada; RC01 reportada e aceita |
 
-Pasta e matriz localizadas e relação de pertencimento confirmada em 04/12/2026. A estrutura das abas não foi inspecionada nesta elaboração. Não pressupor sincronia automática dos ambientes. Após revisão e publicação dos Markdown no GitHub, registrar commit nas cópias do ChatGPT; atualizar cópias somente quando necessário. Documentos de decisões e roadmap ficam canônicos no GitHub.
+Pasta e matriz localizadas e relação de pertencimento confirmada em 04/12/2026. Em B1.8.7, metadados confirmaram 13 abas; leitura delimitada de painel, roadmap e diário mostrou B1 ainda Proposta e último evento LNG-EVT0010. A reconciliação externa permanece condicionada a G-B1-08D. Não pressupor sincronia automática dos ambientes. Após revisão e publicação dos Markdown no GitHub, registrar commit nas cópias do ChatGPT; atualizar cópias somente quando necessário. Documentos de decisões e roadmap ficam canônicos no GitHub.
 
 ## 3. Dataset e proveniência
 
@@ -75,6 +75,12 @@ Referências históricas adicionais do índice Iris: Holland (1975), Goldberg (1
 | BA / ROC-AUC | https://scikit-learn.org/stable/modules/model_evaluation.html | Indicadores do discriminador, não fitness automático |
 | PyGAD | https://pygad.readthedocs.io/en/latest/ | Controle escalar candidato, não implementação do NSGA-II próprio |
 | pytest | https://docs.pytest.org/ | Testes e validação automatizada |
+| uv | https://docs.astral.sh/uv/ | Gerenciamento de Python, ambiente e lock; versão 0.13.13 adotada em B1 |
+| Git | https://git-scm.com/docs | Versionamento e identidade de blobs/árvores |
+| GitHub Actions | https://docs.github.com/en/actions | CI por PR, matriz de plataformas e rastreabilidade |
+| setup-uv, SHA fixado | https://github.com/astral-sh/setup-uv/tree/36300bab3f61b84e19f32b6bd26b7897f3c7e951 | Action v10.4.2; checksums explícitos em B1.8.2a |
+| uv 0.13.13 | https://github.com/astral-sh/uv/releases/tag/0.13.13 | Release e checksums de distribuição |
+| actions/checkout, SHA fixado | https://github.com/actions/checkout/tree/3d3c42e5aac5ba805825da76410c181273ba90b1 | Action v7.0.1; checkout do SHA candidato |
 
 Verificar versões efetivamente instaladas; links atuais não certificam compatibilidade. Métricas para dados mistos, privacidade e utilidade downstream exigirão revisão específica. Não declarar KS contínuo automaticamente válido para códigos nominais ou dados com muitos empates.
 
@@ -84,8 +90,27 @@ Verificar versões efetivamente instaladas; links atuais não certificam compati
 - [Modelo LaTeX indicado pelo orientador](https://github.com/omadson/modelo-dissertacao-ppgcc) — referência operacional subordinada às normas.
 - [Exemplo de qualificação Walber](https://github.com/walberfa/Projeto-de-qualificacao-Mestrado) — secundário. Dissertação de Saulo (2016) sobre redimensionamento sensível ao conteúdo e qualificação de Ulisses (2026) são referências metodológicas históricas; presença no novo projeto não confirmada.
 
-## 9. Política de atualização e uso
+## 9. Evidências canônicas de B1
+
+| Recurso | Identidade e papel |
+|---|---|
+| [Roadmap](ROADMAP_DO_PROJETO.md) | Estado operacional e portões; revisão 0.6 proposta |
+| [Registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) | Cadeia de entregáveis, PR, testes e limites; minuta 0.1 |
+| [Registro local](REGISTRO_DO_AMBIENTE_LOCAL.md) | Genesis histórica, B1 e RC01 |
+| [Guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) | Procedimento offline e evidências remotas |
+| [Política de dados](POLITICA_PROTECAO_DADOS.md) | PP01–PP10; não constitui autorização ética |
+| [Configuração](../../pyproject.toml) / [lock](../../uv.lock) | Dependências e versões selecionadas por plataforma |
+| [Workflow](../../.github/workflows/ci.yml) | CI; Python e uv fixados; checksums explícitos |
+| [PR #6](https://github.com/fmfelipemartins/lung-nodule-ga/pull/6) | Infraestrutura integrada |
+| [Commit candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634) | SHA executado na CI |
+| [Merge commit](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8) | Árvore integrada idêntica ao candidato |
+| [CI Windows e Linux](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304) | 94 aprovações de 47 casos distintos em duas plataformas; não resultados científicos |
+| [Parecer ACL final](https://drive.google.com/file/d/1R89fxoDry_yERCLWInsPTJPWnRLlgKAa/view) | Encerramento ACL documentado em LNG-EVT0010 |
+
+Os recibos ENT-B1-01–07, os manifestos e o parecer de integração são evidências administrativas de custódia privada, ainda não reconciliadas no Drive. ENT-B1-08 será emitido após o aceite final. Não inserir URLs de arquivos futuros nem presumir upload. As referências técnicas acima não alteram o catálogo científico nem aprovam dependências adiadas.
+
+## 10. Política de atualização e uso
 
 Para cada experimento, registrar hipótese, dados e hash, unidades/grupos, split, versão de código, configuração, seeds, orçamento, métricas primárias, ambiente, baselines, resultados, artefatos, auditoria e decisão. Resultados históricos não mudam com novos objetivos. Distinguir métricas internas de geração das avaliações externas; preservar dados de teste final da adaptação. Registrar data e origem de orientações. Não prometer privacidade por novidade ou BA próxima de 0,5.
 
-Revisar este índice quando houver nova decisão, versão, artigo essencial ou mudança de fonte. A versão canônica proposta fica em `docs/governanca/`; o arquivo anexado ao ChatGPT será uma cópia datada. Antes de substituir, preservar a revisão anterior no Git. Na presente minuta, páginas oficiais TCIA, pylidc, arXiv v1 e registro bibliográfico NSGA-II foram consultados; as demais referências foram herdadas do índice de 21/11 e devem ser verificadas conforme uso. Não houve alterações de repositório ou planilha.
+Revisar este índice quando houver nova decisão, versão, artigo essencial ou mudança de fonte. A versão canônica fica em `docs/governanca/`; o arquivo anexado ao ChatGPT será uma cópia datada, atualizada somente mediante autorização. Antes de substituir, preservar a revisão anterior no Git. A revisão 0.1 registrou consultas a TCIA, pylidc, arXiv v1 e registro bibliográfico NSGA-II; a revisão 0.2 preserva essas referências, sem alegar nova revisão bibliográfica. GitHub, PR e CI foram reconsultados no escopo B1. Nenhuma alteração de repositório, Drive ou planilha foi realizada nesta minuta.

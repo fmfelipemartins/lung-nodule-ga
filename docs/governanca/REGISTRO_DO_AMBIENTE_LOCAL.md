@@ -2,16 +2,16 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Data das evidências:** 04/12/2026  
-**Revisão documental:** 0.1 — proposta para revisão do pesquisador  
-**Escopo:** Genesis 16 — configuração e validação inicial do ambiente local  
+**Data das evidências:** 04–05/12/2026  
+**Revisão documental:** 0.2 — minuta G-B1-08B.1, não integrada  
+**Escopo:** Genesis 16 (fotografia histórica) e B1 — configuração, reprodução e sincronização pós-merge  
 **Referência:** [Roadmap, revisão 0.3](https://github.com/fmfelipemartins/lung-nodule-ga/blob/4e47f7892639a39b912a5ab333c44bdc3f69eeab/docs/governanca/ROADMAP_DO_PROJETO.md)
 
 ## 1. Finalidade e limites
 
-Consolidar as evidências de configuração local apresentadas pelo pesquisador por meio das saídas do PowerShell nas etapas 16.1–16.5. O registro documenta a infraestrutura disponível e sua validação básica, não constitui uma especificação definitiva de dependências, um benchmark ou uma validação científica da aplicação. A atividade GEN-16 permanece pendente de formalização no roadmap e na matriz; esta proposta não altera recursos oficiais.
+Consolidar as evidências de configuração local apresentadas pelo pesquisador por meio das saídas do PowerShell nas etapas 16.1–16.5. O registro documenta a infraestrutura disponível e sua validação básica, não constitui uma especificação definitiva de dependências, um benchmark ou uma validação científica da aplicação. A revisão 0.1 documentou GEN-16 antes da formalização. A revisão 0.2 preserva a fotografia histórica das seções 2–8 e acrescenta as evidências de B1 nas seções 10–12. Nenhum registro oficial foi alterado nesta elaboração.
 
-As verificações descritas foram executadas pelo pesquisador em seu computador. A conferência consiste na análise das saídas fornecidas, não em acesso direto ou auditoria independente da máquina.
+As verificações locais descritas foram executadas pelo pesquisador e pelo Codex em seu computador. A conferência local consiste na análise das saídas fornecidas e dos anexos, não em acesso direto à máquina. As consultas GitHub e os logs da CI são evidências remotas distintas.
 
 ## 2. Ambiente computacional identificado
 
@@ -172,8 +172,40 @@ A sequência é um roteiro de reprodução da configuração, não uma reexecuç
 
 ## 9. Estado da Genesis e portão de encerramento
 
-As etapas 16.1 (auditoria), 16.2 (clone), 16.3 (workspace), 16.4 (venv) e 16.5 (validação integrada) atendem aos critérios operacionais definidos, conforme evidências fornecidas. A etapa 16.6 corresponde à consolidação e revisão deste documento; sua publicação ainda não foi autorizada. A etapa 16.7 requer auditoria final e regularização documental.
+A [revisão 0.1](https://github.com/fmfelipemartins/lung-nodule-ga/blob/5732b518b1325a3800b60db8b63303c33205bcaa/docs/governanca/REGISTRO_DO_AMBIENTE_LOCAL.md) preserva a proposta de GEN-16. A formalização ocorreu pelo [PR #4](https://github.com/fmfelipemartins/lung-nodule-ga/pull/4), merge `5732b51`, e reconciliação LNG-EVT0008, em 04/12/2026 às 20h22 (Fortaleza). Genesis 16/16 (100%); nenhuma implicação de conclusão B1, aprovação acadêmica ou release. A ACL foi encerrada posteriormente em 24/24, LNG-EVT0010.
 
-Proposta de versionamento: `docs/governanca/REGISTRO_DO_AMBIENTE_LOCAL.md`, em branch dedicada, com Pull Request submetido à revisão; merge somente mediante autorização específica. Propor a revisão 0.4 do roadmap para formalizar GEN-16 e o encerramento da Genesis, após aprovação das evidências; reconciliar a matriz experimental e registrar o evento no diário de pesquisa após o merge autorizado. Conferir 16/16 atividades e o painel calculado em 100% antes de declarar encerramento oficial.
+## 10. B1 — Ambiente e dependências aprovadas
 
-Até a formalização, o estado oficial permanece 15/16 (93,75%). O percentual mede a configuração Genesis, não o progresso científico. Não implica conclusão de B1, aprovação acadêmica, implementação do motor evolutivo ou autorização de release v0.1.0. As questões P001–P010 e as propostas científicas mantêm seus estados. A auditoria complementar do legado Iris continua recomendada conforme roadmap 0.3, sem alteração do inventário Genesis.
+| Componente | Estado reportado em RC01 |
+|---|---|
+| CPython gerenciado pelo uv | 3.11.18 AMD64 |
+| uv | 0.13.13 |
+| Git | 2.56.0.windows.1, conforme preflight B1.8.1 |
+| Venv original | Criada 04/12/2026 20h09min34s (UTC−03:00), isolada; 12 distribuições |
+| pyvenv.cfg SHA-256 | `1a81e975f720eb963a00c214183d0a1568a7fef0ba7022b5727b97f5ce0c1409` |
+| Scripts/python.exe SHA-256 | `6c7c53e7d30cc0becd7f2b7917a07e5e8ebf57924f374dc89fa72c000e9043f7` |
+| Dependência direta | pandas >=3.0,<4; resolvida 3.1.2 |
+| Transitiva | NumPy 2.4.6 |
+| Desenvolvimento | pytest >=9,<10; resolvido 9.2.0 |
+| Configuração | `requires-python = ">=3.11,<3.12"`; `.python-version` fixa 3.11.18; `package = false`; versão 0.1.0.dev0 |
+
+Arquivos declarativos: [.python-version](../../.python-version), [pyproject.toml](../../pyproject.toml), [uv.lock](../../uv.lock). O inventário Windows reportado contém: colorama 0.4.6, iniconfig 2.3.1, numpy 2.4.6, packaging 26.4, pandas 3.1.2, pluggy 1.7.0, pygments 2.21.0, pytest 9.2.0, python-dateutil 4.0.0, tzdata 2026.6; bootstrap fora do lock: pip 26.3 e setuptools 79.0.1. As duas distribuições de bootstrap foram preservadas na venv original. R01 sem seed terminou com 10 distribuições, R02 nativa com 12, em reprodução offline com cache existente. A ressalva CA06 de B1.4 foi resolvida operacionalmente em B1.7, sem inferir comportamento universal do uv. A CI instalou 10 distribuições externas em Windows e 9 em Linux devido ao marcador colorama; não confundir essas contagens com o inventário total da venv original.
+
+## 11. Integração e reconciliação local
+
+- [PR #6](https://github.com/fmfelipemartins/lung-nodule-ga/pull/6), [candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634), [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8), árvore `002c7b8e07deab4feab66aca4334c77f247486a5`. O merge possui dois pais (base `273ba724924996dfee8d0cc014db45de82ca6d01` e candidato). A CI avaliou o candidato; a árvore integrada é idêntica.
+- RC01 (G-B1-08A): `git fetch` delimitado da main, `git switch main`, `git merge --ff-only origin/main`; nenhuma nova criação de commit. HEAD, main e origin/main locais em `9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8`; feat/b1-ambiente local e remota em `8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634`; status `## main...origin/main`, conforme relatório aceito.
+- 21 caminhos e blobs canônicos, 12 arquivos com bytes preservados e nove convertidos LF→CRLF por checkout; equivalência normalizada conferida. Índice pós-testes reportado: SHA-256 `ec2f9db4efd74000e0e7c47d866816ee975be66f4f13bbc8539ca3793be25f5e`. Este hash descreve o índice local no momento do relato, não identidade portável.
+- `.venv` e diretórios privados preservados conforme relato; `data/raw/`, `data/interim/`, `data/processed/` vazios e ignorados. Sem acesso a dados em RC01. A aprovação de TD39 não constitui controle de acesso ou análise de conteúdo.
+- RC01: 47/47 em 10,54 s, exit 0, TD39 aprovado com índice real. [CI](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304): 47/47 Windows (4,65 s) e 47/47 Linux (1,10 s). Não são benchmarks nem resultados científicos.
+
+## 12. Procedimento vigente e limites
+
+O [guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) substitui o roteiro histórico das seções 4 e 8 para reconstrução da infraestrutura B1. Reproduzir somente em checkout autorizado e índice preenchido; não instalar ou modificar a venv original por implicação. O [registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) consolida a cadeia de evidências e autorizações. A fotografia RC01 não presume sincronização posterior após o futuro PR documental. B1 permanece em reconciliação; G-B1-09 não autorizado. Não foram validados kernel Jupyter, depuração, desempenho, uso dos dados ou método evolutivo.
+
+## 13. Histórico de revisões
+
+| Revisão | Data | Registro |
+|---|---|---|
+| 0.1 | 04/12/2026 | GEN-16; integrada no PR #4; fotografia inicial preservada. |
+| 0.2 | 05/12/2026 | Minuta G-B1-08B.1: acrescenta B1 e RC01; não publicada. |
