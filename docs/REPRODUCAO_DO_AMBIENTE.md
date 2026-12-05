@@ -1,0 +1,93 @@
+# Reprodução do ambiente
+
+**Revisão 0.1 · 05/12/2026**
+
+## 1. Objetivo e escopo
+
+Este guia descreve como configurar e verificar a infraestrutura de `lung-nodule-ga`. O procedimento usa apenas código, configuração, documentação e testes artificiais. A política PP01–PP10 rege a proteção dos diretórios privados. [Política de proteção dos dados](governanca/POLITICA_PROTECAO_DADOS.md)
+
+## 2. Pré-requisitos e arquivos de referência
+
+Use Git, uv **0.13.13** e CPython **3.11.18** gerenciado pelo uv. Execute os comandos na raiz de uma cópia autorizada e use um diretório próprio para cada ambiente. Os arquivos declarativos são [.python-version](../.python-version), [pyproject.toml](../pyproject.toml) e [uv.lock](../uv.lock). O projeto usa layout plano e `package = false`. A versão de desenvolvimento é `0.1.0.dev0`. pandas é dependência direta, NumPy é transitiva e pytest pertence ao grupo `dev`.
+
+## 3. Obtenção do código e identidade
+
+Use a cópia autorizada pelo pesquisador. O commit-base local auditado é `273ba724924996dfee8d0cc014db45de82ca6d01`, e a infraestrutura de B1.4 a B1.7 foi preparada na árvore local de `feat/b1-ambiente`. O SHA do commit-base, sozinho, não identifica o conteúdo ainda presente apenas na árvore local. Confira branch, status e manifesto SHA-256 dos arquivos fornecidos:
+
+```text
+git rev-parse HEAD
+git status --short --branch
+uv --version
+```
+
+## 4. Criação e sincronização para uso futuro
+
+Selecione um Python gerenciado já disponível. Crie uma nova `.venv` apenas quando o destino estiver livre. Para usar um cache existente sem rede, execute:
+
+```text
+uv venv --python 3.11.18 --managed-python --no-python-downloads --offline .venv
+uv lock --check --offline
+uv sync --locked --group dev --python 3.11.18 --managed-python --no-python-downloads --no-build --offline --link-mode copy --dry-run
+uv sync --locked --group dev --python 3.11.18 --managed-python --no-python-downloads --no-build --offline --link-mode copy
+```
+
+O dry-run mostra o plano. A instalação depende de os artefatos selecionados para a plataforma estarem no cache. Na reprodução offline, `UV_CACHE_DIR` pode selecionar um cache existente e `UV_PROJECT_ENVIRONMENT` deve apontar para a venv pretendida quando o destino precisar ser explícito. Confira os caminhos antes de sincronizar.
+
+A configuração **com novos downloads** é uma operação distinta e depende de autorização de rede. Quando autorizada, `uv python install 3.11.18` provisiona o interpretador se necessário, e a sincronização travada pode obter dependências sem a opção `--offline`. Mantenha o `uv.lock` como fonte de versões.
+
+## 5. Verificação e testes
+
+```text
+uv lock --check --offline
+uv pip check --offline
+uv sync --locked --check --offline --group dev --python 3.11.18 --managed-python --no-python-downloads
+uv run --no-sync --no-python-downloads --offline python -B -m pytest tests/ --collect-only -q -p no:cacheprovider
+uv run --no-sync --no-python-downloads --offline python -B -m pytest tests/ -v -p no:cacheprovider
+```
+
+A suíte deve coletar 47 casos, sendo oito de ambiente e 39 de proteção. Os testes de ambiente verificam a versão, o isolamento, a origem do namespace e das dependências e os resultados de operações artificiais. Para inventário, use `uv pip list --offline` ou `importlib.metadata` pelo Python da venv. Para diagnósticos, confira `sys.executable`, `sys.prefix`, `sys.base_prefix`, `pyvenv.cfg`, `site.ENABLE_USER_SITE` e os atributos `__file__` e `__version__` dos módulos importados.
+
+## 6. Diretórios privados
+
+```text
+git check-ignore --no-index --verbose -- data/raw/ data/interim/ data/processed/
+```
+
+Confira que cada um dos três caminhos aparece na saída sob a regra `/data/` antes de criá-los. Em PowerShell, use `New-Item -ItemType Directory -Path data/raw,data/interim,data/processed` para caminhos ausentes. No Linux, use `mkdir -p data/raw data/interim data/processed`. Mantenha os diretórios vazios na reprodução da infraestrutura e confira a regra novamente após criá-los. [Política de proteção dos dados](governanca/POLITICA_PROTECAO_DADOS.md)
+
+## 7. R01, R02 e componentes de bootstrap
+
+Na auditoria descartável, cada condição recebe sua própria cópia seletiva e seu próprio índice Git. R01 usa `uv venv` com o executável base absoluto, em modo offline e sem `--seed`. R02 usa o mesmo executável base com `-B -I -m venv .venv`, com o bootstrap nativo e sem `--upgrade-deps`. Em ambas, os comandos operam na raiz descartável, com `UV_PROJECT_ENVIRONMENT` apontando para sua própria venv e `UV_CACHE_DIR` para o cache aprovado.
+
+Registre T0 após a criação, T1 após o plano de sincronização e T2 após a instalação. Compare `pip` e `setuptools` separadamente dos registros externos selecionados do lock. A presença desses componentes depende da condição de criação e deve ser observada antes e depois da sincronização. A auditoria usa o executável da respectiva venv diretamente e não requer ativação.
+
+## 8. Windows, Linux e diagnóstico
+
+- **Executável** · no Windows, use `.\.venv\Scripts\python.exe`. No Linux, use `./.venv/bin/python`. Os mesmos argumentos do Python e do pytest valem para ambos.
+- **Cache e permissões** · confirme o diretório efetivamente usado e a permissão de acesso antes de reproduzir. Se faltar um artefato no modo offline, registre-o e interrompa a operação afetada. `--link-mode copy` evita depender de hard links entre volumes.
+- **Seleção do ambiente** · confira a raiz, o destino de `UV_PROJECT_ENVIRONMENT`, o caminho do Python original e o `sys.prefix` da venv selecionada. Variáveis herdadas de uv, Python e Git podem interferir na reprodução.
+- **Finais de linha** · compare hashes dos bytes antes de preparar os índices descartáveis. Para reproduzir um manifesto da árvore local, copie os arquivos em modo binário e controle a conversão de CRLF e LF no Git descartável.
+- **Plataforma** · o lock contém marcadores de plataforma. Compare as distribuições selecionadas para o sistema e a arquitetura em uso. [Workflow Windows–Linux](../.github/workflows/ci.yml)
+
+## 9. Evidências e limitações
+
+As condições foram preparadas localmente em CPython 3.11.18 AMD64 e uv 0.13.13. Cada índice descartável recebeu os mesmos 21 arquivos, com verificação de SHA-256 das cópias e dos bytes dos blobs.
+
+| Condição | T0 após criação | T1 plano offline | T2 após sincronização | Validação |
+|---|---|---|---|---|
+| R01 | nenhuma distribuição | Instalar 10 do lock, remover nenhuma distribuição, preservar nenhuma distribuição | 10 distribuições. Bootstrap: nenhuma distribuição | Lock, pip check e sync check aprovados. Coleta em 0,04 s e 47 aprovados em 26,06 s. |
+| R02 | pip 26.3, setuptools 79.0.1 | Instalar 10 do lock, remover nenhuma distribuição, preservar pip 26.3, setuptools 79.0.1 | 12 distribuições. Bootstrap: pip 26.3, setuptools 79.0.1 | Lock, pip check e sync check aprovados. Coleta em 0,04 s e 47 aprovados em 27,31 s. |
+
+A seleção Windows AMD64 do lock contém dez distribuições externas: colorama 0.4.6, iniconfig 2.3.1, numpy 2.4.6, packaging 26.4, pandas 3.1.2, pluggy 1.7.0, pygments 2.21.0, pytest 9.2.0, python-dateutil 4.0.0, tzdata 2026.6. O registro virtual do projeto fica fora dessa contagem.
+
+R01 foi criada sem pacotes de bootstrap. R02 recebeu do Python base pip 26.3 e setuptools 79.0.1, nas mesmas versões da venv original. Os inventários T0, T1 e T2 distinguem esses componentes do conjunto instalado pelo uv. A observação refere-se às condições executadas.
+
+Os documentos foram consolidados após as duas execuções integrais. A validação final do índice e do manifesto documental foi separada da execução da suíte completa.
+
+O workflow de CI foi revisado estaticamente. A execução remota permanece pendente e requer autorização própria. As verificações tratam da infraestrutura e não constituem evidência científica nem demonstram disponibilidade de cache em outra máquina.
+
+## 10. Histórico
+
+| Revisão | Data | Registro |
+|---|---|---|
+| 0.1 | 05/12/2026 | Procedimento inicial e evidências locais de reprodução da infraestrutura. |

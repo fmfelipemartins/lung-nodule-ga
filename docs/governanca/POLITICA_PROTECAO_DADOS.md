@@ -1,0 +1,72 @@
+# Política operacional de proteção dos dados
+
+**Projeto Lung Nodule GA · Revisão 0.1 · 05/12/2026**
+
+## 1. Objetivo e escopo
+
+Esta política estabelece controles operacionais para a custódia, o processamento, o versionamento e a divulgação dos dados da pesquisa. Aplica-se aos dados brutos, intermediários, processados e sintéticos, aos artefatos derivados e às evidências que possam revelar informações de pesquisa.
+
+## 2. Princípios de proteção
+
+| ID | Princípio |
+|---|---|
+| PP01 | Manter código e documentação separados dos dados de pesquisa. |
+| PP02 | Preservar integralmente o dataset bruto e realizar transformações a partir de cópias de trabalho. |
+| PP03 | Registrar a relação entre entradas, transformações e saídas. |
+| PP04 | Excluir preventivamente do Git os diretórios privados e os formatos de dados abrangidos pelas regras do projeto. |
+| PP05 | Usar exclusivamente dados artificiais nos testes automatizados e na integração contínua. |
+| PP06 | Manter os dados sintéticos derivados da pesquisa sob proteção inicial até revisão específica. |
+| PP07 | Revisar o conteúdo, os metadados e o destino dos materiais antes de qualquer publicação. |
+| PP08 | Registrar a proveniência, as verificações de integridade e as limitações conhecidas. |
+| PP09 | Restringir o acesso às pessoas autorizadas e registrar as responsabilidades de custódia. |
+| PP10 | Obter a autorização pertinente antes de divulgar dados ou artefatos da pesquisa. |
+
+## 3. Organização dos diretórios
+
+| Diretório | Responsabilidade |
+|---|---|
+| `data/raw/` | Custodiar as cópias recebidas das fontes, preservadas em sua forma original. |
+| `data/interim/` | Armazenar cópias de trabalho e saídas intermediárias de transformações documentadas. |
+| `data/processed/` | Armazenar conjuntos preparados para as etapas de pesquisa autorizadas, com vínculo às entradas e transformações. |
+| `artifacts/` | Reservar espaço privado para artefatos gerados por execuções, como relatórios, figuras, modelos e logs que possam revelar informações dos dados. |
+
+As regras de exclusão também abrangem `results/` e `outputs/` na raiz do projeto. Apenas `data/raw/`, `data/interim/` e `data/processed/` foram criados nesta etapa, vazios.
+
+## 4. Preservação do dataset bruto
+
+Nas operações autorizadas, registrar a origem, a versão ou data de obtenção e a verificação de integridade da cópia recebida. Preservar os arquivos sob `data/raw/` em sua forma original. Realizar limpeza, conversão e demais transformações sobre cópias de trabalho, com saídas em `data/interim/` ou `data/processed/`. Registrar divergências de integridade antes de usar a cópia afetada.
+
+## 5. Proveniência e rastreabilidade
+
+Registrar a fonte e a versão de cada entrada, as verificações de integridade aplicáveis, o código e a configuração usados, a data da execução, as saídas e as limitações conhecidas. Para dados sintéticos, vincular a saída ao método, às configurações e à origem das entradas utilizadas, mantendo as evidências detalhadas no local de custódia autorizado. Usar identificadores de referência na documentação versionável e manter identificadores sensíveis, caminhos privados e amostras em registros de acesso restrito.
+
+## 6. Política de versionamento
+
+Versionar código, documentação e configurações elegíveis após revisão. Manter dados brutos, intermediários, processados, sintéticos e artefatos de pesquisa em áreas privadas nesta etapa. O `.gitignore` define a exclusão preventiva dos diretórios privados na raiz e dos formatos tabulares, compactados e de imagem médica especificados pelo projeto. Antes de preparar mudanças para versionamento, revisar os caminhos envolvidos, o conteúdo e os metadados dos materiais elegíveis.
+
+## 7. Testes automatizados e CI
+
+Testes e integração contínua usarão dados artificiais, produzidos para a verificação, sem derivação de registros clínicos reais. Preferir entradas pequenas e determinísticas, criadas em memória quando adequado. Manter os dados de pesquisa e seus derivados fora de fixtures, logs e artefatos de CI. A implementação de testes e workflows depende de autorização própria.
+
+## 8. Custódia, acesso e divulgação
+
+Identificar o responsável pela custódia, os locais de armazenamento e as pessoas autorizadas, limitando o acesso ao necessário para cada atividade. Antes de divulgar materiais, revisar conteúdo e metadados, avaliar possíveis vínculos com registros individuais e verificar o público, o destino e as condições aplicáveis. Registrar a revisão e a autorização pertinente antes de transferir ou publicar dados, inclusive sintéticos, e artefatos derivados.
+
+## 9. Limitações dos mecanismos de proteção
+
+| Mecanismo | Finalidade |
+|---|---|
+| Exclusão do versionamento | Orienta o Git a omitir, nas operações usuais, caminhos não rastreados que correspondam aos padrões. |
+| Controle de acesso | Define quem pode ler, modificar ou transferir arquivos e registros nos ambientes de custódia. |
+| Anonimização | Trata identificadores diretos e indiretos para reduzir o risco de identificação, considerando o contexto e as possibilidades de vinculação. |
+| Criptografia | Restringe a leitura por quem não possui as chaves apropriadas, conforme a proteção aplicada no armazenamento ou no transporte. |
+
+Uma inclusão forçada com `git add -f` pode contornar a exclusão. Arquivos anteriormente rastreados continuam sujeitos ao versionamento. A avaliação do `.gitignore` é feita por caminhos e padrões, sem inspeção do conteúdo. Dados sensíveis em formatos não contemplados, fora dos diretórios privados, podem continuar versionáveis.
+
+## 10. Pendências e histórico de revisão
+
+DC013 permanece como proposta. P010 permanece pendente quanto às exigências éticas, de acesso e de redistribuição aplicáveis à fonte e aos derivados. A confirmação das condições de uso, licenças e eventuais autorizações éticas ou institucionais depende das fontes e instâncias competentes. Esta revisão registra a política operacional local de B1.5.
+
+| Revisão | Data | Registro |
+|---|---|---|
+| 0.1 | 05/12/2026 | Registro inicial de PP01–PP10, da organização dos diretórios e dos controles preventivos de versionamento. |
