@@ -2,6 +2,7 @@
 
 import hashlib  # Calcula chaves determinísticas e impressões de integridade.
 import json  # Serializa valores tipados de modo canônico.
+import math  # Confere finitude dos valores selecionados.
 from collections import Counter  # Agrega cardinalidades e distribuições.
 from dataclasses import asdict, dataclass, field, fields, is_dataclass  # Define e compara contratos.
 from typing import Any  # Representa campos heterogêneos.
@@ -9,6 +10,7 @@ from typing import Any  # Representa campos heterogêneos.
 from .curation import CurationReport, CurationResult, curate_records  # Reutiliza validação pública de B5.
 from .expansion import ExpansionReport, ExpansionResult  # Reconstrói entrada integral para auditoria.
 from .provenance import validate_schema  # Confere contrato B2.
+from .loader import Diagnostic  # Preserva ocorrências originais reconciliadas.
 
 PARTITIONS = ("train", "validation", "holdout")  # Define ordem fixa de cotas e desempates.
 STRATEGY = "SG01-sha256-v0.1"  # Identifica estratégia candidata.
@@ -28,6 +30,7 @@ _MESSAGES = {  # Define mensagens sem conteúdo da entrada.
     "SPL-E007": "Manifesto ou relatório de segregação inconsistente.",  # Não repara evidência.
     "SPL-E008": "Partição incompatível.",  # Rejeita seleção desconhecida.
     "SPL-E009": "Serialização canônica incompatível.",  # Não converte tipos arbitrários.
+    "SPL-E010": "Seleção ou evidência de partição incompatível.",  # Não reproduz dados protegidos.
 }  # Encerra catálogo.
 
 
@@ -295,3 +298,115 @@ def select_partition(curation: CurationResult, result: SplitResult, schema: dict
     manifest = result.manifest  # Recupera atribuições validadas.
     records = [{key: value.copy() if type(value) is list else value for key, value in row.items()} for row in curation.records if manifest.assignments[row["source_record_number"]] == partition]  # Copia registros e vetores.
     return PartitionView(partition, records, manifest.snapshot_sha256, manifest.schema_sha256, _digest(asdict(manifest)))  # Vincula seleção à evidência.
+
+
+@dataclass(frozen=True, repr=False)  # Não expõe hashes ou diagnósticos na representação.
+class PartitionReceipt:  # Evidência emitida em custódia, não assinatura.
+    receipt_version: str  # Identifica contrato de seleção.
+    partition: str  # Vincula nome da partição.
+    schema_sha256: str  # Vincula contrato estrutural.
+    snapshot_sha256: str  # Vincula origem integral.
+    manifest_sha256: str  # Vincula segregação validada.
+    partition_sha256: str  # Vincula valores, tipos, ordem e localizadores selecionados.
+    sample_count: int  # Conta anotações.
+    source_record_count: int  # Conta registros lógicos selecionados.
+    patient_count: int  # Conta pacientes selecionados.
+    warning_counts: dict[str, int]  # Conta apenas ocorrências pertencentes à seleção.
+    diagnostics: tuple[Diagnostic, ...]  # Preserva localizadores originais das ocorrências.
+    global_limitations: tuple[str, ...]  # Preserva limitações herdadas.
+
+
+def _partition_digest(records: list[dict[str, Any]]) -> str:  # Usa domínio separado do snapshot global.
+    digest = hashlib.sha256(b"lung-nodule-ga:partition:v0.1\n")  # Inicializa impressão da seleção.
+    for row in records:  # Percorre ordem original.
+        digest.update(_canonical(row))  # Preserva tipos e valores.
+        digest.update(b"\n")  # Delimita cada registro canônico.
+    return digest.hexdigest()  # Não devolve conteúdo individual.
+
+
+def _is_sha256(value: Any) -> bool:  # Confere formato sem coerção.
+    return type(value) is str and len(value) == 64 and all(c in "0123456789abcdef" for c in value)  # Exige hexadecimal minúsculo.
+
+
+def _finite_scalar(value: Any) -> bool:  # Confere valores sem conversão.
+    return type(value) in (int, float) and math.isfinite(value)  # Exclui bool, NaN e infinito.
+
+
+def _inspect_partition(records: list[dict[str, Any]], schema: dict[str, Any]) -> tuple[int, int, tuple[Diagnostic, ...]]:  # Valida a seleção sem renumerar.
+    identifiers, definitions = schema["identifiers"], schema["annotation_fields"]  # Obtém contrato.
+    expected = set(identifiers) | set(definitions) | {"source_record_number", "annotation_index"}  # Exige todos os campos.
+    patients = set()  # Conta pacientes distintos.
+    lengths: dict[int, int] = {}  # Conta posições por origem.
+    seen_keys: set[tuple[str, ...]] = set()  # Reconstrói repetição no conjunto selecionado.
+    diagnostics: list[Diagnostic] = []  # Recalcula ocorrências observáveis.
+    previous, current_key = 0, ()  # Controla ordenação original e identidade intragrupo.
+    for row in records:  # Percorre sem ordenar ou corrigir.
+        if type(row) is not dict or row.keys() != expected:  # Exige estrutura exata.
+            raise SplitError("SPL-E010")  # Não divulga campos.
+        source, index = row["source_record_number"], row["annotation_index"]  # Obtém localizadores.
+        if type(source) is not int or source < 1 or type(index) is not int or index < 0:  # Confere índices estritos.
+            raise SplitError("SPL-E010")  # Não aceita coerção.
+        if any(type(row[name]) is not str or not row[name].strip() for name in identifiers):  # Preserva IDs opacos.
+            raise SplitError("SPL-E010")  # Rejeita identidades inválidas.
+        key = tuple(row[name] for name in identifiers)  # Recupera chave composta.
+        if source > previous and index == 0:  # Aceita lacunas entre registros, não dentro deles.
+            previous, current_key = source, key  # Inicia grupo original.
+            lengths[source] = 0  # Inicializa contador.
+            if key in seen_keys:  # Grupos iguais pertencem ao mesmo paciente.
+                diagnostics.append(Diagnostic("ING-W003", source))  # Preserva repetição de origem.
+            seen_keys.add(key)  # Registra chave.
+        elif source != previous or index != lengths.get(source) or key != current_key:  # Confere ordem, unicidade e continuidade intragrupo.
+            raise SplitError("SPL-E010")  # Não renumera.
+        lengths[source] += 1  # Conta amostra.
+        patients.add(row[GROUP_BY])  # Conta paciente sem normalização.
+        for name, spec in definitions.items():  # Verifica natureza estrutural.
+            value, kind = row[name], spec["type"]  # Recupera valor e tipo.
+            valid = type(value) is int if kind == "integer" else _finite_scalar(value) if kind == "real" else type(value) in (list, tuple) and len(value) == 3 and all(_finite_scalar(item) for item in value)  # Mantém tipos aceitos por B5.
+            if not valid:  # Não corrige valores.
+                raise SplitError("SPL-E010")  # Rejeita entrada.
+            domain = spec["reference_domain"]  # Obtém domínio documental.
+            if domain is not None and value not in domain:  # Preserva código fora do domínio.
+                diagnostics.append(Diagnostic("ING-W001", source, name, index))  # Conta ocorrência.
+    diagnostics.extend(Diagnostic("ING-W002", source) for source, length in lengths.items() if length > 4)  # Conta registros extensos.
+    return len(lengths), len(patients), tuple(diagnostics)  # Devolve contagens e ocorrências da seleção.
+
+
+def _diagnostic_counts(diagnostics: tuple[Diagnostic, ...]) -> dict[str, int]:  # Preserva as três categorias locais, inclusive zeros.
+    counts = Counter(item.code for item in diagnostics)  # Conta multiplicidades.
+    return {code: counts[code] for code in ("ING-W001", "ING-W002", "ING-W003")}  # Explicita contagens locais.
+
+
+def prepare_partition(curation: CurationResult, result: SplitResult, schema: dict[str, Any], partition: str) -> tuple[PartitionView, PartitionReceipt]:  # Emite evidência em custódia.
+    """Seleciona e vincula registros e diagnósticos, após auditoria integral de B7."""  # Não autoriza acesso.
+    view = select_partition(curation, result, schema, partition)  # Reusa validação e seleção existentes.
+    sources = {row["source_record_number"] for row in view.records}  # Identifica origens selecionadas.
+    diagnostics = tuple(item for item in curation.report.diagnostics if item.record_number in sources)  # Restringe ocorrências reconciliadas.
+    receipt = PartitionReceipt("0.1-candidate", partition, view.schema_sha256, view.snapshot_sha256, view.manifest_sha256, _partition_digest(view.records), len(view.records), len(sources), len({row[GROUP_BY] for row in view.records}), _diagnostic_counts(diagnostics), diagnostics, curation.report.global_limitations)  # Vincula seleção e evidência.
+    validate_partition(view, receipt, schema)  # Confere consistência antes de emitir.
+    return view, receipt  # Entrega objetos separados, sem origem completa.
+
+
+def validate_partition(view: PartitionView, receipt: PartitionReceipt, schema: dict[str, Any]) -> None:  # Valida seleção sem receber a origem integral.
+    """Confere seleção contra evidência confiável recebida da custódia; não autentica a evidência."""  # Delimita confiança.
+    _schema(schema)  # Confere contrato preliminar.
+    if type(view) is not PartitionView or type(receipt) is not PartitionReceipt or type(view.records) is not list or not view.records:  # Exige contratos e entrada não vazia.
+        raise SplitError("SPL-E010")  # Não aceita alternativa.
+    if len(view.records) > _MAX_SAMPLES:  # Mantém teto operacional.
+        raise SplitError("SPL-E005")  # Não trunca.
+    try:  # Encapsula falhas estruturais e de serialização.
+        if type(view.partition) is not str or view.partition not in PARTITIONS or view.access_control_enforced is not False:  # Não alega autorização.
+            raise ValueError  # Rejeita seleção incompatível.
+        if not all(_is_sha256(value) for value in (view.schema_sha256, view.snapshot_sha256, view.manifest_sha256, receipt.partition_sha256)):  # Confere impressões.
+            raise ValueError  # Rejeita formato inválido.
+        if view.schema_sha256 != _digest(schema):  # Vincula schema fornecido.
+            raise ValueError  # Rejeita contrato divergente.
+        sources, patients, expected_diagnostics = _inspect_partition(view.records, schema)  # Recalcula estrutura local.
+        if type(receipt.diagnostics) is not tuple or any(type(item) is not Diagnostic or type(item.code) is not str or type(item.record_number) is not int or (item.attribute is not None and type(item.attribute) is not str) or (item.annotation_index is not None and type(item.annotation_index) is not int) for item in receipt.diagnostics):  # Confere tipos das ocorrências.
+            raise ValueError  # Não aceita coerção.
+        if Counter(receipt.diagnostics) != Counter(expected_diagnostics):  # Confere multiplicidades sem exigir ordem de emissão.
+            raise ValueError  # Não inventa diagnósticos.
+        expected = PartitionReceipt("0.1-candidate", view.partition, view.schema_sha256, view.snapshot_sha256, view.manifest_sha256, _partition_digest(view.records), len(view.records), sources, patients, _diagnostic_counts(expected_diagnostics), receipt.diagnostics, ("ING-W004", "ING-W005", "ING-W006"))  # Reconstrói evidência comparável.
+        if not _same(receipt, expected):  # Compara campos e tipos estritos.
+            raise ValueError  # Rejeita divergência.
+    except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError):  # Mantém erro fixo sem conteúdo.
+        raise SplitError("SPL-E010") from None  # Não expõe registros ou evidência.
