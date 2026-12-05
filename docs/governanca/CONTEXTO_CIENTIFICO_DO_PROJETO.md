@@ -33,7 +33,7 @@ Leitura computacional integral do arquivo local: CSV UTF-8, vírgula, 1.440.812 
 | 7 | 3 |
 | 8 | 1 |
 
-13 registros têm mais de quatro anotações; não excluir sem investigar. Um valor 5 em `Nodule Internal Structure` do paciente LIDC-IDRI-0510, nódulo 8, corresponde a anomalia compatível com a documentação TCIA; não corrigir arbitrariamente.
+13 registros têm mais de quatro anotações; não excluir sem investigar. Um valor 5 em `Nodule Internal Structure` corresponde a uma anomalia compatível com a documentação da TCIA. A rastreabilidade individual da ocorrência deverá permanecer exclusivamente em evidências sob custódia autorizada. Não corrigir arbitrariamente.
 
 | Grupo | Campos originais | Natureza / status |
 |---|---|---|
