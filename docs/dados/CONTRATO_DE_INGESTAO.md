@@ -1,6 +1,6 @@
 # Contrato de ingestão — LNG-D001
 
-**Revisão 0.1 (minuta tecnológica) · 05/12/2026 · G-B3-01**
+**Revisão 0.2 (minuta tecnológica; reconciliação documental candidata) · 05/12/2026 · G-B3-01/02**
 
 ## 1. Escopo e dependências
 
@@ -64,8 +64,16 @@ IngestionResult contém records (lista de dicionários; 17 campos mais localizad
 
 Sinalizações não são decisões de curadoria. Código 5 de Internal Structure é preservado e sinalizado, código 5 de Calcification permanece válido no domínio de referência. Malignidade não é diagnóstico clínico. As limitações globais não são contabilizadas por registro. Diagnósticos e contagens não autorizam divulgação.
 
-## 7. Plano de validação artificial
+## 7. Validação artificial e evidências
 
-FTB3-01: dois pacientes fictícios, três registros, comprimentos 1, 2, 5, total de oito anotações candidatas; geração em memória e arquivo temporário. Nenhum registro ou distribuição clínica usado. Casos TB3-01 a TB3-10: leitura CSV; cabeçalhos; IDs; gramática; tipos; vetores e comprimentos; sinalizações; ordem e origem; limites/sigilo; integração e imutabilidade. A matriz de planejamento enumerava 43 cenários mínimos (não 42 como indicado no total inicial); testes parametrizados e complementares cobrem esses comportamentos, inclusive fronteiras e configurações inválidas. A evidência executada deve ser obtida da CI do candidato, com regressão dos 101 casos anteriores. Sem alterar workflow, dependências, schema ou B2.
+FTB3-01: dois pacientes fictícios, três registros, comprimentos 1, 2, 5, total de oito anotações candidatas; geração em memória e arquivo temporário. Nenhum registro ou distribuição clínica usado. Casos TB3-01 a TB3-10: leitura CSV; cabeçalhos; IDs; gramática; tipos; vetores e comprimentos; sinalizações; ordem e origem; limites/sigilo; integração e imutabilidade. A matriz de planejamento enumerava 43 cenários mínimos (não 42 como indicado no total inicial); testes parametrizados e complementares cobrem esses comportamentos, inclusive fronteiras e configurações inválidas. A CI do candidato confirmou 71 casos novos e regressão dos 101 anteriores em cada plataforma. Sem alterar workflow, dependências, schema ou B2.
 
-CB3-01–18: critérios tecnológicos aplicáveis à execução artificial, sujeitos à auditoria e aceite; não comprovam comportamento no CSV real. CB3-19 (validação real protegida) e CB3-20 (encerramento aceito) ficam pendentes. B2.3B poderá reutilizar a ingestão após autorização; autenticação B2.3A e manifesto B2.3C permanecem separados. Antes de qualquer aplicação real, verificar custódia e condições aplicáveis, autenticar a cópia autorizada, congelar contrato/limites/commit e definir evidências privadas; divergências interrompem o avanço. B4 exige deliberação própria e confirmação de alinhamento. Não alterar a matriz ou decisões científicas nesta intervenção.
+CB3-01–18: critérios tecnológicos aplicáveis à execução artificial, auditados e aceitos no escopo preliminar; não comprovam comportamento no CSV real. CB3-19 (validação real protegida) e CB3-20 (encerramento aceito) ficam pendentes. B2.3B poderá reutilizar a ingestão após autorização; autenticação B2.3A e manifesto B2.3C permanecem separados. Antes de qualquer aplicação real, verificar custódia e condições aplicáveis, autenticar a cópia autorizada, congelar contrato/limites/commit e definir evidências privadas; divergências interrompem o avanço. B4 exige deliberação própria e confirmação de alinhamento. Não alterar decisões científicas; a reconciliação administrativa da matriz depende de autorização própria.
+
+## 8. Integração tecnológica e estado
+
+G-B3-01: candidato `358f27ff0124ec4e931acc19b1497fd797e43280` no PR #11; [CI 47558463027](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47558463027), 172/172 em Ubuntu 24.04 e Windows Server 2025 (47 B1 + 54 B2 + 71 B3). FTB3-01: três registros artificiais, dois pacientes fictícios e oito anotações candidatas, sem expansão; imutabilidade da fixture verificada. Não houve medição de cobertura de código, validação clínica ou inspeção do CSV real.
+
+G-B3-02: aceite expresso do candidato e [merge do PR #11](https://github.com/fmfelipemartins/lung-nodule-ga/pull/11) em `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9`, árvore `0ebd03591f21b9b7550cf5f80ab8f1eb334f6d24`, idêntica à do candidato validado. Nenhuma nova CI no SHA de merge. B3.1–B3.5 aceitas no escopo artificial e integradas; B3.6/B3.7 não executadas. B2 também permanece formalmente aberta; B2.3/B2.7 e B4 não iniciadas. As regras, gramática, limites e tipos das seções 2–6 não foram alterados por esta revisão. P001–P010 permanecem pendentes; não há autorização de acesso real ou release.
+
+G-RD-01 foi aceito; G-RD-02A/B autoriza apenas publicação e validação documental. Merge documental, custódia das novas evidências, matriz, substituição das referências do ChatGPT e sincronização local dependem das autorizações e verificações subsequentes. A matriz permanece na fotografia administrativa de B1 durante esta preparação; não pressupor sincronia automática. A próxima deliberação, após reconciliação, poderá tratar B2.3 protegida ou planejamento artificial de B4, sem autorização implícita para dados reais ou para iniciar B4.

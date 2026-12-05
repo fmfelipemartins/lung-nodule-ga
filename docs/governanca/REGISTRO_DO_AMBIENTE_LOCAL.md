@@ -3,8 +3,8 @@
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
 **Data das evidências:** 04–05/12/2026  
-**Revisão documental:** 0.3 — consolidação G-B1-09; encerramento condicionado  
-**Escopo:** Genesis 16 (fotografia histórica) e B1 — configuração, reprodução e sincronização pós-merge  
+**Revisão documental:** 0.4 — reconciliação B2/B3 e distinção local/remoto; candidata  
+**Escopo:** Genesis 16 e B1 (fotografias locais históricas); referência remota posterior e limites de sincronização  
 **Referência:** [Roadmap, revisão 0.3](https://github.com/fmfelipemartins/lung-nodule-ga/blob/4e47f7892639a39b912a5ab333c44bdc3f69eeab/docs/governanca/ROADMAP_DO_PROJETO.md)
 
 ## 1. Finalidade e limites
@@ -205,7 +205,11 @@ Arquivos declarativos: [.python-version](../../.python-version), [pyproject.toml
 
 ## 12. Procedimento vigente e limites
 
-O [guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) substitui o roteiro histórico das seções 4 e 8 para reconstrução de B1. Reproduzir somente em checkout autorizado e índice preenchido; não instalar ou modificar a venv original por implicação. O [registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) consolida evidências e autorizações. Na baseline de 05/12/2026, B1.1–B1.7 e B1.8.1–B1.8.7 estavam aceitas e B1.8.8 aguardava formalização. O encerramento de B1 somente se torna efetivo após aceite expresso do pesquisador, publicação e integração documental auditadas, reconciliação final e cumprimento de G-B1-09D, comprovados conjuntamente por LNG-EVT0014 na matriz e ENT-B1-08 custodiado no acervo privado. A presença desta revisão no Git não basta para declarar B1 encerrada. Nenhum resultado futuro é antecipado. A fotografia C.4 não presume sincronização futura; o novo checkout, se autorizado, será comprovado por relatório separado e ENT-B1-08. Não foram validados kernel Jupyter, depuração, desempenho, uso dos dados ou método evolutivo.
+O [guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) substitui o roteiro histórico das seções 4 e 8 para reconstrução de B1. Reproduzir somente em checkout autorizado e índice preenchido; não instalar ou modificar a venv original por implicação. O [registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md) consolida evidências e autorizações. B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. A fotografia C.4 não presume sincronização futura. Não foram validados kernel Jupyter, depuração, desempenho, uso dos dados ou método evolutivo.
+
+A última sincronização local comprovada de B1 foi registrada no encerramento G-B1-09D, no commit `211159aad2782cd88e4eb9cf2b3dda2077948450`, com 22 arquivos, venv preservada e 47 casos. Consultar ENT-B1-08 e evidências locais custodiadas, sem confundir esse estado histórico com o atual.
+
+A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-nodule-ga/tree/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9), commit `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9`, árvore `0ebd03591f21b9b7550cf5f80ab8f1eb334f6d24`, 30 arquivos é remota. A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-nodule-ga/tree/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9), commit `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9`, árvore `0ebd03591f21b9b7550cf5f80ab8f1eb334f6d24`, 30 arquivos contém 172 casos distintos: 47 de B1, 54 de B2 e 71 de B3, aprovados em Ubuntu 24.04 e Windows Server 2025 na [CI 47558463027](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47558463027), do candidato `358f27ff0124ec4e931acc19b1497fd797e43280`. A árvore do merge é idêntica à do candidato; não houve execução adicional no SHA de merge. Todos os testes de registros usam fixtures artificiais. B2/B3 não introduziram dependências ou alterações no lock. Não foi consultado o estado atual do VS Code, clone, índice ou venv; não declarar HEAD local, status limpo ou 172 testes locais atuais. A futura sincronização, preferencialmente após integração documental, exige autorização, preflight do Git, atualização não destrutiva, índice/manifesto conferidos e testes artificiais. Nenhum acesso ao CSV real nessa intervenção.
 
 ## 13. Histórico de revisões
 
@@ -214,3 +218,4 @@ O [guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md) substitui o roteiro hist�
 | 0.1 | 04/12/2026 | GEN-16; integrada no PR #4; fotografia inicial preservada. |
 | 0.2 | 05/12/2026 | Reconciliação: B1 e RC01, integrada pelo PR #7; fotografia preservada. |
 | 0.3 | 05/12/2026 | Evidência C.4 e condições de encerramento; não presume novo checkout. |
+| 0.4 | 05/12/2026 | Última evidência local de B1 e baseline remota de B3; sincronização posterior não verificada. Candidata. |

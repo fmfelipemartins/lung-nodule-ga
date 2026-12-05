@@ -2,8 +2,8 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 05/12/2026 · 0.7 — consolidação G-B1-09; encerramento condicionado  
-**Base de revisão:** [merge do PR #7](https://github.com/fmfelipemartins/lung-nodule-ga/commit/23b2fa60b9303aa6199b0a84a7587d9e11f37d83); [revisão 0.6](https://github.com/fmfelipemartins/lung-nodule-ga/blob/23b2fa60b9303aa6199b0a84a7587d9e11f37d83/docs/governanca/ROADMAP_DO_PROJETO.md), blob `e793a8784709cbc2572cd2847ca8c20e4210b640`.  
+**Revisão:** 05/12/2026 · 0.8 — reconciliação documental G-RD-02A/B; candidata  
+**Base de revisão:** [baseline tecnológica B3](https://github.com/fmfelipemartins/lung-nodule-ga/commit/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9); [revisão 0.7](https://github.com/fmfelipemartins/lung-nodule-ga/blob/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9/docs/governanca/ROADMAP_DO_PROJETO.md), blob `ad85d54f8ae86b71eba168c64d817da735d6718a`.  
 **Origem do legado:** [recorte original `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884); [release científica v1.0.0 `50b1b6b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/50b1b6b0c8775d626428bf16030e511c1e554ed6); [estado editorial/engenharia NC13 `9c2757b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/9c2757b061e06fcc9c0156a3f09bb97cb15fcd24).
 
 ## 1. Finalidade e estado
@@ -12,9 +12,9 @@ Plano incremental, sem cronograma de datas ou releases prometidas. As versões e
 
 Recursos oficiais: [GitHub](https://github.com/fmfelipemartins/lung-nodule-ga) | [Drive](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) | [Matriz](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit).
 
-**Estado factual na preparação de G-B1-09 (05/12/2026):** Genesis encerrada em 04/12/2026 (16/16); ACL encerrada documentalmente (24/24), conforme [PR #5](https://github.com/fmfelipemartins/lung-nodule-ga/pull/5), [parecer ACL](https://drive.google.com/file/d/1R89fxoDry_yERCLWInsPTJPWnRLlgKAa/view) e [LNG-EVT0010](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A13:L13). PRs #6 e #7 integrados; RC01–RC06 e CE01–CE10 aceitos; auditoria cruzada concluída. Na baseline de 05/12/2026, B1.1–B1.7 e B1.8.1–B1.8.7 estavam aceitas e B1.8.8 aguardava formalização. O encerramento de B1 somente se torna efetivo após aceite expresso do pesquisador, publicação e integração documental auditadas, reconciliação final e cumprimento de G-B1-09D, comprovados conjuntamente por LNG-EVT0014 na matriz e ENT-B1-08 custodiado no acervo privado. A presença desta revisão no Git não basta para declarar B1 encerrada. Nenhum resultado futuro é antecipado. B2–B8 e F1–F7 permanecem propostas; DC006–DC015 propostas, P001–P010 pendentes. Nenhum experimento, execução científica, resultado válido, evolução ou síntese foi registrado como resultado de B1. v0.1.0 permanece proposta, sem release.
+**Estado factual após G-B3-02 (05/12/2026):** Genesis encerrada (16/16); ACL encerrada documentalmente (24/24), conforme [PR #5](https://github.com/fmfelipemartins/lung-nodule-ga/pull/5), [parecer ACL](https://drive.google.com/file/d/1R89fxoDry_yERCLWInsPTJPWnRLlgKAa/view) e LNG-EVT0010. B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. B2 — Proveniência e B3 — Ingestão permanecem formalmente abertas. B2.1/B2.2 foram aceitas com lacunas; B2.4–B2.6 foram aceitas e integradas preliminarmente pelo [PR #9](https://github.com/fmfelipemartins/lung-nodule-ga/pull/9); B2.3/B2.7 permanecem condicionadas. B3.1–B3.5 foram aceitas no escopo artificial e integradas pelo [PR #11](https://github.com/fmfelipemartins/lung-nodule-ga/pull/11); B3.6/B3.7 não executadas. A intervenção G-PD-01–03 suprimiu PD-OC01 da versão corrente do contexto científico pelo [PR #10](https://github.com/fmfelipemartins/lung-nodule-ga/pull/10); a referência permanece alcançável no histórico, sem reescrita. DC006–DC015 conservam o estado de propostas; P001–P010 permanecem pendentes. B4–B8 e F1–F7 não iniciadas. Nenhuma autenticação do CSV real, expansão, curadoria, experimento científico ou release decorre dessas intervenções. v0.1.0 permanece proposta, sem release.
 
-**Progresso antes da efetivação:** Genesis 16/16; ACL 24/24; B1 7/8 (87,5%); B1.8 7/8 (87,5%); RC01–RC06 6/6; G-B1-08D 4/4; fundação de dados 0/8; fases científicas 0/7. Após efetivação de G-B1-09D: B1 e B1.8 8/8 (100%), fundação 1/8 (12,5%), fases científicas 0/7. Os denominadores são distintos; consultar a matriz e ENT-B1-08 para determinar o estado efetivo.
+**Progresso formal:** Genesis 16/16; ACL 24/24; B1 e B1.8 8/8; RC01–RC06 6/6; G-B1-09 4/4. Fundação de Dados 1/8 (12,5%); fase científica 0/7. B2 e B3: 5/7 subatividades aceitas cada (71,43%), não encerradas. Os denominadores são distintos. G-RD-01 foi aceito; G-RD-02A/B autoriza apenas publicação e validação documental. Merge documental, custódia das novas evidências, matriz, substituição das referências do ChatGPT e sincronização local dependem das autorizações e verificações subsequentes. A matriz permanece na fotografia administrativa de B1 durante esta preparação; não pressupor sincronia automática. A próxima deliberação, após reconciliação, poderá tratar B2.3 protegida ou planejamento artificial de B4, sem autorização implícita para dados reais ou para iniciar B4.
 
 ## 2. Genesis — infraestrutura e migração (encerrada)
 
@@ -151,7 +151,7 @@ Revisão 0.3 exigia aceite, publicação em branch/PR, merge autorizado, atualiz
 - Reprodutibilidade: dataset/hash, split, commits, ambiente, seeds, parâmetros, orçamento e artefatos; não misturar plataformas sem análise. Integridade não equivale a validade científica.
 - Antes de cada marco, consultar [decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md), [contexto](CONTEXTO_CIENTIFICO_DO_PROJETO.md), [índice](REFERENCIAS_OFICIAIS_DO_PROJETO.md), [matriz de transferência](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) e [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md).
 
-A revisão registra exclusivamente o avanço tecnológico de B1, sem alterar DC006–DC015, P001–P010 ou as propostas B2–B8/F1–F7. Revisões do contexto, índice e registro de decisões requerem justificativa e aprovação específica. Nenhum registro de experimento fictício deve representar a ACL ou B1.
+Esta revisão reconcilia os avanços tecnológicos de B1, B2 e B3 e a intervenção transversal de proteção, sem alterar DC006–DC015, P001–P010 ou as propostas B4–B8/F1–F7. Revisões científicas exigem justificativa e aprovação específica. Nenhum registro de experimento fictício deve representar a ACL ou as etapas de infraestrutura.
 
 ## 7. Auditoria complementar — encerrada
 
@@ -183,15 +183,44 @@ A fotografia de ACL8.2 (22/24; 23/24 após aceite) está preservada na [revisão
 | B1.5 | Concluída | ENT-B1-05, política PP01–PP10 e estrutura |
 | B1.6 | Concluída | ENT-B1-06, 47 testes, workflow inicial |
 | B1.7 | Concluída | ENT-B1-07, README, guia, R01/R02 |
-| B1.8 | B1.8.1–B1.8.7 aceitas (7/8); B1.8.8 condicionada | PRs #6/#7, RC01–RC06, CE01–CE10 e G-B1-09 |
+| B1.8 | Concluída (8/8) | PRs #6/#7/#8, G-B1-09D, LNG-EVT0014, ENT-B1-08 e aceite final |
 
 Infraestrutura: CPython 3.11.18, uv 0.13.13, pandas direto, NumPy transitivo, pytest dev, lock por plataforma; 47 casos (8 ambiente + 39 proteção). PR #6: [CI 47513785304](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304), merge `9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8`, 21 blobs. PR #7: [CI 47521535715](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47521535715), merge `23b2fa60b9303aa6199b0a84a7587d9e11f37d83`, 22 blobs, árvore `7c0013502a5180ee43e3fc2a29c15502fe5f44f9`. Ambas as CIs passaram 47/47 em Windows e Ubuntu, nos candidatos de árvores iguais aos merges. RC01 e C.4 reportaram 47/47, TD39 e venv preservada. Até C.4: 14 execuções integrais, 658 aprovações acumuladas (188 remotas), mesmos 47 casos; não ciência ou benchmark. [Registro de implementação](REGISTRO_DE_IMPLEMENTACAO_B1.md).
 
 **Portões:** G-B1-01–08D cumpridos nos escopos aceitos, B1.8.7 encerrada. G-B1-09A prepara minutas e audita prontidão; 09B requer aceite das minutas e autorização de publicação/validação; 09C requer autorização de merge, sincronização e reconciliação; 09D requer autorização de formalização e registros finais. CF01–CF12 devem ser satisfeitos no escopo aprovado. A publicação não encerra B1 por si só. Nenhum portão futuro é aberto por esta revisão.
 
-**Próxima ação:** cumprir os controles autorizados de G-B1-09, com ENT-B1-08 e LNG-EVT0014 como comprovação final. Após encerramento efetivo, deliberar planejamento de B2 — Proveniência mediante autorização própria. Preservar os 41 IDs da matriz, denominadores, propostas e pendências; não criar registros de experimentos para infraestrutura. Fontes de confirmação: [matriz oficial](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit) e [acervo privado de B1](https://drive.google.com/drive/folders/1COWSwlzuqo3KRjJ_Aq562qa7zjpFHk4r); [parecer de auditoria cruzada](https://drive.google.com/file/d/1JFWdR5VV-tuNcDYR0V021QyYuuqldDjL/view).
+**Encerramento efetivo:** B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. A fotografia anterior à formalização permanece registrada na revisão 0.7. Preservar os 41 IDs e os denominadores da matriz. A última sincronização local comprovada pertence ao encerramento de B1, no commit `211159aad2782cd88e4eb9cf2b3dda2077948450`. Não inferir sincronização posterior.
 
-## 9. Histórico de revisões
+## 9. B2 e B3 — implementação preliminar e proteção documental
+
+B2 — Proveniência e B3 — Ingestão permanecem formalmente abertas. B2.1/B2.2 foram aceitas com lacunas; B2.4–B2.6 foram aceitas e integradas preliminarmente pelo [PR #9](https://github.com/fmfelipemartins/lung-nodule-ga/pull/9); B2.3/B2.7 permanecem condicionadas. B3.1–B3.5 foram aceitas no escopo artificial e integradas pelo [PR #11](https://github.com/fmfelipemartins/lung-nodule-ga/pull/11); B3.6/B3.7 não executadas. A intervenção G-PD-01–03 suprimiu PD-OC01 da versão corrente do contexto científico pelo [PR #10](https://github.com/fmfelipemartins/lung-nodule-ga/pull/10); a referência permanece alcançável no histórico, sem reescrita. DC006–DC015 conservam o estado de propostas; P001–P010 permanecem pendentes. B4–B8 e F1–F7 não iniciadas. Nenhuma autenticação do CSV real, expansão, curadoria, experimento científico ou release decorre dessas intervenções.
+
+| Subatividade | Estado no escopo aceito |
+|---|---|
+| B2.1/B2.2 | Investigação documental e condições de uso aceitas com lacunas |
+| B2.3 | Não iniciada: identidade criptográfica, verificação estrutural e manifesto real condicionados |
+| B2.4/B2.5/B2.6 | Schema, dicionário e validação artificial aceitos e integrados |
+| B2.7 | Não iniciada: auditoria e encerramento |
+| B3.1/B3.2/B3.3/B3.4/B3.5 | Contrato, leitura, parser, validação lógica e testes artificiais aceitos e integrados |
+| B3.6/B3.7 | Não iniciadas: validação protegida e encerramento |
+
+| Intervenção | Evidência | Candidato / resultado |
+|---|---|---|
+| G-B2-01 / G-B2-03A | [Proveniência](../dados/PROVENIENCIA_DO_DATASET.md) | Investigação e minutas aceitas, com lacunas; consultas preparadas, sem envio pelo copiloto |
+| G-B2-03B | [CI 47553600850](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47553600850) | `af24974f6194e9db03ef715a9c38d0935d58e18c`; 101/101 por plataforma |
+| G-PD-01–03 | [PR #10](https://github.com/fmfelipemartins/lung-nodule-ga/pull/10), [CI 47554917996](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47554917996) | `25c9162a40c1ccf5a8a2649b9117bf39a00baaec`; 47/47 por plataforma; merge `61cdd5960ae0f6c4e61c7ed1691bbebdec625e27` |
+| G-B2-03C/D | [PR #9](https://github.com/fmfelipemartins/lung-nodule-ga/pull/9), [CI 47555987015](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47555987015) | `799423baeb735d8b9f317e5b6a55a2f285410967`; 101/101 por plataforma; merge `5cfb7467da705f3371307739aa7ad3219c5e73ea` |
+| G-B3-01/02 | [PR #11](https://github.com/fmfelipemartins/lung-nodule-ga/pull/11), [CI 47558463027](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47558463027) | `358f27ff0124ec4e931acc19b1497fd797e43280`; 172/172 por plataforma; merge `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9` |
+
+A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-nodule-ga/tree/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9), commit `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9`, árvore `0ebd03591f21b9b7550cf5f80ab8f1eb334f6d24`, 30 arquivos contém 172 casos distintos: 47 de B1, 54 de B2 e 71 de B3, aprovados em Ubuntu 24.04 e Windows Server 2025 na [CI 47558463027](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47558463027), do candidato `358f27ff0124ec4e931acc19b1497fd797e43280`. A árvore do merge é idêntica à do candidato; não houve execução adicional no SHA de merge. Todos os testes de registros usam fixtures artificiais.
+
+Até o encerramento de B1: 18 execuções integrais, 846 aprovações acumuladas (564 locais, 282 remotas). Depois de B1: quatro workflows, oito jobs e 842 aprovações adicionais, total histórico de 26 execuções integrais e 1.688 aprovações (564 locais, 1.124 remotas). Cada aprovação corresponde a um caso executado em uma plataforma/execução; não são 1.688 casos distintos, evoluções independentes, benchmarks ou resultados científicos. Contagem encerrada no marco tecnológico de G-B3-02; a CI desta revisão documental ainda não é contabilizada.
+
+G-PD-01–03 não alteram os denominadores. A correção da versão corrente não elimina o histórico; G-RD-01 identificou cópia de referência desatualizada no ChatGPT. A substituição permanece pendente, assim como a verificação de outras cópias e permissões. Não reproduzir a referência individual.
+
+G-RD-01 foi aceito; G-RD-02A/B autoriza apenas publicação e validação documental. Merge documental, custódia das novas evidências, matriz, substituição das referências do ChatGPT e sincronização local dependem das autorizações e verificações subsequentes. A matriz permanece na fotografia administrativa de B1 durante esta preparação; não pressupor sincronia automática. A próxima deliberação, após reconciliação, poderá tratar B2.3 protegida ou planejamento artificial de B4, sem autorização implícita para dados reais ou para iniciar B4.
+
+## 10. Histórico de revisões
 
 | Revisão | Data | Escopo | Evidência / status |
 |---|---|---|---|
@@ -202,5 +231,6 @@ Infraestrutura: CPython 3.11.18, uv 0.13.13, pandas direto, NumPy transitivo, py
 | 0.5 | 04/12/2026 | Fotografia Genesis e ACL8.2; estado-alvo ACL | PR #5 integrado; encerramento posterior registrado em LNG-EVT0010. Redação histórica preservada no Git. |
 | 0.6 | 05/12/2026 | Estado B1 e reconciliação | Integrada no PR #7; fotografia histórica preservada no Git. |
 | 0.7 | 05/12/2026 | Prontidão e condição de encerramento B1 | G-B1-09; comprovação de efetivação em LNG-EVT0014 e ENT-B1-08. |
+| 0.8 | 05/12/2026 | Encerramento efetivo de B1, B2/B3 preliminares e G-PD; reconciliação G-RD-02A/B | Candidata; integração e registros administrativos dependem de verificação e autorização próprias. |
 
-As revisões anteriores permanecem preservadas integralmente no Git. Esta revisão consolida a baseline e a condição de encerramento; não altera a versão da aplicação nem autoriza release. Os registros finais são produzidos somente após operações autorizadas e verificadas.
+As revisões anteriores permanecem preservadas integralmente no Git. Esta revisão não altera a versão da aplicação nem autoriza release. Os registros finais são produzidos somente após operações autorizadas e verificadas.

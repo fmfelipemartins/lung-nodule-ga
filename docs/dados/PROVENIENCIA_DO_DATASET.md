@@ -1,10 +1,10 @@
 # Proveniência e condições de uso — LNG-D001
 
-**Revisão 0.1 (minuta) · 05/12/2026**
+**Revisão 0.2 (minuta tecnológica; reconciliação documental candidata) · 05/12/2026**
 
 ## 1. Escopo e autorizações
 
-G-B2-01: investigação documental B2.1/B2.2 executada e aceita com lacunas; comunicações ao orientador e CEP preparadas, sem envio pelo copiloto. G-B2-03A: minutas de B2.4/B2.5 elaboradas e aprovadas para implementação preliminar. G-B2-03B: autorização para branch dedicada, especificações, código, testes artificiais, PR e CI existente, sem merge. Reorganização aprovada: B2.3 (autenticação real) permanece condicionada; B2.7 e B3 não iniciadas. Este registro não encerra B2 nem modifica decisões científicas.
+G-B2-01: investigação documental B2.1/B2.2 executada e aceita com lacunas; comunicações ao orientador e CEP preparadas, sem envio pelo copiloto. G-B2-03A: minutas de B2.4/B2.5 aprovadas; G-B2-03B implementou e validou o candidato sem merge. G-PD-01–03: correção de proteção documental integrada pelo [PR #10](https://github.com/fmfelipemartins/lung-nodule-ga/pull/10), sem reescrita de histórico. G-B2-03C reconciliou a branch; G-B2-03D integrou os cinco arquivos de B2 pelo [PR #9](https://github.com/fmfelipemartins/lung-nodule-ga/pull/9). G-B3-01/02 implementaram e integraram a ingestão preliminar com fixtures exclusivamente artificiais. B2 permanece aberta; B2.3 (autenticação real) e B2.7 não iniciadas. B3 permanece aberta; B3.6/B3.7 e B4 não iniciadas. Este registro não modifica decisões científicas.
 
 ## 2. Identidade histórica
 
@@ -39,11 +39,11 @@ Mantém-se a [política PP01–PP10](../governanca/POLITICA_PROTECAO_DADOS.md). 
 - [Schema declarativo](schema.json): formato próprio, não JSON Schema formal. Distingue domínios de referência e mapeamento efetivo, lacunas explícitas e restrições candidatas. O histórico agregado é documentação, não fixture clínica.
 - [Dicionário](DICIONARIO_DE_DADOS.md): inventário de 17 campos e tabela de projeção verificável, com definições semânticas e fontes.
 - `lung_nodule_ga/provenance.py`: leitura de contrato JSON com detecção de chaves duplicadas; validação declarativa e de coerência da tabela; cálculo de impressão de arquivo fornecido explicitamente e validação de manifesto em memória, sem descoberta automática, escrita, CLI ou execução sobre o CSV.
-- `tests/test_provenance.py`: TB2-01–10, com mutações de especificações e bytes artificiais. Verificação de forma não comprova fonte, autorização nem validade clínica. Não implementa loader, expansão, curadoria ou regras de genes.
+- `tests/test_provenance.py`: TB2-01–10, com mutações de especificações e bytes artificiais. Verificação de forma não comprova fonte, autorização nem validade clínica. B2.6 não implementa loader, expansão, curadoria ou regras de genes; o loader preliminar foi implementado separadamente em B3.
 
 Contrato de manifesto candidato: manifest_version=0.1; dataset_id e source_name opacos (nome sem caminho); scope artificial/protected; verified_at ISO 8601 com fuso; fingerprint contendo file_size_bytes (inteiro não negativo) e sha256 (64 hex minúsculos); limitations não vazias. Sem conteúdo de registros. Nenhuma instância de manifesto real produzida.
 
-Erro estrutural futuro (lista ilegível, comprimentos incompatíveis, centroide incompleto) deve ser separado de anomalia semântica (internalStructure=5, grupos >4, escala incerta). Propostas RE01–12 orientam B3/B4/B5; B2.6 valida apenas contratos, não registros. Identificadores opacos, valores finitos, tipos e preservação do bruto serão detalhados nas etapas pertinentes. Alinhamento semântico continua impeditivo para validar expansão real; permissões aplicáveis continuam impeditivas para operações reais dependentes.
+Erro estrutural (lista ilegível, comprimentos incompatíveis, centroide incompleto) deve ser separado de anomalia semântica (internalStructure=5, grupos >4, escala incerta). Propostas RE01–12 orientam B3/B4/B5; B2.6 valida apenas contratos, não registros. Identificadores opacos, valores finitos, tipos e preservação do bruto foram detalhados preliminarmente no [contrato de ingestão](CONTRATO_DE_INGESTAO.md); a validação real permanece condicionada. Alinhamento semântico continua impeditivo para validar expansão real; permissões aplicáveis continuam impeditivas para operações reais dependentes.
 
 ## 6. Referências rastreáveis
 
@@ -54,4 +54,10 @@ Erro estrutural futuro (lista ilegível, comprimentos incompatíveis, centroide 
 - [CEP-IFCE](https://portal.ifce.edu.br/institucional/pesquisa-pos-graduacao-e-inovacao/comite-de-etica-em-pesquisa/), [INAEP — IA em pesquisas](https://www.gov.br/saude/pt-br/composicao/orgaos-colegiados/inaep/ia-em-pesquisas-com-seres-humanos).
 - [Referências oficiais](../governanca/REFERENCIAS_OFICIAIS_DO_PROJETO.md), [decisões](../governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md), [roadmap](../governanca/ROADMAP_DO_PROJETO.md).
 
-As referências foram recuperadas do trabalho documental já aceito; nenhuma nova consulta institucional ou inspeção de dados é alegada. A revisão final e a avaliação da CI são separadas deste documento.
+As referências foram recuperadas do trabalho documental já aceito; nenhuma nova consulta institucional ou inspeção de dados é alegada. A revisão científica final e a autenticação real continuam separadas deste documento.
+
+## 7. Evidências de integração e limites atuais
+
+A [CI 47553600850](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47553600850) aprovou 101 casos por plataforma no candidato original de B2. Após G-PD, a [CI 47555987015](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47555987015) aprovou os mesmos 101 casos no candidato reconciliado `799423baeb735d8b9f317e5b6a55a2f285410967`; merge `5cfb7467da705f3371307739aa7ad3219c5e73ea` com árvore idêntica. O schema permanece 0.1-draft; dicionário e primitivas preliminares aceitos. Não houve nova identificação do arquivo real. O hash e as contagens da seção 2 são históricos, não manifesto de autenticação atual.
+
+B3.1–B3.5 foram integradas pelo PR #11, com 172 testes por plataforma na CI do candidato. B2.3B poderá aproveitar o loader somente após autorização e verificação das condições de custódia e uso. B2.3A (identidade) e B2.3C (manifesto real) permanecem condicionadas. P001–P010 e DC006–DC015 mantêm seus estados. G-RD-01 foi aceito; G-RD-02A/B autoriza apenas publicação e validação documental. Merge documental, custódia das novas evidências, matriz, substituição das referências do ChatGPT e sincronização local dependem das autorizações e verificações subsequentes. A matriz permanece na fotografia administrativa de B1 durante esta preparação; não pressupor sincronia automática. A próxima deliberação, após reconciliação, poderá tratar B2.3 protegida ou planejamento artificial de B4, sem autorização implícita para dados reais ou para iniciar B4.
