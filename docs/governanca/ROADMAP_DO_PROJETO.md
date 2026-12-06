@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.11 — minuta CF06, reconhecimento operacional B4–B8  
+**Revisão:** 06/12/2026 · 0.12 — candidata CF07, transição prospectiva F1/F2 e F3 artificial  
 **Base de revisão:** [PR #19 integrado, baseline `f872f55`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/f872f55f73568a17dd80833ed86789c5ebd7059a); [revisão 0.10](https://github.com/fmfelipemartins/lung-nodule-ga/blob/f872f55f73568a17dd80833ed86789c5ebd7059a/docs/governanca/ROADMAP_DO_PROJETO.md).  
 **Origem do legado:** [recorte original `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884); [release científica v1.0.0 `50b1b6b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/50b1b6b0c8775d626428bf16030e511c1e554ed6); [estado editorial/engenharia NC13 `9c2757b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/9c2757b061e06fcc9c0156a3f09bb97cb15fcd24).
 
@@ -275,3 +275,19 @@ CF06 prepara reconciliação documental e da matriz sem alteração de critério
 | 0.11 | 06/12/2026 | CF06 — atualização candidata de evidências operacionais B4–B8 | Parecer CF05 aceito com ressalvas; publicação, merge e formalização dependem de autorização própria. |
 
 As revisões anteriores permanecem preservadas integralmente no Git. Esta revisão não altera a versão da aplicação nem autoriza release. Os registros finais são produzidos somente após operações autorizadas e verificadas.
+
+
+## Adendo de transição — CF07, 06/12/2026
+
+CF06 encerrada administrativamente por aceite expresso do pesquisador, com reconciliação dos cinco ambientes registrada em [LNG-EVT0062](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A65:L65). PR #20 integrado; HEAD local reportado `1af6c6aad44cee7431680304a887d1499417db27`, árvore `7050e8e6f54371d2186e7c49b4ad013903c7afac`, 48 caminhos, Git limpo; quatro documentos ratificados no projeto ChatGPT. A validação local utiliza evidência fornecida pelo pesquisador, sem acesso direto à máquina. Contagem histórica após CI do PR #20: 503 casos distintos, 11.347 aprovações acumuladas em 49 suítes por plataforma (47 integrais e duas falhas históricas); não experimentos.
+
+CF07.1–3 aceitas. DC006, DC007, DC011, DC012 e DC013 aprovadas expressamente pelo pesquisador; DC008, DC009, DC010, DC014 e DC015 são escolhas de trabalho provisórias aceitas para planejamento, sem validação acadêmica. CF07.4 consolidada provisoriamente e CF07.5 com parecer condicionado aceito nesta conversa; não equivale a encerramento formal da Fundação. A reunião e as deliberações acadêmicas permanecem pendentes. A autorização de apresentação privada de agregados selecionados é específica à reunião; não é estendida a esta documentação, CI, execução real ou redistribuição. P001–P010 abertas. Nenhuma nova estatística protegida é incluída.
+
+Fundação: 47/57 subatividades aceitas (82,46%); B1–B3 encerradas (3/8), B4–B8 5/7 cada, 8/8 implementadas preliminarmente. F1/F2: planejamento candidato, sem aceite científico; F3–F7 sem execução científica. Zero experimentos e resultados científicos. Versão 0.1.0.dev0 preservada, sem release. Os estados de versões anteriores são fotografias históricas; este adendo registra o estado posterior sem alterar critérios dos contratos.
+
+Ver [Plano integrado CF07–F1/F2](PLANO_CF07_F1_F2.md) e [Registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md).
+
+
+### Trilha prospectiva de desenvolvimento artificial
+
+O pesquisador autorizou explicitamente planejamento F1/F2 em paralelo às pendências B4–B8. A partir da integração autorizada deste adendo, fica permitida prototipação de F3 exclusivamente com fixtures artificiais inventadas, sem uso de CSV real, partições, artefatos protegidos ou parâmetros derivados de dados reais. Esta exceção prospectiva delimita a regra histórica de não iniciar motor durante a Fundação; não dispensa nem altera critérios de aceite de B4–B8. O contrato técnico F3 e a implementação requerem branch dedicada e testes; merge e release mantêm autorização própria. F1/F2 seguem candidatos; nenhum experimento real, ajuste por dados reais, acesso a holdout, alteração de split ou congelamento automático. Portão real exige proveniência e semântica adequadas ao recorte, condições de uso, curadoria, protocolo pré-especificado, split congelado e autorização específica. F5 continua condicional; F4–F7 serão desenvolvidas incrementalmente sob os respectivos portões. Não interpretar o avanço artificial como conclusão científica.

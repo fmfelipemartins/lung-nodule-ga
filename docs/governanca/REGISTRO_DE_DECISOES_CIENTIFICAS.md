@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.2 — minuta CF06; estados científicos preservados  
+**Revisão:** 06/12/2026 · 0.3 — candidata CF07; aceites e escolhas provisórias  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Política
@@ -19,20 +19,20 @@ Registro vivo canônico proposto para o GitHub. IDs estáveis; incluir data, ori
 | DC004 | 04/12/2026, pesquisador | Pasta Drive e matriz de experimentos integram configuração base | [Pasta](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) e [matriz](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit); acesso e pertencimento verificados. |
 | DC005 | 04/12/2026, pesquisador | Referenciar NatGenAI e NSGA-II por links, não exigir PDFs | Índice mestre com versão e DOI. Orientação organizacional; obter originais legítimos para leitura. |
 
-## 3. Propostas para validação
+## 3. Propostas e deliberações (histórico preservado)
 
 | ID | Status | Proposta | Justificativa / critério de adoção |
 |---|---|---|---|
-| DC006 | Proposta | CSV bruto imutável; hash e versão | Reproduzir transformação sem perda; aprovar contrato de dados |
-| DC007 | Proposta | Identificadores originais e índice de anotação para proveniência, fora dos genes | Impedir vazamento e permitir rastreabilidade; definir chave completa |
-| DC008 | Proposta | Particionamento agrupado por paciente | Evitar contaminação entre observações dependentes; comprovar interseções vazias e distribuição adequada |
-| DC009 | Proposta | Preservar cinco níveis de malignidade inicialmente | Não excluir incerteza sem hipótese; validar rótulo e finalidade |
-| DC010 | Proposta | Indistinguibilidade operacional como meta, qualidade como requisitos simultâneos | Herança de 21/11; requer discussão com Saulo e definição de avaliadores/limiares |
-| DC011 | Proposta | Iniciar pela engenharia de dados, `v0.1.0` | Evitar alterações algorítmicas antes de definir representação; validar roadmap |
-| DC012 | Proposta | GitHub canônico, matriz para acompanhamento, ChatGPT cópias de referência | Evitar versões concorrentes; aprovar organização e publicar por PR |
-| DC013 | Proposta | Dados brutos/processados excluídos do Git até verificação de uso/redistribuição | Evitar exposição; revisar exigências institucionais e configurações de acesso |
-| DC014 | Proposta | Avaliação discriminativa pós-geração, sem uso adaptativo de holdout | Salvaguarda herdada; pré-especificar protocolo |
-| DC015 | Proposta | Comparação de baselines, incluindo métodos estatísticos e eventualmente neurais | Não pressupor superioridade da evolução; igualar condições pertinentes |
+| DC006 | Definida pelo pesquisador (06/12/2026; adendo) | CSV bruto imutável; hash e versão | Reproduzir transformação sem perda; aprovar contrato de dados |
+| DC007 | Definida pelo pesquisador (06/12/2026; adendo) | Identificadores originais e índice de anotação para proveniência, fora dos genes | Impedir vazamento e permitir rastreabilidade; definir chave completa |
+| DC008 | Proposta; escolha de trabalho aceita provisoriamente | Particionamento agrupado por paciente | Evitar contaminação entre observações dependentes; comprovar interseções vazias e distribuição adequada |
+| DC009 | Proposta; escolha de trabalho aceita provisoriamente | Preservar cinco níveis de malignidade inicialmente | Não excluir incerteza sem hipótese; validar rótulo e finalidade |
+| DC010 | Proposta; escolha de trabalho aceita provisoriamente | Indistinguibilidade operacional como meta, qualidade como requisitos simultâneos | Herança de 21/11; requer discussão com Saulo e definição de avaliadores/limiares |
+| DC011 | Definida pelo pesquisador (06/12/2026; adendo) | Iniciar pela engenharia de dados, `v0.1.0` | Evitar alterações algorítmicas antes de definir representação; validar roadmap |
+| DC012 | Definida pelo pesquisador (06/12/2026; adendo) | GitHub canônico, matriz para acompanhamento, ChatGPT cópias de referência | Evitar versões concorrentes; aprovar organização e publicar por PR |
+| DC013 | Definida pelo pesquisador (06/12/2026; adendo) | Dados brutos/processados excluídos do Git até verificação de uso/redistribuição | Evitar exposição; revisar exigências institucionais e configurações de acesso |
+| DC014 | Proposta; escolha de trabalho aceita provisoriamente | Avaliação discriminativa pós-geração, sem uso adaptativo de holdout | Salvaguarda herdada; pré-especificar protocolo |
+| DC015 | Proposta; escolha de trabalho aceita provisoriamente | Comparação de baselines, incluindo métodos estatísticos e eventualmente neurais | Não pressupor superioridade da evolução; igualar condições pertinentes |
 
 ## 4. Pendências científicas e técnicas
 
@@ -87,3 +87,26 @@ Próxima revisão / decisão substituída:
 ```
 
 Relacionar mudanças ao [contexto](CONTEXTO_CIENTIFICO_DO_PROJETO.md), [roadmap](ROADMAP_DO_PROJETO.md) e matriz experimental. Não registrar aprovação do orientador sem evidência explícita.
+
+
+## Adendo de transição — CF07, 06/12/2026
+
+CF06 encerrada administrativamente por aceite expresso do pesquisador, com reconciliação dos cinco ambientes registrada em [LNG-EVT0062](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A65:L65). PR #20 integrado; HEAD local reportado `1af6c6aad44cee7431680304a887d1499417db27`, árvore `7050e8e6f54371d2186e7c49b4ad013903c7afac`, 48 caminhos, Git limpo; quatro documentos ratificados no projeto ChatGPT. A validação local utiliza evidência fornecida pelo pesquisador, sem acesso direto à máquina. Contagem histórica após CI do PR #20: 503 casos distintos, 11.347 aprovações acumuladas em 49 suítes por plataforma (47 integrais e duas falhas históricas); não experimentos.
+
+CF07.1–3 aceitas. DC006, DC007, DC011, DC012 e DC013 aprovadas expressamente pelo pesquisador; DC008, DC009, DC010, DC014 e DC015 são escolhas de trabalho provisórias aceitas para planejamento, sem validação acadêmica. CF07.4 consolidada provisoriamente e CF07.5 com parecer condicionado aceito nesta conversa; não equivale a encerramento formal da Fundação. A reunião e as deliberações acadêmicas permanecem pendentes. A autorização de apresentação privada de agregados selecionados é específica à reunião; não é estendida a esta documentação, CI, execução real ou redistribuição. P001–P010 abertas. Nenhuma nova estatística protegida é incluída.
+
+Fundação: 47/57 subatividades aceitas (82,46%); B1–B3 encerradas (3/8), B4–B8 5/7 cada, 8/8 implementadas preliminarmente. F1/F2: planejamento candidato, sem aceite científico; F3–F7 sem execução científica. Zero experimentos e resultados científicos. Versão 0.1.0.dev0 preservada, sem release. Os estados de versões anteriores são fotografias históricas; este adendo registra o estado posterior sem alterar critérios dos contratos.
+
+Ver [Plano integrado CF07–F1/F2](PLANO_CF07_F1_F2.md) e [Registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md).
+
+### Redações aprovadas expressamente (CF07.2)
+
+| ID | Redação aprovada | Limite |
+|---|---|---|
+| DC006 | O dataset bruto deverá permanecer imutável. Sua identidade será registrada por hash criptográfico, e todas as transformações deverão produzir estruturas derivadas, com proveniência e rastreabilidade documentadas. | Não certifica proveniência, licença ou validade semântica. |
+| DC007 | Os identificadores originais e os localizadores das anotações serão preservados para rastreabilidade e agrupamento, mas não integrarão o espaço de atributos gerativos. | Não define genes definitivos, malignidade ou centroide. |
+| DC011 | O desenvolvimento seguirá a estratégia incremental estabelecida no roadmap, priorizando a Fundação de Dados e seus requisitos pertinentes antes da implementação do motor evolutivo. | Adendo prospectivo permite exclusivamente prototipação artificial após integração; não encerra B4–B8 nem aprova release. |
+| DC012 | O GitHub será a fonte canônica do código e da documentação versionada. A matriz experimental será a referência de acompanhamento das investigações, execuções, resultados e decisões. O Drive será utilizado para custódia autorizada de materiais acadêmicos e evidências, o VS Code para desenvolvimento local e o ChatGPT para apoio científico e tecnológico. | Não presume sincronização automática. |
+| DC013 | Dados brutos, dados processados e artefatos protegidos não serão versionados no Git nem transferidos para ambientes externos sem avaliação e autorização específicas. O versionamento utilizará preferencialmente fixtures artificiais, código, configurações e documentação autorizada. | Não certifica anonimização ou conformidade institucional; P010 permanece aberta. |
+
+As cinco propostas restantes não são promovidas a decisões acadêmicas definitivas. A redação original das propostas permanece preservada na tabela da seção 3 e no Git. A afirmação de estados preservados em 5.1 refere-se à fotografia CF05.

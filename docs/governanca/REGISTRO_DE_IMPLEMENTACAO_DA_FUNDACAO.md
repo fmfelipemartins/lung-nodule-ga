@@ -1,7 +1,7 @@
 # Registro de implementação da Fundação de Dados
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
-**Revisão:** 0.3 · 06/12/2026 — minuta CF06, reconhecimento operacional B4–B8  
+**Revisão:** 0.4 · 06/12/2026 — candidata CF07, transição prospectiva  
 **Escopo:** registrar evidências operacionais e auditoria CF05; nenhum novo processamento, aceite de subatividade, divulgação ou release nesta revisão.
 
 ## 1. Estado
@@ -137,3 +137,16 @@ LNG-EVT0053 é o último evento oficial verificado antes desta minuta. Os totais
 ## 9. Próximo marco
 
 CF06: preparar revisão documental agrupada em branch dedicada apenas após autorização; revisar novos conteúdos por PP07, preservar estados formais, realizar CI artificial, auditar diff, solicitar merge separado e reconciliar matriz/Drive/referências após operações confirmadas. Complementar a EDA localmente sem consultar holdout. CF07 e F1–F7 permanecem condicionadas. Não executar novamente o CSV para repetir evidências já reportadas.
+
+
+## Adendo de transição — CF07, 06/12/2026
+
+CF06 encerrada administrativamente por aceite expresso do pesquisador, com reconciliação dos cinco ambientes registrada em [LNG-EVT0062](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A65:L65). PR #20 integrado; HEAD local reportado `1af6c6aad44cee7431680304a887d1499417db27`, árvore `7050e8e6f54371d2186e7c49b4ad013903c7afac`, 48 caminhos, Git limpo; quatro documentos ratificados no projeto ChatGPT. A validação local utiliza evidência fornecida pelo pesquisador, sem acesso direto à máquina. Contagem histórica após CI do PR #20: 503 casos distintos, 11.347 aprovações acumuladas em 49 suítes por plataforma (47 integrais e duas falhas históricas); não experimentos.
+
+CF07.1–3 aceitas. DC006, DC007, DC011, DC012 e DC013 aprovadas expressamente pelo pesquisador; DC008, DC009, DC010, DC014 e DC015 são escolhas de trabalho provisórias aceitas para planejamento, sem validação acadêmica. CF07.4 consolidada provisoriamente e CF07.5 com parecer condicionado aceito nesta conversa; não equivale a encerramento formal da Fundação. A reunião e as deliberações acadêmicas permanecem pendentes. A autorização de apresentação privada de agregados selecionados é específica à reunião; não é estendida a esta documentação, CI, execução real ou redistribuição. P001–P010 abertas. Nenhuma nova estatística protegida é incluída.
+
+Fundação: 47/57 subatividades aceitas (82,46%); B1–B3 encerradas (3/8), B4–B8 5/7 cada, 8/8 implementadas preliminarmente. F1/F2: planejamento candidato, sem aceite científico; F3–F7 sem execução científica. Zero experimentos e resultados científicos. Versão 0.1.0.dev0 preservada, sem release. Os estados de versões anteriores são fotografias históricas; este adendo registra o estado posterior sem alterar critérios dos contratos.
+
+Ver [Plano integrado CF07–F1/F2](PLANO_CF07_F1_F2.md) e [Registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md).
+
+O parecer condicionado mantém CB4-19/20 a CB8-19/20 sem aceite adicional. B8.6 possui agora evidência de reconciliação CF06, mas isso não satisfaz integralmente seu contrato. Nenhuma alteração nos contratos de dados.
