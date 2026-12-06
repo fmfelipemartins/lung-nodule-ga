@@ -2,12 +2,12 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 04/12/2026 · 0.1 (minuta para revisão do pesquisador)  
+**Revisão:** 06/12/2026 · 0.2 — atualização factual G-RA-03; formulação científica preservada  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Identidade e situação inicial
 
-Projeto principal da pesquisa de mestrado no PPGCC/IFCE, sob orientação do Prof. Dr. Saulo Anderson Freitas de Oliveira. Em 04/12/2026 o pesquisador definiu a base `lung_nodule_image_metadata.csv` como objeto de estudo de agora em diante. Iris Generativa/NatGenAI e Iris GA Minimal permanecem antecedentes exploratórios e de prototipação. Não existe resultado experimental Lung Nodule GA validado nesta data. A fase atual é fundação e migração documental.
+Projeto principal da pesquisa de mestrado no PPGCC/IFCE, sob orientação do Prof. Dr. Saulo Anderson Freitas de Oliveira. Em 04/12/2026 o pesquisador definiu a base `lung_nodule_image_metadata.csv` como objeto de estudo de agora em diante. Iris Generativa/NatGenAI e Iris GA Minimal permanecem antecedentes exploratórios e de prototipação. Não existe resultado experimental Lung Nodule GA validado nesta data. A fundação tecnológica B1–B8 está implementada preliminarmente; B1 encerrada, B2–B8 formalmente abertas. G-RA-03 reconcilia a documentação, sem nova validação com dados reais. F1–F7 não iniciadas.
 
 Infraestrutura: [GitHub](https://github.com/fmfelipemartins/lung-nodule-ga), [pasta Drive](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun), [matriz experimental](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit). O pesquisador informou criação do projeto ChatGPT e anexação de oito arquivos (CSV, dois relatórios de 2024 e cinco textos clássicos); a captura de tela confirma a lista. O GitHub é canônico para código e documentos; a matriz é canônica para acompanhamento, vinculando evidências. Ver [referências oficiais](REFERENCIAS_OFICIAIS_DO_PROJETO.md).
 
@@ -18,7 +18,7 @@ Infraestrutura: [GitHub](https://github.com/fmfelipemartins/lung-nodule-ga), [pa
 
 A orientação substitui a necessidade de consenso na nova representação, não as decisões históricas de 2024. Não autoriza automaticamente remover classe 3, usar apenas semânticos, escolher tipo de gerador ou fazer split por linha.
 
-## 3. Base de dados: verificação de integridade em 04/12/2026
+## 3. Base de dados: verificação histórica de integridade em 04/12/2026 (não revalidada nesta intervenção)
 
 Leitura computacional integral do arquivo local: CSV UTF-8, vírgula, 1.440.812 bytes, SHA-256 `742f927821230fced1459ed19795ed38da093e9d8c921c58a8de606dcc37c7dc`. 2.625 linhas, 17 colunas, 875 pacientes, 2.625 chaves Patient ID + Nodule ID distintas, zero células vazias e zero linhas integrais repetidas. As 13 listas foram interpretadas com `ast.literal_eval`; seus comprimentos coincidem em cada linha. A soma é 6.789 anotações antes de curadoria; alinhamento semântico por posição ainda depende de confirmação da extração.
 
@@ -83,4 +83,4 @@ Os relatórios de 26/06/2024 e 22/07/2024 estudaram consenso, classificação, S
 
 ## 7. Próximo marco e pendências
 
-`v0.1.0` é proposta de versão de dados/engenharia, não release criada. Antes de implementar motores: confirmar origem, preparar repositório local, validar dataset expandido, documentar decisões e organizar matriz. Tratamento do código inválido, escopo das categorias, anotações acima de quatro, split e representação estão abertos. Ver [registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md) e [roadmap](ROADMAP_DO_PROJETO.md). A aprovação de uso de dados médicos, termos de redistribuição e exigências éticas/institucionais deve ser confirmada antes de disponibilização externa. Não há finalidade de diagnóstico clínico nesta proposta.
+`v0.1.0` é proposta de versão de dados/engenharia, não release criada. Antes de implementar motores: concluir a reconciliação administrativa, formalizar autorizações e lacunas de origem, validar o dataset em ambiente protegido, documentar decisões e organizar a matriz. Os módulos de proveniência, ingestão, expansão, curadoria, EDA e segregação foram validados com fixtures artificiais; não equivalem a um dataset expandido real validado. Consultar o [registro consolidado da Fundação](REGISTRO_DE_IMPLEMENTACAO_DA_FUNDACAO.md). Tratamento do código inválido, escopo das categorias, anotações acima de quatro, split e representação estão abertos. Ver [registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md) e [roadmap](ROADMAP_DO_PROJETO.md). A aprovação de uso de dados médicos, termos de redistribuição e exigências éticas/institucionais deve ser confirmada antes de disponibilização externa. Não há finalidade de diagnóstico clínico nesta proposta.
