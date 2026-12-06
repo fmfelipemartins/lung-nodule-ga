@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.4 — minuta CF06, formulação científica preservada  
+**Revisão:** 06/12/2026 · 0.5 — candidata CF07, planejamento científico provisório  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Identidade e situação inicial
@@ -90,3 +90,14 @@ Os relatórios de 26/06/2024 e 22/07/2024 estudaram consenso, classificação, S
 ## 7. Próximo marco e pendências
 
 `v0.1.0` é proposta de versão de dados/engenharia, não release criada. Antes de implementar motores: reconhecer as evidências operacionais de B4–B8, complementar a revisão local da EDA, formalizar lacunas de origem e deliberar critérios de aceite e decisões científicas, com autorizações específicas. Os módulos possuem validação artificial e evidências locais protegidas condicionais, não validação semântica integral. Consultar o [registro consolidado da Fundação](REGISTRO_DE_IMPLEMENTACAO_DA_FUNDACAO.md). Tratamento do código inválido, escopo das categorias, anotações acima de quatro, split e representação estão abertos. Ver [registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md) e [roadmap](ROADMAP_DO_PROJETO.md). As condições de uso de dados, termos de redistribuição e exigências éticas/institucionais devem ser confirmadas nas instâncias competentes antes de disponibilização externa. Não há finalidade de diagnóstico clínico nesta proposta.
+
+
+## Adendo de transição — CF07, 06/12/2026
+
+CF06 encerrada administrativamente por aceite expresso do pesquisador, com reconciliação dos cinco ambientes registrada em [LNG-EVT0062](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A65:L65). PR #20 integrado; HEAD local reportado `1af6c6aad44cee7431680304a887d1499417db27`, árvore `7050e8e6f54371d2186e7c49b4ad013903c7afac`, 48 caminhos, Git limpo; quatro documentos ratificados no projeto ChatGPT. A validação local utiliza evidência fornecida pelo pesquisador, sem acesso direto à máquina. Contagem histórica após CI do PR #20: 503 casos distintos, 11.347 aprovações acumuladas em 49 suítes por plataforma (47 integrais e duas falhas históricas); não experimentos.
+
+CF07.1–3 aceitas. DC006, DC007, DC011, DC012 e DC013 aprovadas expressamente pelo pesquisador; DC008, DC009, DC010, DC014 e DC015 são escolhas de trabalho provisórias aceitas para planejamento, sem validação acadêmica. CF07.4 consolidada provisoriamente e CF07.5 com parecer condicionado aceito nesta conversa; não equivale a encerramento formal da Fundação. A reunião e as deliberações acadêmicas permanecem pendentes. A autorização de apresentação privada de agregados selecionados é específica à reunião; não é estendida a esta documentação, CI, execução real ou redistribuição. P001–P010 abertas. Nenhuma nova estatística protegida é incluída.
+
+Fundação: 47/57 subatividades aceitas (82,46%); B1–B3 encerradas (3/8), B4–B8 5/7 cada, 8/8 implementadas preliminarmente. F1/F2: planejamento candidato, sem aceite científico; F3–F7 sem execução científica. Zero experimentos e resultados científicos. Versão 0.1.0.dev0 preservada, sem release. Os estados de versões anteriores são fotografias históricas; este adendo registra o estado posterior sem alterar critérios dos contratos.
+
+Ver [Plano integrado CF07–F1/F2](PLANO_CF07_F1_F2.md) e [Registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md).
