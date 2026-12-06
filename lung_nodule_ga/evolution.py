@@ -224,7 +224,7 @@ class Result:  # Armazena toda a trajetória.
         return sum(p.rejection is not None for p in self.proposals)  # Não conta pais reutilizados.
 
 
-def evolve(reference: list[Vector] | tuple[Vector, ...], config: Config = Config()) -> Result:  # Executa somente referência artificial em memória.
+def evolve(reference: list[Vector] | tuple[Vector, ...], config: Config = Config(), *, survivor=None) -> Result:  # Executa somente referência artificial em memória.
     if not isinstance(reference, (list, tuple)) or not 5 <= len(reference) <= 4096:  # Limita e valida forma.
         raise ValueError("F3_REFERENCIA")  # Exige matriz artificial não vazia.
     if not isinstance(config, Config):  # Confere configuração.
@@ -263,6 +263,10 @@ def evolve(reference: list[Vector] | tuple[Vector, ...], config: Config = Config
             if valid:  # Exclui inválidos da seleção.
                 children.append(proposal)  # Adiciona filho avaliado.
         if children:  # Preserva pais quando todos rejeitados.
-            population = survive(population + children, config.population)  # Aplica elitismo.
+            pool = population + children  # Reúne candidatos válidos.
+            population = survive(pool, config.population) if survivor is None else survivor(pool, config.population, scale, reference_z)  # Seleciona sobreviventes conforme intervenção.
+            allowed = {p.id: p for p in pool}  # Indexa candidatos válidos.
+            if len(population) != config.population or len({p.id for p in population}) != config.population or any(allowed.get(p.id) != p for p in population):  # Confere sobrevivência.
+                raise ValueError("F3_SELECAO_INVALIDA")  # Rejeita substituição inconsistente.
         history.append(tuple(p.id for p in population))  # Registra sobrevivência.
     return Result(config, scale, tuple(ledger), tuple(history), tuple(population), fit_seconds, perf_counter() - start)  # Retorna evidência completa.
