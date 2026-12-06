@@ -1,0 +1,82 @@
+# Registro de implementação da Fundação de Dados
+
+**Projeto:** Lung Nodule GA — PPGCC/IFCE  
+**Revisão:** 0.1 · 06/12/2026 — candidata G-RA-03  
+**Escopo:** consolidação tecnológica preliminar B1–B8 e reconciliação administrativa; sem uso novo do CSV real.
+
+## 1. Estado
+
+Fundação de Dados: 8/8 blocos com implementação tecnológica integrada, 1/8 formalmente encerrado (12,5%); 43/57 subatividades aceitas nos respectivos escopos (75,44%): B1 8/8 e B2–B8 5/7 cada. Esses denominadores não medem progresso científico. F1–F7: 0/7. v0.1.0 permanece proposta.
+
+A [baseline tecnológica B8](https://github.com/fmfelipemartins/lung-nodule-ga/tree/93052c13dd66e26f8892dc129e9c68131898ebd1) de 05/12/2026 possui commit `93052c13dd66e26f8892dc129e9c68131898ebd1`, árvore `29b80f0ad789814b7e21587f64a1e1593b61835b`, 47 blobs (699.896 bytes). A suíte nessa fotografia contém 503 casos distintos; a [CI definitiva](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47579962227) aprovou 503/503 em Windows e Ubuntu no candidato `036b8152ddeda3fc98bfe22f83e2ae47553d9cf8`, cuja árvore é idêntica à do merge. Não houve execução adicional no SHA de merge.
+
+B1 permanece encerrada conforme [registro específico](REGISTRO_DE_IMPLEMENTACAO_B1.md). B2/B3 permanecem nos escopos descritos no [roadmap](ROADMAP_DO_PROJETO.md). O acervo de B2/B3 contém 17 objetos conforme a reconciliação G-RD-02; sua revisão documental histórica PA01 continua pendente.
+
+| Bloco | Implementação e teste artificial | Estado formal |
+|---|---|---|
+| B4 | Expansão simultânea, localizadores e preservação dos vínculos; [PR #13](https://github.com/fmfelipemartins/lung-nodule-ga/pull/13), 244 casos | 5/7; B4.6–B4.7 pendentes |
+| B5 | Curadoria não destrutiva, diagnósticos e reconciliação; [PR #14](https://github.com/fmfelipemartins/lung-nodule-ga/pull/14), 323 casos | 5/7; B5.6–B5.7 pendentes |
+| B6 | EDA e representação candidata; [PR #15](https://github.com/fmfelipemartins/lung-nodule-ga/pull/15), 379 casos | 5/7; B6.6–B6.7 pendentes |
+| B7 | Split agrupado artificial, manifesto e validação; [PR #16](https://github.com/fmfelipemartins/lung-nodule-ga/pull/16), 443 casos | 5/7; B7.6–B7.7 pendentes |
+| B8 | Consolidação transversal e recibos de partição; [PR #17](https://github.com/fmfelipemartins/lung-nodule-ga/pull/17), 503 casos | 5/7; B8.6–B8.7 pendentes |
+
+## 2. Evidências de B4–B8
+
+| Bloco | PR | CI (Windows / Ubuntu) | Merge |
+|---|---|---|---|
+| B4 | [#13](https://github.com/fmfelipemartins/lung-nodule-ga/pull/13) | [47569397717](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47569397717): 244/244 em cada | `d9f51c12a37e02b2b21af1103ea7ed9af64efc19` |
+| B5 | [#14](https://github.com/fmfelipemartins/lung-nodule-ga/pull/14) | [47571259294](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47571259294): 323/323 em cada | `9659398a45aaab6e0abcbe5630169ce4958e2ed4` |
+| B6 | [#15](https://github.com/fmfelipemartins/lung-nodule-ga/pull/15) | [47574819288](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47574819288): 379/379 em cada | `aec6f416615d60b3bfffda68bd63ac9a56236ed7` |
+| B7 | [#16](https://github.com/fmfelipemartins/lung-nodule-ga/pull/16) | [47577107659](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47577107659): 443/443 em cada | `8312a669c18dab55b3760a093d9ac17e8c544a29` |
+| B8 | [#17](https://github.com/fmfelipemartins/lung-nodule-ga/pull/17) | [47579866645](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47579866645): 502/503 em cada; [47579962227](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47579962227): 503/503 em cada | `93052c13dd66e26f8892dc129e9c68131898ebd1` |
+
+A execução inicial de B8 falhou nos dois sistemas em `test_contract[diagnostics]` por ausência da expressão “sem renumerar” no contrato de consolidação. A correção documental está no candidato definitivo. Preservam-se ambos os resultados. As CIs avaliaram candidatos de PR, cujas árvores foram preservadas nos merges; não são execuções adicionais no SHA dos merges. Os resultados são validação de engenharia com fixtures artificiais, não resultados científicos.
+
+Contagem histórica até B8 (antes da CI de G-RA-03): 40 execuções de suíte por plataforma, das quais 38 integralmente aprovadas e duas com uma falha cada; 6.820 aprovações acumuladas (564 locais e 6.256 remotas), não casos distintos, evoluções independentes, benchmarks ou resultados científicos. À fotografia G-RD-02 (28 execuções, 2.032 aprovações) somam-se 12 execuções, 4.788 aprovações e duas falhas históricas de B4–B8.
+
+## 3. Contratos e limites
+
+- B4: uma anotação por amostra, expansão simultânea, quatro identificadores de origem e localizadores. Comprimentos compatíveis não comprovam alinhamento semântico.
+- B5: política preliminar não destrutiva, sem correção, exclusão ou imputação arbitrária. Diagnósticos e limitações preservados.
+- B6: estatísticas por natureza de atributo, dependências e representação candidata de 11 genes; papel da malignidade e centroide ainda em discussão. Notebook artificial não equivale à execução em kernel Jupyter ou à EDA protegida.
+- B7: segregação artificial por paciente, algoritmo determinístico e configuração explícita, com manifesto e validação. Não há partições reais aprovadas.
+- B8: preparação e validação de visões/recibos de partição e EDA restrita ao treino. Hashes não são assinatura, autenticação ou controle de acesso; validação local isolada não comprova completude global. O custodiante deve validar o conjunto integral.
+
+Consulte os contratos em [docs/dados](../dados/) e a política [PP01–PP10](POLITICA_PROTECAO_DADOS.md). Não há motor evolutivo, experimentos Lung Nodule, evidência de indistinguibilidade ou release.
+
+## 4. Encerramento administrativo G-RA-02B
+
+G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/25 objetos no [acervo privado B4–B8](https://drive.google.com/drive/folders/1ITUA9FyQmSEXRfRP8yAiZ4y6jhxxRUsO), 882.273 bytes, hashes e tamanhos integralmente conferidos após recuperação independente do Drive; inventário SHA-256 `ecc105145b10ae05a5f42a68326b669514f40db5b76904d75ccaf79df9d8d541`. Permissões privadas verificadas; triagem por seis padrões sem sinalizações, sem certificação de ausência de informações sensíveis. Restam 43 pendências (7 administrativas, 16 tecnológicas, 10 científicas P001–P010 e 10 propostas DC006–DC015). A matriz, o clone local e as referências ChatGPT ainda exigem reconciliação; PA01–PA07 permanecem abertas. Nenhuma autorização de uso do CSV real, mudança científica, merge ou release decorre da atualização documental.
+
+| Objeto | Quantidade |
+|---|---:|
+| Registros de integração PR13–PR17 | 5 |
+| Registros estruturados CI | 6 |
+| Logs Windows e Ubuntu | 12 |
+| Manifesto tecnológico | 1 |
+| Inventário | 1 |
+| Total | 25 |
+
+[Inventário preservado](https://drive.google.com/file/d/1E-Mni4xz7A7yNTlpIxCUq6gK-Gy6fqxA/view). [Manifesto tecnológico](https://drive.google.com/file/d/1jCZcosBU-Tktw6ER7UtY6lLEMsya0ytk/view). O inventário original mantém seu estado textual de pré-transferência para preservar o hash; o aceite posterior é registrado aqui, não por reescrita do inventário. Os 24 objetos e o próprio inventário foram verificados por leitura independente das cópias recuperadas do Drive. A coleta local reportou zero divergências em relação aos 12 hashes anteriores. Permissões verificadas: proprietário exclusivamente, sem compartilhamento. Triagem de padrões e inspeção contextual não certificam anonimização. Nenhum dado clínico real foi acessado nesta reconciliação.
+
+PA08 (B4), PA09 (B5), PA10 (B6), PA11 (B7), PA12 (B8): encerradas por aceite expresso do pesquisador em 06/12/2026. O aceite administrativo não encerra B2–B8.
+
+## 5. Pendências remanescentes (43)
+
+| ID | Descrição |
+|---|---|
+| PA01 | Atualizar parecer parcial histórico B2/B3 (RD-PAR-01) |
+| PA02 | Substituir referências desatualizadas no ChatGPT |
+| PA03 | Adicionar referências de componentes da Fundação |
+| PA04 | Auditar referências e inventário |
+| PA05 | Sincronizar clone local |
+| PA06 | Executar e verificar suíte local |
+| PA07 | Reconciliação agrupada e registros finais |
+
+16 tecnológicas: B2.3A (identidade criptográfica), B2.3B (estrutura protegida), B2.3C (manifesto real), B2.7; B3.6 e B3.7; B4.6 e B4.7; B5.6 e B5.7; B6.6 e B6.7; B7.6 e B7.7; B8.6 e B8.7. Preservar dependências, escopos e autorizações. Nenhuma execução protegida implícita.
+
+10 científicas P001–P010 e 10 propostas DC006–DC015: conteúdo e estado preservados integralmente no [registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md). Não renumerar ou alterar por reconciliação.
+
+## 6. Continuidade
+
+G-RA-03: revisão documental em branch dedicada, sem merge antecipado. PA01 permanece aberta. G-RA-04: matriz; G-RA-05: sincronização e suíte local; G-RA-06: referências ChatGPT; G-RA-07: verificação administrativa final. Evitar duplicação de controles e concentrar registros necessários à pesquisa. F1 e operações reais dependem de deliberação própria.

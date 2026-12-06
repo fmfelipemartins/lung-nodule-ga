@@ -3,8 +3,8 @@
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
 **Data das evidências:** 04–05/12/2026  
-**Revisão documental:** 0.4 — reconciliação B2/B3 e distinção local/remoto; candidata  
-**Escopo:** Genesis 16 e B1 (fotografias locais históricas); referência remota posterior e limites de sincronização  
+**Revisão documental:** 0.5 — reconciliação remota B8 e execução local de custódia; candidata  
+**Escopo:** Genesis 16 e B1 (fotografias locais históricas), referência remota B8 e custódia G-RA-02B; sem sincronização do clone comprovada  
 **Referência:** [Roadmap, revisão 0.3](https://github.com/fmfelipemartins/lung-nodule-ga/blob/4e47f7892639a39b912a5ab333c44bdc3f69eeab/docs/governanca/ROADMAP_DO_PROJETO.md)
 
 ## 1. Finalidade e limites
@@ -211,6 +211,14 @@ A última sincronização local comprovada de B1 foi registrada no encerramento 
 
 A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-nodule-ga/tree/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9), commit `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9`, árvore `0ebd03591f21b9b7550cf5f80ab8f1eb334f6d24`, 30 arquivos é remota. A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-nodule-ga/tree/1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9), commit `1bb95617d3fb4efd00091c6cc2d7501c7f14d7d9`, árvore `0ebd03591f21b9b7550cf5f80ab8f1eb334f6d24`, 30 arquivos contém 172 casos distintos: 47 de B1, 54 de B2 e 71 de B3, aprovados em Ubuntu 24.04 e Windows Server 2025 na [CI 47558463027](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47558463027), do candidato `358f27ff0124ec4e931acc19b1497fd797e43280`. A árvore do merge é idêntica à do candidato; não houve execução adicional no SHA de merge. Todos os testes de registros usam fixtures artificiais. B2/B3 não introduziram dependências ou alterações no lock. Não foi consultado o estado atual do VS Code, clone, índice ou venv; não declarar HEAD local, status limpo ou 172 testes locais atuais. A futura sincronização, preferencialmente após integração documental, exige autorização, preflight do Git, atualização não destrutiva, índice/manifesto conferidos e testes artificiais. Nenhum acesso ao CSV real nessa intervenção.
 
+## 12.1. Atualização factual em 06/12/2026
+
+A [baseline tecnológica B8](https://github.com/fmfelipemartins/lung-nodule-ga/tree/93052c13dd66e26f8892dc129e9c68131898ebd1) de 05/12/2026 possui commit `93052c13dd66e26f8892dc129e9c68131898ebd1`, árvore `29b80f0ad789814b7e21587f64a1e1593b61835b`, 47 blobs (699.896 bytes). A suíte nessa fotografia contém 503 casos distintos; a [CI definitiva](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47579962227) aprovou 503/503 em Windows e Ubuntu no candidato `036b8152ddeda3fc98bfe22f83e2ae47553d9cf8`, cuja árvore é idêntica à do merge. Não houve execução adicional no SHA de merge.
+
+Em G-RA-02B, o pesquisador reportou CPython 3.11.18, GitHub CLI 2.106.1, autenticação em conta autorizada via keyring, protocolo HTTPS sem integração adicional de credenciais com Git e consulta bem-sucedida do SHA de main pela API. O coletor de custódia foi executado fora do repositório e gerou 25 objetos; a triagem local examinou 25 arquivos e seis padrões sem sinalização. A política RemoteSigned foi mantida, com desbloqueio pontual do auxiliar de triagem. O procedimento não comprova o estado do clone local, índice, lock ou suíte de testes de B8 e não constitui reprodução científica. PA05 e PA06 permanecem pendentes.
+
+G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/25 objetos no [acervo privado B4–B8](https://drive.google.com/drive/folders/1ITUA9FyQmSEXRfRP8yAiZ4y6jhxxRUsO), 882.273 bytes, hashes e tamanhos integralmente conferidos após recuperação independente do Drive; inventário SHA-256 `ecc105145b10ae05a5f42a68326b669514f40db5b76904d75ccaf79df9d8d541`. Permissões privadas verificadas; triagem por seis padrões sem sinalizações, sem certificação de ausência de informações sensíveis. Restam 43 pendências (7 administrativas, 16 tecnológicas, 10 científicas P001–P010 e 10 propostas DC006–DC015). A matriz, o clone local e as referências ChatGPT ainda exigem reconciliação; PA01–PA07 permanecem abertas. Nenhuma autorização de uso do CSV real, mudança científica, merge ou release decorre da atualização documental.
+
 ## 13. Histórico de revisões
 
 | Revisão | Data | Registro |
@@ -219,3 +227,4 @@ A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-
 | 0.2 | 05/12/2026 | Reconciliação: B1 e RC01, integrada pelo PR #7; fotografia preservada. |
 | 0.3 | 05/12/2026 | Evidência C.4 e condições de encerramento; não presume novo checkout. |
 | 0.4 | 05/12/2026 | Última evidência local de B1 e baseline remota de B3; sincronização posterior não verificada. Candidata. |
+| 0.5 | 06/12/2026 | Baseline remota B8 e custódia local assistida; estado do clone não revalidado. Candidata. |

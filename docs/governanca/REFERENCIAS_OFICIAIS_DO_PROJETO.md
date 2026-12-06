@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 05/12/2026 · 0.4 — reconciliação de evidências B2/B3 e G-PD; candidata  
+**Revisão:** 06/12/2026 · 0.5 — reconciliação de evidências B8 e custódia; candidata  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Finalidade e precedência
@@ -19,7 +19,7 @@
 | Projeto ChatGPT | `lung-nodule-ga` | Discussões, estudo e planejamento; cópias de referência, não versão canônica |
 | Ambiente local | [Registro do ambiente](REGISTRO_DO_AMBIENTE_LOCAL.md) | Desenvolvimento e execução; CPython 3.11.18, uv 0.13.13, venv isolada; RC01 e C.4 reportadas e aceitas |
 
-Pasta e matriz localizadas em 04/12/2026. RC04 reconciliou 21 anexos (13 Markdown, sete PDFs e CSV); RC05 e D.4 consolidaram 37 objetos privados; RC06 reconciliou 39 células da matriz, mantendo 13 abas, 41 IDs e 13 eventos. G-B1-08D/B1.8.7 encerrados por aceite. B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. G-RD-01 confirmou 13 abas, 41 IDs, 13 fórmulas de painel e 14 eventos; o estado administrativo ainda é anterior a B2. G-RD-01 reportou a divergência da cópia de contexto científico entre as referências do ChatGPT e a versão corrigida no GitHub; substituir somente mediante autorização e confirmar efetivação. G-RD-01 foi aceito; G-RD-02A/B autoriza apenas publicação e validação documental. Merge documental, custódia das novas evidências, matriz, substituição das referências do ChatGPT e sincronização local dependem das autorizações e verificações subsequentes. A matriz permanece na fotografia administrativa de B1 durante esta preparação; não pressupor sincronia automática. A próxima deliberação, após reconciliação, poderá tratar B2.3 protegida ou planejamento artificial de B4, sem autorização implícita para dados reais ou para iniciar B4.
+Pasta e matriz localizadas em 04/12/2026. RC04 reconciliou 21 anexos (13 Markdown, sete PDFs e CSV); RC05 e D.4 consolidaram 37 objetos privados; RC06 reconciliou 39 células da matriz, mantendo 13 abas, 41 IDs e 13 eventos. G-B1-08D/B1.8.7 encerrados por aceite. B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. G-RD-01 confirmou 13 abas, 41 IDs, 13 fórmulas de painel e 14 eventos; esse estado administrativo era anterior a B2 e constitui fotografia histórica. G-RD-01 reportou a divergência da cópia de contexto científico entre as referências do ChatGPT e a versão corrigida no GitHub; substituir somente mediante autorização e confirmar efetivação. G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/25 objetos no [acervo privado B4–B8](https://drive.google.com/drive/folders/1ITUA9FyQmSEXRfRP8yAiZ4y6jhxxRUsO), 882.273 bytes, hashes e tamanhos integralmente conferidos após recuperação independente do Drive; inventário SHA-256 `ecc105145b10ae05a5f42a68326b669514f40db5b76904d75ccaf79df9d8d541`. Permissões privadas verificadas; triagem por seis padrões sem sinalizações, sem certificação de ausência de informações sensíveis. Restam 43 pendências (7 administrativas, 16 tecnológicas, 10 científicas P001–P010 e 10 propostas DC006–DC015). A matriz, o clone local e as referências ChatGPT ainda exigem reconciliação; PA01–PA07 permanecem abertas. Nenhuma autorização de uso do CSV real, mudança científica, merge ou release decorre da atualização documental.
 
 ## 3. Dataset e proveniência
 
@@ -139,10 +139,38 @@ A [baseline tecnológica de 05/12/2026](https://github.com/fmfelipemartins/lung-
 
 Até o encerramento de B1: 18 execuções integrais, 846 aprovações acumuladas (564 locais, 282 remotas). Depois de B1: quatro workflows, oito jobs e 842 aprovações adicionais, total histórico de 26 execuções integrais e 1.688 aprovações (564 locais, 1.124 remotas). Cada aprovação corresponde a um caso executado em uma plataforma/execução; não são 1.688 casos distintos, evoluções independentes, benchmarks ou resultados científicos. Contagem encerrada no marco tecnológico de G-B3-02; a CI desta revisão documental ainda não é contabilizada.
 
-As fontes científicas e institucionais investigadas em G-B2-01 constam na seção 6 da [proveniência](../dados/PROVENIENCIA_DO_DATASET.md); esta revisão referencia essas evidências, sem nova validação bibliográfica, jurídica ou ética. A futura custódia privada de logs e manifesto de código/documentação permanece condicionada; nenhum URL de objeto futuro é inventado.
+As fontes científicas e institucionais investigadas em G-B2-01 constam na seção 6 da [proveniência](../dados/PROVENIENCIA_DO_DATASET.md); esta revisão referencia essas evidências, sem nova validação bibliográfica, jurídica ou ética. A custódia B2/B3 foi posteriormente registrada no acervo privado de 17 objetos; a revisão do parecer parcial histórico (PA01) continua pendente.
+
+## 10.1. Evidências canônicas de B4 a B8
+
+A [baseline tecnológica B8](https://github.com/fmfelipemartins/lung-nodule-ga/tree/93052c13dd66e26f8892dc129e9c68131898ebd1) de 05/12/2026 possui commit `93052c13dd66e26f8892dc129e9c68131898ebd1`, árvore `29b80f0ad789814b7e21587f64a1e1593b61835b`, 47 blobs (699.896 bytes). A suíte nessa fotografia contém 503 casos distintos; a [CI definitiva](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47579962227) aprovou 503/503 em Windows e Ubuntu no candidato `036b8152ddeda3fc98bfe22f83e2ae47553d9cf8`, cuja árvore é idêntica à do merge. Não houve execução adicional no SHA de merge.
+
+| Bloco | Implementação e teste artificial | Estado formal |
+|---|---|---|
+| B4 | Expansão simultânea, localizadores e preservação dos vínculos; [PR #13](https://github.com/fmfelipemartins/lung-nodule-ga/pull/13), 244 casos | 5/7; B4.6–B4.7 pendentes |
+| B5 | Curadoria não destrutiva, diagnósticos e reconciliação; [PR #14](https://github.com/fmfelipemartins/lung-nodule-ga/pull/14), 323 casos | 5/7; B5.6–B5.7 pendentes |
+| B6 | EDA e representação candidata; [PR #15](https://github.com/fmfelipemartins/lung-nodule-ga/pull/15), 379 casos | 5/7; B6.6–B6.7 pendentes |
+| B7 | Split agrupado artificial, manifesto e validação; [PR #16](https://github.com/fmfelipemartins/lung-nodule-ga/pull/16), 443 casos | 5/7; B7.6–B7.7 pendentes |
+| B8 | Consolidação transversal e recibos de partição; [PR #17](https://github.com/fmfelipemartins/lung-nodule-ga/pull/17), 503 casos | 5/7; B8.6–B8.7 pendentes |
+
+| Referência | Escopo |
+|---|---|
+| [Expansão](../dados/CONTRATO_DE_EXPANSAO.md) | Contrato e testes artificiais B4 |
+| [Curadoria](../dados/CONTRATO_DE_CURADORIA.md) | Preservação e diagnósticos B5 |
+| [EDA](../dados/CONTRATO_EDA_REPRESENTACAO.md) e [representação candidata](../dados/representacao_candidata.json) | B6; sem decisão final de genes |
+| [Segregação](../dados/CONTRATO_DE_SEGREGACAO.md) e [configuração artificial](../dados/configuracao_split_artificial.json) | B7; sem split real autorizado |
+| [Consolidação](../dados/CONTRATO_DE_CONSOLIDACAO.md) | B8, partições, recibos e limites |
+| [Registro consolidado](REGISTRO_DE_IMPLEMENTACAO_DA_FUNDACAO.md) | PRs, CI, pendências e aceite de custódia |
+| [Inventário privado](https://drive.google.com/file/d/1E-Mni4xz7A7yNTlpIxCUq6gK-Gy6fqxA/view) e [manifesto](https://drive.google.com/file/d/1jCZcosBU-Tktw6ER7UtY6lLEMsya0ytk/view) | Acervo tecnológico B4–B8, não manifesto clínico |
+
+Contagem histórica até B8 (antes da CI de G-RA-03): 40 execuções de suíte por plataforma, das quais 38 integralmente aprovadas e duas com uma falha cada; 6.820 aprovações acumuladas (564 locais e 6.256 remotas), não casos distintos, evoluções independentes, benchmarks ou resultados científicos. À fotografia G-RD-02 (28 execuções, 2.032 aprovações) somam-se 12 execuções, 4.788 aprovações e duas falhas históricas de B4–B8.
+
+G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/25 objetos no [acervo privado B4–B8](https://drive.google.com/drive/folders/1ITUA9FyQmSEXRfRP8yAiZ4y6jhxxRUsO), 882.273 bytes, hashes e tamanhos integralmente conferidos após recuperação independente do Drive; inventário SHA-256 `ecc105145b10ae05a5f42a68326b669514f40db5b76904d75ccaf79df9d8d541`. Permissões privadas verificadas; triagem por seis padrões sem sinalizações, sem certificação de ausência de informações sensíveis. Restam 43 pendências (7 administrativas, 16 tecnológicas, 10 científicas P001–P010 e 10 propostas DC006–DC015). A matriz, o clone local e as referências ChatGPT ainda exigem reconciliação; PA01–PA07 permanecem abertas. Nenhuma autorização de uso do CSV real, mudança científica, merge ou release decorre da atualização documental.
 
 ## 11. Política de atualização e uso
 
 Para cada experimento, registrar hipótese, dados e hash, unidades/grupos, split, versão de código, configuração, seeds, orçamento, métricas primárias, ambiente, baselines, resultados, artefatos, auditoria e decisão. Resultados históricos não mudam com novos objetivos. Distinguir métricas internas de geração das avaliações externas; preservar dados de teste final da adaptação. Registrar data e origem de orientações. Não prometer privacidade por novidade ou BA próxima de 0,5.
 
 Revisar este índice quando houver nova decisão, versão, artigo essencial ou mudança de fonte. A versão canônica fica em `docs/governanca/`; as cópias no ChatGPT são atualizadas somente mediante autorização. Preservar revisões anteriores no Git. A revisão 0.1 registrou consultas a TCIA, pylidc, arXiv v1 e registro bibliográfico NSGA-II; as revisões 0.2 e 0.3 preservam essas referências, sem alegar nova revisão bibliográfica. A revisão 0.3 consolida a reconciliação B1.8.7 e o protocolo de encerramento condicionado; não equivale a aprovação científica. A revisão 0.4 acrescenta evidências de B2/B3 e G-PD; não altera o catálogo científico nem declara concluídas as pendências.
+
+A revisão 0.5 atualiza o índice de implementação e custódia, sem nova revisão bibliográfica ou alteração de decisões científicas.
