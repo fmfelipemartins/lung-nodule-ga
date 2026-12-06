@@ -1,16 +1,16 @@
 # Registro de implementação da Fundação de Dados
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
-**Revisão:** 0.1 · 06/12/2026 — candidata G-RA-03  
-**Escopo:** consolidação tecnológica preliminar B1–B8 e reconciliação administrativa; sem uso novo do CSV real.
+**Revisão:** 0.2 · 06/12/2026 — candidata, encerramentos B2/B3  
+**Escopo:** consolidação tecnológica B1–B8, reconciliação administrativa e encerramentos B2/B3; sem novo acesso ao CSV real nesta revisão.
 
 ## 1. Estado
 
-Fundação de Dados: 8/8 blocos com implementação tecnológica integrada, 1/8 formalmente encerrado (12,5%); 43/57 subatividades aceitas nos respectivos escopos (75,44%): B1 8/8 e B2–B8 5/7 cada. Esses denominadores não medem progresso científico. F1–F7: 0/7. v0.1.0 permanece proposta.
+Fundação de Dados: 8/8 blocos com implementação tecnológica integrada, 3/8 formalmente encerrados (37,5%); 47/57 subatividades aceitas nos respectivos escopos (82,46%): B1 8/8, B2 e B3 7/7 cada, B4–B8 5/7 cada. Esses denominadores não medem progresso científico. F1–F7: 0/7. v0.1.0 permanece proposta.
 
 A [baseline tecnológica B8](https://github.com/fmfelipemartins/lung-nodule-ga/tree/93052c13dd66e26f8892dc129e9c68131898ebd1) de 05/12/2026 possui commit `93052c13dd66e26f8892dc129e9c68131898ebd1`, árvore `29b80f0ad789814b7e21587f64a1e1593b61835b`, 47 blobs (699.896 bytes). A suíte nessa fotografia contém 503 casos distintos; a [CI definitiva](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47579962227) aprovou 503/503 em Windows e Ubuntu no candidato `036b8152ddeda3fc98bfe22f83e2ae47553d9cf8`, cuja árvore é idêntica à do merge. Não houve execução adicional no SHA de merge.
 
-B1 permanece encerrada conforme [registro específico](REGISTRO_DE_IMPLEMENTACAO_B1.md). B2/B3 permanecem nos escopos descritos no [roadmap](ROADMAP_DO_PROJETO.md). O acervo de B2/B3 contém 17 objetos conforme a reconciliação G-RD-02; sua revisão documental histórica PA01 continua pendente.
+B1 permanece encerrada conforme [registro específico](REGISTRO_DE_IMPLEMENTACAO_B1.md). B2/B3 encerradas nos escopos descritos no [roadmap](ROADMAP_DO_PROJETO.md). O acervo histórico B2/B3 contém 17 objetos; PA01 resolvida por adendo preservando o parecer original, com aceite G-RA-07.
 
 | Bloco | Implementação e teste artificial | Estado formal |
 |---|---|---|
@@ -44,7 +44,7 @@ Contagem histórica até B8 (antes da CI de G-RA-03): 40 execuções de suíte p
 
 Consulte os contratos em [docs/dados](../dados/) e a política [PP01–PP10](POLITICA_PROTECAO_DADOS.md). Não há motor evolutivo, experimentos Lung Nodule, evidência de indistinguibilidade ou release.
 
-## 4. Encerramento administrativo G-RA-02B
+## 4. Encerramento administrativo G-RA-02B — fotografia histórica
 
 G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/25 objetos no [acervo privado B4–B8](https://drive.google.com/drive/folders/1ITUA9FyQmSEXRfRP8yAiZ4y6jhxxRUsO), 882.273 bytes, hashes e tamanhos integralmente conferidos após recuperação independente do Drive; inventário SHA-256 `ecc105145b10ae05a5f42a68326b669514f40db5b76904d75ccaf79df9d8d541`. Permissões privadas verificadas; triagem por seis padrões sem sinalizações, sem certificação de ausência de informações sensíveis. Restam 43 pendências (7 administrativas, 16 tecnológicas, 10 científicas P001–P010 e 10 propostas DC006–DC015). A matriz, o clone local e as referências ChatGPT ainda exigem reconciliação; PA01–PA07 permanecem abertas. Nenhuma autorização de uso do CSV real, mudança científica, merge ou release decorre da atualização documental.
 
@@ -61,7 +61,7 @@ G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/2
 
 PA08 (B4), PA09 (B5), PA10 (B6), PA11 (B7), PA12 (B8): encerradas por aceite expresso do pesquisador em 06/12/2026. O aceite administrativo não encerra B2–B8.
 
-## 5. Pendências remanescentes (43)
+## 5. Inventário histórico após G-RA-02B (43)
 
 | ID | Descrição |
 |---|---|
@@ -77,6 +77,21 @@ PA08 (B4), PA09 (B5), PA10 (B6), PA11 (B7), PA12 (B8): encerradas por aceite exp
 
 10 científicas P001–P010 e 10 propostas DC006–DC015: conteúdo e estado preservados integralmente no [registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md). Não renumerar ou alterar por reconciliação.
 
-## 6. Continuidade
+## 6. Continuidade — fotografia G-RA-03
 
 G-RA-03: revisão documental em branch dedicada, sem merge antecipado. PA01 permanece aberta. G-RA-04: matriz; G-RA-05: sincronização e suíte local; G-RA-06: referências ChatGPT; G-RA-07: verificação administrativa final. Evitar duplicação de controles e concentrar registros necessários à pesquisa. F1 e operações reais dependem de deliberação própria.
+
+
+## 7. Estado vigente após encerramento de B3
+
+G-RA-01–07 encerrada por aceite ([LNG-EVT0036](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A39:L39)); PA01–PA12 resolvidas, 17 objetos históricos B2/B3 e 25 B4–B8 preservados. Em 06/12/2026: B2.3A confirmou identidade binária; B2.3B confirmou compatibilidade estrutural; B2.3C produziu manifesto protegido, mantido localmente, sem transferência; B2.7 encerrou B2 com ressalvas. B3.6 reutilizou a evidência de B2.3B sem repetir ingestão; B3.7 encerrou B3. O aceite está registrado em [LNG-EVT0042](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A45:L45) e [LNG-EVT0046](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A49:L49). A revisão não autoriza novo processamento, expansão, divulgação, merge ou release. Fotografia antes da CI desta revisão: 503 casos distintos, 8.329 aprovações acumuladas em 43 execuções de suíte por plataforma (41 integrais aprovadas, duas falhas históricas; 1.067 aprovações locais e 7.262 remotas). Nenhuma operação protegida é caso de teste automatizado ou experimento científico.
+
+| Grupo | Pendências |
+|---|---:|
+| Administrativas | 0 |
+| Tecnológicas | 10 |
+| Científicas P001–P010 | 10 |
+| Propostas DC006–DC015 | 10 |
+| Total | 30 |
+
+Tecnológicas: B4.6/B4.7, B5.6/B5.7, B6.6/B6.7, B7.6/B7.7, B8.6/B8.7. P001: código de extração indisponível segundo premissa provisória do pesquisador; P002: alinhamento posicional informado provisoriamente, não comprovado pelo loader; P010: consulta institucional adiada, sem dispensa ética formal. Condições de custódia e uso declaradas pelo pesquisador para B2.3, sem auditoria independente; licença específica do derivado não integralmente verificada. P001–P010 permanecem pendentes; DC006–DC015 permanecem propostas. A próxima etapa é a deliberação de B4.6 após revisão documental, sem autorização automática para expansão, curadoria, EDA ou split.
