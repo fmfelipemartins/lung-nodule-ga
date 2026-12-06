@@ -1,8 +1,8 @@
 # Registro de implementação da Fundação de Dados
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
-**Revisão:** 0.2 · 06/12/2026 — candidata, encerramentos B2/B3  
-**Escopo:** consolidação tecnológica B1–B8, reconciliação administrativa e encerramentos B2/B3; sem novo acesso ao CSV real nesta revisão.
+**Revisão:** 0.3 · 06/12/2026 — minuta CF06, reconhecimento operacional B4–B8  
+**Escopo:** registrar evidências operacionais e auditoria CF05; nenhum novo processamento, aceite de subatividade, divulgação ou release nesta revisão.
 
 ## 1. Estado
 
@@ -82,7 +82,7 @@ PA08 (B4), PA09 (B5), PA10 (B6), PA11 (B7), PA12 (B8): encerradas por aceite exp
 Na fotografia G-RA-03, a revisão documental estava em branch dedicada, sem merge antecipado, e PA01 permanecia aberta. G-RA-04: matriz; G-RA-05: sincronização e suíte local; G-RA-06: referências ChatGPT; G-RA-07: verificação administrativa final. Evitar duplicação de controles e concentrar registros necessários à pesquisa. F1 e operações reais dependem de deliberação própria.
 
 
-## 7. Estado vigente após encerramento de B3
+## 7. Fotografia histórica após encerramento de B3 (anterior à CF)
 
 G-RA-01–07 encerrada por aceite ([LNG-EVT0036](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A39:L39)); PA01–PA12 resolvidas, 17 objetos históricos B2/B3 e 25 B4–B8 preservados. G-RA-05 ([LNG-EVT0032](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A35:L35)) registra a sincronização local aceita em 06/12/2026 para `542bbb57bd322a26573547f6b7b60c0d788b9b70`, 48 caminhos e 503/503 testes em 22,46 s, conforme terminal fornecido, sem acesso direto à máquina. Em 06/12/2026: B2.3A confirmou identidade binária; B2.3B confirmou compatibilidade estrutural; B2.3C produziu manifesto protegido, mantido localmente, sem transferência; B2.7 encerrou B2 com ressalvas. B3.6 reutilizou a evidência de B2.3B sem repetir ingestão; B3.7 encerrou B3. O aceite está registrado em [LNG-EVT0042](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A45:L45) e [LNG-EVT0046](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A49:L49). A revisão não autoriza novo processamento, expansão, divulgação, merge ou release. Fotografia antes da CI desta revisão: 503 casos distintos, 8.329 aprovações acumuladas em 43 execuções de suíte por plataforma (41 integrais aprovadas, duas falhas históricas; 1.067 aprovações locais e 7.262 remotas). Nenhuma operação protegida é caso de teste automatizado ou experimento científico.
 
@@ -95,3 +95,45 @@ G-RA-01–07 encerrada por aceite ([LNG-EVT0036](https://docs.google.com/spreads
 | Total | 30 |
 
 Tecnológicas: B4.6/B4.7, B5.6/B5.7, B6.6/B6.7, B7.6/B7.7, B8.6/B8.7. P001: código de extração indisponível segundo premissa provisória do pesquisador; P002: alinhamento posicional informado provisoriamente, não comprovado pelo loader; P010: consulta institucional adiada, sem dispensa ética formal. Condições de custódia e uso declaradas pelo pesquisador para B2.3, sem auditoria independente; licença específica do derivado não integralmente verificada. P001–P010 permanecem pendentes; DC006–DC015 permanecem propostas. A próxima etapa é a deliberação de B4.6 após revisão documental, sem autorização automática para expansão, curadoria, EDA ou split.
+
+## 8. CF05 — evidências operacionais reconhecidas, com ressalvas
+
+Baseline local reportada e main reconferida em CF06: `f872f55f73568a17dd80833ed86789c5ebd7059a`; árvore local reportada `aae417cc572107c24c42743f11b9a2fa4d94f880`; CPython 3.11.18. Em 06/12/2026, o pesquisador aceitou o parecer CF05 no escopo auditado, com todas as ressalvas, e autorizou a elaboração de minutas CF06. Esse aceite reconhece evidências, não encerra subatividades B4.6–B8.7 nem aprova decisões científicas. A análise baseou-se nos contratos canônicos e em saídas de terminal fornecidas pelo pesquisador; não houve acesso independente à máquina ou aos artefatos privados.
+
+### 8.1. Sequência e evidências
+
+| Etapa | Evidência de terminal | Limite |
+|---|---|---|
+| Validação artificial integrada | CONSOLIDACAO_OPERACIONAL_CONDICIONAL | Fixture; não nova suíte pytest |
+| Validação protegida | CONSOLIDACAO_OPERACIONAL_CONDICIONAL | Execução exploratória; alinhamento assumido, não comprovado; permissão local declarada |
+| Regularização da custódia | ACLs e proprietários apresentados; exclusão do Git | Não certifica acesso externo, criptografia ou isolamento independente |
+| Auditoria de persistência | INTEGRIDADE_PERSISTIDA_VERIFICADA | Consistência local dos inventários e marcador, não autenticidade independente |
+| Resumo EDA | RESUMO_CANDIDATO_REVISAO_LOCAL | Somente treino; divulgação não aprovada; parte das distribuições retida |
+| CF05 | Parecer aceito pelo pesquisador | Aceite do parecer, não das subatividades nem de ciência |
+
+A execução local protegida, exploratória e condicional reportou expansão posicional, curadoria não destrutiva, segregação agrupada por paciente, materialização e revalidação do treino e EDA restrita ao treino. A auditoria posterior, somente de leitura, reportou consistência dos inventários e do marcador de conclusão. As ACLs e a propriedade apresentadas foram revisadas após regularização; não há certificação de isolamento independente, criptografia ou ausência de sincronização externa. O processamento não constitui experimento científico, nova suíte de testes ou validação acadêmica.
+
+### 8.2. Critérios pendentes (sem rebaixamento)
+
+| Critério | Avaliação | Evidência / condição restante |
+|---|---|---|
+| CB4-19 / B4.6 | Condicional | Estrutura e rastreabilidade reportadas; P002/P010 não satisfeitas integralmente |
+| CB4-20 / B4.7 | Pendente | Deliberação explícita e requisitos B4.6 |
+| CB5-19 / B5.6 | Condicional | preserve-only-v0.1 executada; P003–P005, P002/P010 e B4 condicionam aceite |
+| CB5-20 / B5.7 | Pendente | Auditoria e aceite após requisitos |
+| CB6-19 / B6.6 | Parcial | EDA de treino reportada; complementação local e condições de uso |
+| CB6-20 / B6.7 | Pendente | Deliberação e aceite no escopo científico pertinente |
+| CB7-19 / B7.6 | Condicional | Manifesto exploratório persistido; protocolo, distribuição autorizada e congelamento pendentes |
+| CB7-20 / B7.7 | Pendente | Deliberação e aceite |
+| CB8-19 / B8.6 | Parcial | Persistência e auditoria reportadas; reconciliação documental não efetivada |
+| CB8-20 / B8.7 | Pendente | Auditoria final, decisão explícita de encerramento e release |
+
+P001–P010 permanecem pendentes e DC006–DC015 permanecem propostas. P002 e P010 não estão comprovadas; unidades e escalas continuam não confirmadas, e a política de curadoria é provisória. A identidade de atribuições com o split exploratório anterior não foi demonstrada. O holdout não está cientificamente congelado nem é historicamente intocado. O relatório EDA não tem divulgação aprovada; interpretação nominal, contingências, centroide e agrupamentos permanecem a complementar localmente. Nenhuma nova estatística protegida, identificador individual, hash de artefato privado, caminho de custódia real, manifesto ou registro de treino é incluído nesta revisão. As condições e critérios dos contratos permanecem inalterados.
+
+Progresso formal inalterado: Genesis 16/16; ACL 24/24; Fundação 47/57 (82,46%), B1–B3 encerradas (3/8), B4–B8 5/7 cada. F1–F7 não iniciadas; zero experimentos, execuções científicas e resultados experimentais. Versão 0.1.0.dev0 preservada; v0.1.0 proposta, sem release.
+
+LNG-EVT0053 é o último evento oficial verificado antes desta minuta. Os totais históricos reconciliados nesse evento são 503 casos distintos, 10.341 aprovações acumuladas em 47 execuções por plataforma (45 integrais aprovadas e duas falhas históricas). As execuções CF não alteram tais totais. A atualização da matriz depende de autorização e verificação posteriores.
+
+## 9. Próximo marco
+
+CF06: preparar revisão documental agrupada em branch dedicada apenas após autorização; revisar novos conteúdos por PP07, preservar estados formais, realizar CI artificial, auditar diff, solicitar merge separado e reconciliar matriz/Drive/referências após operações confirmadas. Complementar a EDA localmente sem consultar holdout. CF07 e F1–F7 permanecem condicionadas. Não executar novamente o CSV para repetir evidências já reportadas.

@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 04/12/2026 · 0.1 (minuta para revisão do pesquisador)  
+**Revisão:** 06/12/2026 · 0.2 — minuta CF06; estados científicos preservados  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Política
@@ -52,6 +52,25 @@ Registro vivo canônico proposto para o GitHub. IDs estáveis; incluir data, ori
 ## 5. Registro técnico verificado (não decisões científicas)
 
 04/12/2026: SHA-256 do CSV `742f927821230fced1459ed19795ed38da093e9d8c921c58a8de606dcc37c7dc`; 2.625 linhas, 17 colunas, 875 pacientes, 13 listas alinháveis por comprimento, 6.789 anotações esperadas. Não foi gerado ou gravado dataset expandido nesta elaboração. Links do GitHub, Drive e matriz confirmados anteriormente. Nenhum código ou experimento novo executado.
+
+### 5.1. Evidências técnicas associadas às propostas (CF05)
+
+Em 06/12/2026, o pesquisador aceitou o parecer CF05 no escopo auditado, com todas as ressalvas, e autorizou a elaboração de minutas CF06. Esse aceite reconhece evidências, não encerra subatividades B4.6–B8.7 nem aprova decisões científicas. A análise baseou-se nos contratos canônicos e em saídas de terminal fornecidas pelo pesquisador; não houve acesso independente à máquina ou aos artefatos privados.
+
+| ID | Evidência operacional reportada / limite |
+|---|---|
+| DC006 | Impressão de entrada preservada; não aprova contrato científico |
+| DC007 | Rastreabilidade preservada; representação candidata exclui identificadores |
+| DC008 | Segregação agrupada exploratória; não congela split |
+| DC009 | Cinco níveis mantidos; não define finalidade de malignidade |
+| DC010 | Nenhuma avaliação de indistinguibilidade executada |
+| DC011 | Módulos B1–B8 implementados; sem release |
+| DC012 | Baseline e evidências reconciliáveis; CF06 é minuta |
+| DC013 | Exclusão do Git e regularização de ACLs reportadas; não equivale a anonimização ou autorização institucional |
+| DC014 | EDA restrita ao treino; discriminador não implementado |
+| DC015 | Baselines permanecem candidatas; nenhuma comparação executada |
+
+As entradas DC001–DC005, DC006–DC015 e P001–P010 permanecem integralmente preservadas nas tabelas originais. Não atribuir aprovação ao orientador. Ver [registro da Fundação](REGISTRO_DE_IMPLEMENTACAO_DA_FUNDACAO.md).
 
 ## 6. Modelo de entrada futura
 
