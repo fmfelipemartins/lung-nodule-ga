@@ -26,7 +26,7 @@ def mixed_features(row: tuple) -> tuple:  # Codifica termos quadráticos sem ord
     return (1.,)+z+tuple(z[i]*z[j] for i in range(len(z)) for j in range(i,len(z)))  # Inclui quadrados e interações.
 
 
-def mixed_evaluate(rt: tuple,gt: tuple,re: tuple,ge: tuple) -> dict:  # Ajusta dois avaliadores externos.
+def mixed_evaluate(rt: tuple,gt: tuple,re: tuple,ge: tuple, *, steps: int=400) -> dict:  # Ajusta dois avaliadores externos.
     train=[(embed(r),label) for label,rows in enumerate((rt,gt)) for r in rows]  # Codifica treino kNN.
     knn=[]  # Acumula escores.
     for r in re+ge:  # Percorre teste completo.
@@ -38,7 +38,9 @@ def mixed_evaluate(rt: tuple,gt: tuple,re: tuple,ge: tuple) -> dict:  # Ajusta d
         knn.append((sum(closer)+(5-len(closer))*mean(ties))/5)  # Fraciona empates.
     rows=[(mixed_features(r),label) for label,points in enumerate((rt,gt)) for r in points]  # Codifica treino logístico.
     w=[0.]*len(rows[0][0])  # Inicializa coeficientes.
-    for _ in range(400):  # Executa orçamento fixo.
+    if type(steps) is not int or not 1<=steps<=4000:  # Limita orçamento do diagnóstico.
+        raise ValueError("F7_LOGISTIC_STEPS")  # Recusa configuração inválida.
+    for _ in range(steps):  # Executa orçamento fixo.
         grad=[0.]*len(w)  # Inicializa gradiente.
         for x,label in rows:  # Percorre treino.
             e=_sigmoid(sum(a*b for a,b in zip(w,x)))-label  # Calcula resíduo.
@@ -81,7 +83,9 @@ def _mixed(seed,reference,conditional):  # Gera todos os braços M5.
     return rows,cost  # Retorna todos os braços.
 
 
-def study() -> dict:  # Executa protocolo fixo.
+def study(*, seeds: tuple[int,...]=SEEDS) -> dict:  # Preserva protocolo padrão e permite robustez artificial.
+    if not isinstance(seeds,tuple) or not 1<=len(seeds)<=10 or any(type(s) is not int or not 0<=s<1000 for s in seeds) or len(set(seeds))!=len(seeds):  # Limita blocos e separa offsets.
+        raise ValueError("F7_SEEDS")  # Recusa sementes inválidas.
     a,m=fixture(),mixed_fixture()  # Cria referências inventadas.
     scale=fit_scale(a)  # Ajusta escala A3.
     az=tuple(scale.transform(r) for r in a)  # Escalona referência.
@@ -98,7 +102,7 @@ def study() -> dict:  # Executa protocolo fixo.
     conditional=fit_conditional(m)  # Ajusta baseline mista.
     fit_seconds["conditional"]=perf_counter()-start  # Registra ajuste.
     rows,costs=[],[]  # Acumula evidências.
-    for seed in SEEDS:  # Percorre blocos pareados.
+    for seed in seeds:  # Percorre blocos pareados.
         at,ac=_continuous(seed,a,scale,gaussian,gmm)  # Gera teste A3.
         ar,arc=_continuous(seed+1000,a,scale,gaussian,gmm)  # Gera treino A3.
         mt,mc=_mixed(seed,m,conditional)  # Gera teste M5.
