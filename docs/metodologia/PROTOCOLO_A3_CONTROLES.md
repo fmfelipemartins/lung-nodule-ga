@@ -1,0 +1,21 @@
+# Protocolo A3-CONTROLS-v0.1 — consolidação artificial F3 e controles F2/F4
+
+**Data:** 06/12/2026. **Baseline:** `c4848e6c9f0f6434de987113f0f491121d745c49` (PR #22 integrado). **Estado:** candidato de engenharia autorizado pelo pesquisador, sem validação acadêmica ou execução científica real. Preserva o [contrato F3](CONTRATO_F3_ARTIFICIAL.md), os contratos da Fundação e P001–P010.
+
+## Pré-especificação do piloto
+
+A fixture A3-v0.1 e o motor integrado não mudam. Três seeds (11, 23, 47), quatro condições por seed: reamostragem empírica, marginais independentes, NSGA-II original e NSGA-II sem mutação. Para a ablação, somente mutation passa de 1/3 a 0; população 64, 30 gerações, crossover 0,9, sigma 0,15, k=5. Os dois braços evolutivos têm a mesma G0 (incluindo custos), mas fluxos RNG divergem após a intervenção; não se afirma números aleatórios comuns durante toda a evolução. Comparadores geram 64 indivíduos e são idênticos entre braços evolutivos da mesma seed. Cada evolução propõe 1.984 indivíduos, sem retries; seis evoluções por estudo, 11.904 propostas, além de seis amostragens de referência (384 linhas). Replicações de CI e persistência não aumentam o n científico. Comparadores não têm orçamento evolutivo equiparado; tempo e avaliações não implicam equivalência de custo.
+
+Hipótese descritiva: a mutação pode aumentar novidade com compromisso de fidelidade. Avaliar energia V, W1 média dos três genes escalonados, mediana da distância ao vizinho mais próximo, coincidência exata e domínio. Trajetória de suporte médio, novidade média, Spearman suporte–novidade e genótipos únicos em todas as gerações; qualidade externa em G0/G30. A associação entre custos pode ser trivial, não comprova plausibilidade. A referência de avaliação é a própria fixture de ajuste; não é teste independente. Sem hipótese confirmatória, p-valores, escolha de vencedor, ajuste adaptativo, conclusões clínicas, privacidade ou superioridade no Lung Nodule. Controles de discriminação real×real, Gaussian/GMM, margens e robustez continuam para F2/F4 posteriores.
+
+## Persistência e integridade
+
+`python -B -m lung_nodule_ga.artificial_study --run-name piloto-a3-01` em checkout limpo quanto a arquivos rastreados. O runner não aceita arquivo de entrada e gera apenas a fixture matemática. Saída exclusiva em `outputs/f3_artificial/piloto-a3-01/`, ignorada pelo Git; nome slug e verificação de redirecionamento do diretório pai. Não sobrescreve. O helper save_study destina-se a diretório novo explicitamente escolhido e commit declarado; CLI consulta Git HEAD e alterações rastreadas, sem autenticar ambiente contra adulteração externa. Artefatos: study.json (ledger, configuração, fixture hash, tempos, métricas e trajetórias), summary.json (12 linhas), manifest.json (SHA-256), COMPLETED.json (hash do manifesto); FAILED.json em falha quando possível. Verificação confirma hashes e marcador, não assinatura, atomicidade de sistema de arquivos ou proteção contra adversário. Falha de gravação pode deixar diretório parcial; nunca reutilizar seu nome. Nenhuma saída persistida será versionada.
+
+## Notebook
+
+`notebooks/F3_controles_artificiais.ipynb` é fonte demonstrativa sem outputs congelados. Executar no diretório raiz do checkout com kernel Python do ambiente Jupyter disponível; se o kernel não estiver disponível, usar a CLI. A dependência de notebook IPython/Jupyter é opcional e não foi incorporada ao lock. As células chamam exclusivamente study() e apresentam tabela e SVG gerado dos resultados. Não acessam arquivos de dados. Não confundir notebook de demonstração com artefato experimental congelado.
+
+## Critérios tecnológicos
+
+Revisar diff, validar seis evoluções e 12 linhas, G0 e configuração pareadas, contadores, população final completa, persistência exclusiva, corrupção detectada e falhas sem sucesso, notebook estrutural e regressão. CI registra resumos e extremos das trajetórias para análise descritiva artificial. TF3-12 coberto no escopo de escrita, inventário, marcador e falhas testadas; não equivale a auditoria de segurança independente ou protocolo científico aprovado. Merge separado. Nenhum dado real, holdout, release ou promoção formal de F1–F7. Próxima etapa: controles discriminativos artificiais e ablações pré-especificadas com atenção à fidelidade populacional.
