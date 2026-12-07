@@ -331,3 +331,10 @@ Fundação mantém 47/57 (82,46%), B1–B3 encerradas e B4–B8 com 5/7 cada; F1
 | T6 | Avaliação final separada, protocolo congelado e autorização específica de holdout. |
 
 Portão real **candidato**: identidade e proveniência adequadas ao recorte; semântica adequada à hipótese operacional explicitamente ratificada e ao escopo de inferência; curadoria, revisão/aceites pertinentes, proteção e permissões aplicáveis, protocolo pré-especificado, split congelado e autorização específica. A remoção de P010 como item de lista não remove exigências externas nem permite ignorar impedimentos materiais. Preferir encerrar Fundação antes do piloto; nenhuma exceção autorizada. Ver [adendo](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md) e [plano](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md).
+
+
+## Adendo factual — T3.5 integrada, reconciliação pendente (07/12/2026)
+
+Registro tecnológico autorizado em G-T3.5-E, após aceite expresso CT3.5-01–14 e merge controlado do PR #35. Não promove as minutas científicas anteriores, não altera contratos aceitos ou encerra T3.5/T3. Fonte: [registro de reconciliação](REGISTRO_RECONCILIACAO_T3_5.md), [LNG-EVT0098](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A101:L101).
+
+T3.1–T3.4 encerradas no escopo artificial conforme registros anteriores; T3.5 integrada e tecnologicamente aceita (14/15), CT3.5-15 pendente. Trilha T3 formal 4/5. Main tecnológica de referência `bfa29c0eebb84f662aeed5f453cd84ca8c5d0a13`, árvore `570fb95033a56c66e432c2813544719a544af0b2`, 101 blobs; CI37 no candidato 997/997 por plataforma, 35 PRs integrados, 37.843 aprovações acumuladas, 83/87 suítes integrais. Indicadores acumulados são atualização aritmética do histórico, não resultados científicos. Fundação 47/57, B4–B8 abertas, F1–F7 científicas Proposta. Próximo portão: concluir custódia/documentação/matriz/VS Code/ChatGPT e auditar CT3.5-15; aceite final separado. T1 e T2 conservam pendências acadêmicas e de Fundação; T4–T6 não autorizadas. Nenhuma ativação de revisão candidata ou congelamento de split.

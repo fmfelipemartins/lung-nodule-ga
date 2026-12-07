@@ -158,3 +158,10 @@ Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento
 | P010 | Dispensar como requisito interno autônomo de transição e retirar da lista ativa de deliberações. | Não apagar ID/histórico, não declarar regularidade, dispensa ética, licença ou autorização. Condições externas aplicáveis continuam obrigatórias no escopo de cada operação; em caso de dúvida material sobre autorização, não executar a operação afetada. |
 
 Esta seção candidata atualiza a interpretação dos estados da seção anterior; as demais entradas P e DC permanecem. DC002 não é alterada. Pareamento hipotético não autoriza inventar perfis de médicos, nem implica que os dados realmente estejam desalinhados. Os 9/9 aceites do pesquisador não encerram as pendências formais acadêmicas. Revisão dos critérios em [adendo](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md) e plano em [transição](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md).
+
+
+## Adendo factual — T3.5 integrada, reconciliação pendente (07/12/2026)
+
+Registro tecnológico autorizado em G-T3.5-E, após aceite expresso CT3.5-01–14 e merge controlado do PR #35. Não promove as minutas científicas anteriores, não altera contratos aceitos ou encerra T3.5/T3. Fonte: [registro de reconciliação](REGISTRO_RECONCILIACAO_T3_5.md), [LNG-EVT0098](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A101:L101).
+
+Aceite operacional expresso do pesquisador: CT3.5-01–14, ressalvas AT3.5-01 (preparo anterior à recusa tardia), reserva sem ledger integral, equivalência de agregados, persistência por recibos e oráculos, memória não medida e tempos observacionais. Condição CT3.5-01 satisfeita por 93/93 blobs históricos e duas minutas preservadas; merge PR #35 confirmado. CT3.5-15 permanece pendente. Nenhuma nova DC científica, aprovação acadêmica ou alteração de P001–P010/CB. P002 A+C segue referência operacional hipotética, não confirmação semântica; P010 permanece dispensa interna sem afastar obrigações aplicáveis. Sem autorização de processamento real, holdout, release ou T4–T6.
