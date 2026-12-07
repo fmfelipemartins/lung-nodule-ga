@@ -5,9 +5,9 @@ import stat  # Links/reparse detectáveis.
 from hashlib import sha256  # Integridade.
 from pathlib import Path  # Temporário explícito.
 from tempfile import gettempdir  # Restringe custódia artificial.
-from .integrated_validation import FIXTURE, RECORTES, METHODS, TOTALS, resource_summary, require, guard, keys, integer, IntegratedError  # Validação.
+from .integrated_validation import FIXTURE, RECORTES, METHODS, TOTALS, SCHEMA_VERSION, resource_summary, require, guard, keys, integer, IntegratedError  # Validação.
 
-VERSION="0.1-candidate"  # Esquema.
+VERSION=SCHEMA_VERSION  # Esquema comum.
 FILES=("configuration.json","metrics.json","resources.json")  # Inventário fixo.
 MAX_FILE=2*1024*1024  # Limite por arquivo.
 MAX_TOTAL=8*1024*1024  # Limite de execução.
@@ -79,9 +79,9 @@ def _ordinary(path,*,directory):  # Detecta links e reparse.
     return mode  # Metadados.
 
 
-def _destination(directory):  # Valida raiz controlada do harness.
-    require(isinstance(directory,Path) and directory.is_absolute() and NAME.fullmatch(directory.name) and ".." not in directory.parts,"INT-E007")  # Filho direto nomeado.
-    root=directory.parent  # Raiz declarada pelo path.
+def _destination(directory,*,root):  # Valida raiz explicitamente controlada pelo harness.
+    require(isinstance(root,Path) and root.is_absolute() and ".." not in root.parts,"INT-E007")  # Raiz independente.
+    require(isinstance(directory,Path) and directory.is_absolute() and NAME.fullmatch(directory.name) and ".." not in directory.parts and directory.parent==root,"INT-E007")  # Filho direto da raiz autorizada.
     temp=Path(gettempdir()).resolve(strict=True)  # Limite de escopo.
     resolved=root.resolve(strict=True)  # Sem raiz inventada.
     require(resolved==root and resolved.is_relative_to(temp) and resolved!=temp,"INT-E007")  # Temporário dedicado.
@@ -117,8 +117,8 @@ def _manifest(payloads,commit):  # Inventário dos três conteúdos.
 
 
 @guard("INT-E007")  # Verificador sem execução.
-def verify_integrated(directory):  # Exige sucesso completo.
-    directory=_destination(directory)  # Contenção.
+def verify_integrated(directory,*,root):  # Exige sucesso completo na raiz autorizada.
+    directory=_destination(directory,root=root)  # Contenção.
     _ordinary(directory,directory=True)  # Diretório regular.
     expected=set(FILES)|{"manifest.json","COMPLETED.json"}  # Inventário.
     require({p.name for p in directory.iterdir()}==expected,"INT-E007")  # Extras/ausentes/FAILED.
@@ -139,12 +139,13 @@ def verify_integrated(directory):  # Exige sucesso completo.
     require(marker=={"status":"completed","manifest_sha256":digest},"INT-E007")  # Sucesso.
     report={name.removesuffix(".json"):_decode(payloads[name]) for name in FILES}  # Conteúdo.
     _validate(report,commit)  # Valida esquema e contabilidade.
-    return {"status":"completed","commit":commit,"manifest_sha256":digest,"files":5,"bytes":sum(map(len,payloads.values()))}  # Recibo.
+    inventory={name:{"bytes":len(payloads[name]),"sha256":sha256(payloads[name]).hexdigest()} for name in sorted(expected)}  # Inventário verificado artificial.
+    return {"version":VERSION,"status":"completed","commit":commit,"manifest_sha256":digest,"files":5,"bytes":sum(map(len,payloads.values())),"inventory":inventory}  # Recibo sanitizado.
 
 
 @guard("INT-E007")  # Persistência explícita.
-def persist_integrated(report,directory,*,source_commit):  # Não roda motores.
-    directory=_destination(directory)  # Contenção.
+def persist_integrated(report,directory,*,root,source_commit):  # Não roda motores.
+    directory=_destination(directory,root=root)  # Contenção.
     require(not directory.exists() and not directory.is_symlink(),"INT-E007")  # Novo.
     _validate(report,source_commit)  # Antes de criar.
     payloads={name:_bytes(report[name.removesuffix(".json")]) for name in FILES}  # Conteúdo.
@@ -158,10 +159,16 @@ def persist_integrated(report,directory,*,source_commit):  # Não roda motores.
         for name in (*FILES,"manifest.json"):  # Reconfere antes do marcador.
             require(_read(directory/name)==payloads[name],"INT-E007")  # Não simula sucesso.
         _write(directory/"COMPLETED.json",payloads["COMPLETED.json"])  # Último.
-        return verify_integrated(directory)  # Verificação integral.
+        return verify_integrated(directory,root=root)  # Verificação integral.
     except Exception:  # Falha após criação; não apaga.
         try:  # Melhor esforço.
             _write(directory/"FAILED.json",_bytes({"status":"failed","code":"INT-E007"}))  # Nunca sobrescreve.
         except Exception:  # Falha de marcador também é falha.
-            pass  # Parcial permanece.
+            try:  # Invalida marcador recém-criado se a gravação de FAILED falhar.
+                completed=directory/"COMPLETED.json"  # Somente a execução atual.
+                invalid=directory/"INVALID_COMPLETED.json"  # Preserva bytes, sem sobrescrita.
+                if completed.exists() and not invalid.exists() and not invalid.is_symlink():  # Escopo não adversarial.
+                    completed.rename(invalid)  # Inventário não poderá ser aceito.
+            except OSError:  # Sem garantia diante de falhas adicionais do sistema de arquivos.
+                pass  # Erro da operação continua explícito.
         raise IntegratedError("INT-E007") from None  # Erro fixo.

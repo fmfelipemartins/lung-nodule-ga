@@ -1,11 +1,12 @@
 """Oráculos de pareamento intrarregistro exclusivamente artificial."""  # Sem evolução Pk.
 from dataclasses import replace  # Adultera somente objetos fictícios.
+import json  # Recibos de oráculos sanitizados.
 from collections import Counter  # Multiconjuntos tipados.
 from random import getstate  # RNG global.
 import pytest  # Testes.
 from lung_nodule_ga import artificial_pairing as p  # Mapas.
 from lung_nodule_ga.artificial import spearman, wasserstein  # Oráculos históricos.
-from lung_nodule_ga.integrated_validation import IntegratedError  # Erro sanitizado.
+from lung_nodule_ga.integrated_validation import IntegratedError, SCHEMA_VERSION  # Erro sanitizado e versão.
 
 
 def record(source,length,patient,partition):  # Registro de teste.
@@ -30,16 +31,23 @@ def reject(call):  # Erro fixo.
     assert err.value.code==str(err.value)=="INT-E006" and err.value.__cause__ is None  # Sanitização.
 
 
-def test_identity(records):  # TI13.
+def _receipt(capsys,scenario,seed,records,*,manual=False,association=None):  # Evidência separada, somente agregados.
+    receipt={"version":SCHEMA_VERSION,"scenario":scenario,"seed":seed,"records":len(records),"positions":sum(len(r.columns[0]) for r in records),"genes":len(p.FIELDS),"manual":manual,"marginal_invariant":True,"reversible":True,"association":association,"derived_partition_receipt":False}  # Oráculos concluídos, sem mapas.
+    with capsys.disabled():  # Evidência explícita.
+        print("INTEGRATION_PAIRING_V01 "+json.dumps(receipt,sort_keys=True,allow_nan=False))  # Recibo sanitizado.
+
+
+def test_identity(records,capsys):  # TI13.
     mapping=plan(records,"P0")  # Identidade.
     derived=p.apply_pairing(records,mapping)  # Cópia.
     assert derived==records and derived is not records and p.invert_pairing(derived,mapping)==records  # P0.
     assert len({r.identifiers for r in records})==2 and len({r.source_record_number for r in records})==4  # Chaves repetidas não fundidas.
     assert tuple(r.source_record_number for r in derived)==tuple(r.source_record_number for r in records)  # Ordem.
+    _receipt(capsys,"P0",901,records)  # Identidade e reversão já verificadas.
 
 
 @pytest.mark.parametrize("scenario,seed",[("P1",901),("P2",902)])  # TI14.
-def test_random_map(records,scenario,seed):  # Invariantes.
+def test_random_map(records,scenario,seed,capsys):  # Invariantes.
     state=getstate()  # RNG global.
     mapping=plan(records,scenario,seed)  # Mapa.
     assert mapping==plan(records,scenario,seed)==plan(tuple(reversed(records)),scenario,seed)  # Ordem de sorteio estável.
@@ -51,9 +59,10 @@ def test_random_map(records,scenario,seed):  # Invariantes.
         assert old.columns[0]==new.columns[0]  # Âncora.
         assert all(Counter((type(x),x) for x in a)==Counter((type(x),x) for x in b) for a,b in zip(old.columns,new.columns,strict=True))  # Marginais.
     assert all("FAKE" not in repr(x) for x in (mapping,*mapping.maps,*derived))  # Repr protegido.
+    _receipt(capsys,scenario,seed,records)  # Invariantes verificadas.
 
 
-def test_manual_oracle():  # TI13; associação.
+def test_manual_oracle(capsys):  # TI13; associação.
     original=(record(3,3,"FAKE-A","train"),)  # Três posições.
     mapping=plan(original,"P1")  # Estrutura.
     m=mapping.maps[0]  # Mapa.
@@ -62,10 +71,13 @@ def test_manual_oracle():  # TI13; associação.
     mapping=replace(mapping,maps=(replace(m,permutations=permutations),))  # Oráculo independente do RNG.
     derived=p.apply_pairing(original,mapping)  # Deriva.
     assert derived[0].columns[3]==(5,1,3) and derived[0].columns[10]==(4,2,2)  # Valores.
-    assert wasserstein(list(original[0].columns[3]),list(derived[0].columns[3]))==0  # W1 marginal.
-    assert spearman(list(original[0].columns[0]),list(original[0].columns[3]))==pytest.approx(1)  # P0.
-    assert spearman(list(derived[0].columns[0]),list(derived[0].columns[3]))==pytest.approx(-.5)  # Pk.
+    w1=wasserstein(list(original[0].columns[3]),list(derived[0].columns[3]))  # W1 marginal.
+    rho0=spearman(list(original[0].columns[0]),list(original[0].columns[3]))  # P0.
+    rhok=spearman(list(derived[0].columns[0]),list(derived[0].columns[3]))  # Pk.
+    assert w1==0 and rho0==pytest.approx(1) and rhok==pytest.approx(-.5)  # Oráculo.
     assert p.invert_pairing(derived,mapping)==original  # Reversão por posições.
+    assert all(Counter((type(x),x) for x in a)==Counter((type(x),x) for x in b) for a,b in zip(original[0].columns,derived[0].columns,strict=True))  # Todas as marginais.
+    _receipt(capsys,"P1",901,original,manual=True,association={"rho_positional":rho0,"rho_alternative":rhok,"ordinal_w1":w1})  # Evidência medida.
 
 
 @pytest.mark.parametrize("bad",["empty","unequal","float_ordinal","bool","duplicate","patient_partition","type"])  # TI15.

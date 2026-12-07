@@ -254,6 +254,42 @@ def test_scale_oracles():  # TI11/12; contagem sem trabalho.
     assert sum(2*iv.quality_counts("R-GEO",m,N,0,BUDGETS[0].per_call)[0]+iv.quality_counts("R-MIX",m,N,0,BUDGETS[2].per_call)[0] for j,(m,N,G) in enumerate(iv.B_CASES[:6]) if j!=3)==4091904  # Total.
 
 
+def test_discrimination_dispatch_boundary(context,monkeypatch):  # TI12; espião sem trabalho discriminativo.
+    i=iv.index(context.recorte)  # Recorte.
+    n=(250,24,17)[i]  # Fronteira analítica.
+    calls=[]  # Apenas chamadas interceptadas.
+    def spy(native,*roles,budget,control):  # Substitui ambos os avaliadores; não os executa.
+        size=len(roles[0])  # Cardinalidade.
+        calls.append(size)  # Registra despacho.
+        return {"knn_distances":4*size*size,"gradient_terms":800*size*iv.FEATURES[i],"auc_pairs_per_evaluator":size*size}  # Oráculo analítico.
+    monkeypatch.setattr(ge,"evaluate_geo",spy)  # Intercepta GEO.
+    monkeypatch.setattr(te,"evaluate_typed",spy)  # Intercepta SEM/MIX.
+    def roles(size):  # Objetos distintos da lei artificial.
+        return tuple(iv.project(context.recorte,external(seed,size)) for seed in (100,101,102,103))  # Sem evolução.
+    iv.evaluate_integrated(context,*roles(n),control="negative",budget=context.budget)  # Admissível chega ao spy.
+    assert calls==[n]  # Um despacho, zero trabalho nativo.
+    reject("INT-E003",lambda:iv.evaluate_integrated(context,*roles(n+1),control="negative",budget=context.budget))  # Fronteira.
+    assert calls==[n]  # Nenhum despacho na recusa.
+
+
+def test_late_nominal_receipt(chain,monkeypatch):  # TI08; validação substantiva tardia.
+    real=iv.prepare_integrated  # Fronteira real.
+    seen=[]  # Ordem dos preparos interceptados.
+    def prepare_late(view,receipt,schema,representation,*,recorte,domain,budget):  # Simula os dois primeiros preparos válidos.
+        seen.append(recorte)  # Registra ordem.
+        if recorte=="R-MIX":  # Falha de vínculo no último recorte.
+            return real(view,replace(receipt,partition_sha256="0"*64),schema,representation,recorte=recorte,domain=domain,budget=budget)  # Recibo efetivamente inválido.
+        return None,None  # Contextos inertes, não usados na falha.
+    def forbidden(*args,**kwargs):  # Nenhum ajuste ou motor deveria iniciar.
+        raise AssertionError("trabalho antes da validacao integral")  # Espião.
+    monkeypatch.setattr(iv,"prepare_integrated",prepare_late)  # Injeção.
+    for name in ("fit_integrated","generate_integrated","describe_integrated","evaluate_integrated"):  # Consumidores.
+        monkeypatch.setattr(iv,name,forbidden)  # Bloqueia.
+    ext={base+s:external(base+s) for base in (300000,400000,500000,600000) for s in (17,31)}  # Agenda conhecida.
+    reject("INT-E003",lambda:iv.run_integrated(*chain[2:],plans=PLANS,domains=DOMAINS,external=ext))  # Falha do recibo.
+    assert seen==list(iv.RECORTES)  # Último recorte alcançado antes dos motores.
+
+
 def test_origin_isolation(chain):  # TI04/09; cópia independente.
     copied=deepcopy(chain[2])  # Seleção fictícia.
     c,_=iv.prepare_integrated(copied,*chain[3:],recorte="R-MIX",domain=MIX,budget=BUDGETS[2])  # Prepara.
@@ -285,6 +321,18 @@ def _assert_evidence_rejections(nominal,scale):  # TI18.
     row["quality_status"]="executed"  # Não ocorreu.
     reject("INT-E008",lambda:iv.validate_scale(records))  # Recusa.
     reject("INT-E008",lambda:iv.validate_scale(scale[:-1]+[scale[-2]]))  # Duplicata.
+    for source,validator in ((nominal,iv.validate_nominal),(scale,iv.validate_scale)):  # Versão obrigatória.
+        for version in (None,"unknown"):  # Ausência e versão incorreta.
+            records=deepcopy(source)  # Agregados existentes.
+            if version is None:  # Campo ausente.
+                del records[0]["schema_version"]  # Remove.
+            else:  # Versão incompatível.
+                records[0]["schema_version"]=version  # Adultera.
+            reject("INT-E008",lambda:validator(records))  # Recusa.
+    records=deepcopy(nominal)  # Perfis inéditos sem perfil distinto.
+    row=next(r for r in records if r["kind"]=="condition" and r["recorte"]!="R-GEO" and r["quality"]["novel_profile_rows"]>0)  # Caso observado.
+    row["quality"]["novel_profiles_distinct"]=0  # Contradição.
+    reject("INT-E008",lambda:iv.validate_nominal(records))  # Recusa.
 
 
 def _full_integrated_study(tmp_path,monkeypatch,capsys):  # TI10/11/12/16/17/18; uma passagem.
@@ -305,7 +353,56 @@ def _full_integrated_study(tmp_path,monkeypatch,capsys):  # TI10/11/12/16/17/18;
     scale_external={8000000+100*n+t:external(8000000+100*n+t,n) for n in iv.D_SIZES for t in range(4)}  # Papéis.
     scale_external.update({7000700:external(7000700),7000800:external(7000800)})  # Populações de recusa inventadas.
     oversized=replace(chain[2],records=[None]*8193)  # Sentinela.
-    scale=iv.run_scale(scale_chains,domains=DOMAINS,budgets=BUDGETS,external=scale_external,oversized=oversized)  # 18 evoluções.
+    # Oráculo de agenda tardia, sem repetir preparo grande ou benchmark.
+    real_prepare=iv.prepare_integrated  # Fronteira.
+    seen=[]  # Preparos interceptados.
+    def late(view,receipt,schema,representation,*,recorte,domain,budget):  # Último contexto inválido.
+        seen.append((recorte,len(view.records)))  # Agenda.
+        if recorte=="R-MIX" and len(view.records)==8192:  # Última condição.
+            return real_prepare(chain[2],replace(chain[3],partition_sha256="0"*64),chain[4],chain[5],recorte=recorte,domain=domain,budget=budget)  # Recibo inválido em referência leve.
+        return None,None  # Preparos anteriores inertes.
+    def forbidden(*args,**kwargs):  # Nenhum motor.
+        raise AssertionError("agenda invalida executada")  # Espião.
+    with monkeypatch.context() as patch:  # Não altera a execução nominal.
+        patch.setattr(iv,"prepare_integrated",late)  # Injeção.
+        for name in ("fit_integrated","generate_integrated","describe_integrated","evaluate_integrated"):  # Consumidores.
+            patch.setattr(iv,name,forbidden)  # Recusa antes do trabalho.
+        reject("INT-E003",lambda:iv.run_scale(scale_chains,domains=DOMAINS,budgets=BUDGETS,external=scale_external,oversized=oversized))  # Sem benchmark.
+    assert seen==[(r,m) for r in iv.RECORTES for m in (64,256,1024,2048,4096,8192)]  # Última condição alcançada.
+    # Instrumenta chamadas nativas da passagem única; recusas não podem iniciá-las.
+    starts={}  # Contadores de entrada, não estimativa de custo interno.
+    def instrument(module,name):  # Envolve sem mudar argumentos ou resultado.
+        real=getattr(module,name)  # Função canônica.
+        key=module.__name__+"."+name  # Nome público.
+        starts[key]=0  # Inicializa.
+        def spy(*args,**kwargs):  # Conta entrada efetiva.
+            starts[key]+=1  # Uma chamada iniciada.
+            return real(*args,**kwargs)  # Matemática intacta.
+        return spy  # Instrumentação.
+    refused=[]  # Recusas verificadas.
+    real_refusal=iv._expect_refusal  # Oráculo original.
+    def refusal(call):  # Confere ausência de trabalho em cada recusa.
+        before=starts.copy()  # Estado anterior.
+        result=real_refusal(call)  # Recusa esperada.
+        assert starts==before  # Zero entrada em operações nativas.
+        refused.append(result)  # Evidência.
+        return result  # Código preservado.
+    with monkeypatch.context() as patch:  # Instrumentação restrita à escala.
+        for module,names in ((geo,("prepare_geo","fit_geo_baselines","evolve_geo","sample_geo")),(typed,("prepare_typed","fit_typed_baselines","evolve_typed","sample_typed")),(ge,("describe_geo","evaluate_geo")),(te,("describe_typed","evaluate_typed"))):  # Fronteiras.
+            for name in names:  # Operações.
+                patch.setattr(module,name,instrument(module,name))  # Spy.
+        patch.setattr(iv,"_expect_refusal",refusal)  # Recusas analíticas e reais.
+        scale=iv.run_scale(scale_chains,domains=DOMAINS,budgets=BUDGETS,external=scale_external,oversized=oversized)  # Uma passagem, 18 evoluções.
+    assert len(refused)==25 and set(refused)=={"INT-E003"}  # Onze analíticas e quatorze de fachada.
+    actual_refusals=[]  # Recibo separado, custos previstos e ausência de despacho.
+    for r in scale:  # Agregados já calculados.
+        if r.get("prepare_status")=="expected_refusal":  # Preparo.
+            actual_refusals.append({"recorte":r["recorte"],"id":r["id"],"stage":"prepare","planned":{"reference_size":r["reference_size"]},"native_calls":0,"code":r["code"]})  # Recusa instrumentada.
+        if r.get("quality_status")=="expected_refusal":  # Qualidade.
+            actual_refusals.append({"recorte":r["recorte"],"id":r["id"],"stage":"quality","planned":{"distances":r["planned_quality_distances"],"contingencies":r["planned_contingency_terms"]},"native_calls":0,"code":r["code"]})  # Não executado.
+        if r.get("status")=="expected_refusal":  # Discriminação.
+            actual_refusals.append({"recorte":r["recorte"],"id":r["id"],"stage":"discrimination","planned":{"knn":r["planned_knn"],"gradient":r["planned_gradient"],"auc_per_evaluator":r["planned_auc"]},"native_calls":0,"code":r["code"]})  # Não executado.
+    assert len(actual_refusals)==14  # Cobertura.
     assert fits==list(iv.RECORTES)+[r for r in iv.RECORTES for _ in range(6)]  # 21 ajustes.
     iv.validate_scale(scale)  # Agenda.
     _assert_evidence_rejections(nominal,scale)  # Esquemas adversos.
@@ -313,12 +410,14 @@ def _full_integrated_study(tmp_path,monkeypatch,capsys):  # TI10/11/12/16/17/18;
     environment={"platform":platform.system(),"python":platform.python_version(),"pytest":pytest.__version__}  # Diagnósticos.
     report=ip.build_report(nominal,scale,source_commit=commit,environment=environment)  # Sem I/O.
     assert report["resources"]["observed"]["evolutions"]==33 and report["resources"]["observed"]["proposals"]==2016  # Contadores.
-    exercise_persistence(report,tmp_path,commit,monkeypatch)  # Uma persistência do estudo e cópias adversariais.
+    receipt=exercise_persistence(report,tmp_path,commit,monkeypatch)  # Uma persistência do estudo e cópias adversariais.
+    auxiliary=[("INTEGRATION_PERSISTENCE_V01 ",receipt),("INTEGRATION_REFUSALS_V01 ",{"version":iv.SCHEMA_VERSION,"analytical_refusals":11,"facade_refusals":14,"native_starts_during_refusals":0,"refusals":actual_refusals})]  # Recibos separados.
+    auxiliary_lines=[marker+json.dumps(r,sort_keys=True,allow_nan=False) for marker,r in auxiliary]  # Serialização estrita.
     lines=[("INTEGRATION_ENG_V01 ",r) for r in nominal]+[("INTEGRATION_SCALE_V01 ",r) for r in scale]  # 86 registros.
     encoded=[marker+json.dumps(r,sort_keys=True,allow_nan=False) for marker,r in lines]  # Serializa antes de emitir.
     assert len(encoded)==86 and all("FAKE-T-P" not in line and '"genes"' not in line and '"localizers"' not in line and '"parents"' not in line and '"permutations"' not in line for line in encoded)  # Sanitizado.
     with capsys.disabled():  # Evidência explícita.
-        for line in encoded:  # Após validação/persistência.
+        for line in encoded+auxiliary_lines:  # Após validação/persistência.
             print(line)  # Somente agregados.
 
 

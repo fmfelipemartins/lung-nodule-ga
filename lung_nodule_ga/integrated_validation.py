@@ -14,6 +14,7 @@ from .split import PartitionView, PartitionReceipt  # Seleção e recibo, não o
 RECORTES = ("R-GEO", "R-SEM", "R-MIX")  # Ordem de engenharia.
 METHODS = (("nsga2","empirical","independent_marginals","gaussian","gmm_diagonal"),("nsga2","empirical","independent_marginals","joint_discrete"),("nsga2","empirical","independent_marginals","conditional_gaussian"))  # Despacho fechado.
 FIXTURE = "INTEGRATION-ENG-v0.1"  # Identificação declarativa.
+SCHEMA_VERSION = "0.1-candidate"  # Versão explícita dos registros.
 FEATURES = (10,153,210)  # Características quadráticas.
 B_CASES = ((64,16,1),(256,16,1),(1024,16,1),(2048,16,1),(256,32,1),(256,16,4),(4096,16,0),(8192,16,0),(8193,0,0))  # Agenda fixa.
 D_SIZES = (8,16,24,32,64)  # Agenda discriminativa.
@@ -307,11 +308,13 @@ def run_integrated(view,receipt,schema,representation,*,plans,domains,external):
         require(b.gmm_components_rows>=9792 if i==0 else b.profiles>=64 and (i==1 or b.mean_terms>=384 and b.covariance_terms>=1152 and b.factorizations>=65),"INT-E003")  # Teto conservador.
     evidence=[]  # Agregados.
     contexts=[]  # Contextos em memória.
-    for i,(plan,domain) in enumerate(zip(plans,domains,strict=True)):  # Ordem declarada.
+    for plan,domain in zip(plans,domains,strict=True):  # Valida substantivamente toda a agenda antes de motores.
+        context,_=prepare_integrated(view,receipt,schema,representation,recorte=plan.recorte,domain=domain,budget=plan.budget)  # Prepara uma única vez.
+        contexts.append(context)  # Reutiliza sem refit.
+    for i,plan in enumerate(plans):  # Execução apenas após todos os preparos válidos.
         recorte=plan.recorte  # Identidade.
         budget=plan.budget  # Limites.
-        context,_=prepare_integrated(view,receipt,schema,representation,recorte=recorte,domain=domain,budget=budget)  # Ajuste.
-        contexts.append(context)  # Reutiliza sem refit.
+        context=contexts[i]  # Contexto validado.
         models=fit_integrated(context,budget=budget)  # Uma vez.
         records=[]  # Condições.
         first=None  # Replay.
@@ -337,6 +340,8 @@ def run_integrated(view,receipt,schema,representation,*,plans,domains,external):
         require((replay.proposals,replay.generations,replay.final,replay.fitness_distances,replay.dominance_pairs_bound)==(first.proposals,first.generations,first.final,first.fitness_distances,first.dominance_pairs_bound),"INT-E008")  # Igualdade integral.
         evidence.append({"kind":"metadata","recorte":recorte,"fixture":FIXTURE,"scenario":"P0","reference_size":64,"dimension":(3,16,19)[i],"population":16,"generations":4,"seeds":[17,31],"k":5,"crossover":plan.crossover,"mutation":plan.mutation,"sigma":plan.sigma,"platform":platform.system(),"python":platform.python_version(),"fit":fit_summary(context,models),"replay":generation_summary(replay)})  # Metadados.
         evidence.extend(records)  # Completo.
+    for row in evidence:  # Versão em cada registro, sem alterar a cardinalidade.
+        row["schema_version"]=SCHEMA_VERSION  # Identidade de esquema.
     require(len(evidence)==41,"INT-E008")  # Cardinalidade.
     return evidence,tuple(contexts)  # Sem persistência.
 
@@ -356,7 +361,7 @@ def run_scale(chains,*,domains,budgets,external,oversized):  # Entradas artifici
     require(type(chains) is dict and set(chains)==set(sizes) and type(domains) is tuple and len(domains)==3 and type(budgets) is tuple and len(budgets)==3,"INT-E003")  # Agenda.
     require(type(external) is dict and set(external)=={8000000+100*n+t for n in D_SIZES for t in range(4)}|{7000700,7000800},"INT-E005")  # Fluxos.
     require(len({id(x) for x in external.values()})==22,"INT-E005")  # Contêineres.
-    require(type(oversized) is PartitionView and type(oversized.records) is list and len(oversized.records)==8193,"INT-E003")  # Sentinela.
+    require(type(oversized) is PartitionView and oversized.partition=="train" and type(oversized.records) is list and len(oversized.records)==8193,"INT-E003")  # Sentinela.
     for i,recorte in enumerate(RECORTES):  # Valida agenda inteira antes de preparo.
         budget,domain=budgets[i],domains[i]  # Config.
         b=_budget(recorte,budget)  # Limites.
@@ -382,8 +387,15 @@ def run_scale(chains,*,domains,budgets,external,oversized):  # Entradas artifici
             require(all(type(external[8000000+100*n+t]) is tuple and len(external[8000000+100*n+t])==n for t in range(4)),"INT-E005")  # Cardinalidade.
         require(all(domain.contains(row) for rows in external.values() for row in project(recorte,rows)),"INT-E005")  # Domínios.
         require(all(len(external[key])==16 for key in (7000700,7000800)),"INT-E005")  # População inventada.
+    prepared={}  # Preparos únicos e tempos, sem motores gerativos.
+    for i,recorte in enumerate(RECORTES):  # Valida toda a agenda substantivamente.
+        for m in sizes:  # Uma preparação por cardinalidade e recorte.
+            view,receipt,schema,representation,elapsed=chains[m]  # Seleção do harness.
+            start=perf_counter()  # Mede apenas o preparo correspondente.
+            context,_=prepare_integrated(view,receipt,schema,representation,recorte=recorte,domain=domains[i],budget=budgets[i])  # Valida seleção, recibo e domínio.
+            prepared[recorte,m]=(context,perf_counter()-start)  # Reuso sem refit.
     evidence=[]  # Não emite parcial.
-    for i,recorte in enumerate(RECORTES):  # Ordem.
+    for i,recorte in enumerate(RECORTES):  # Execução após validação de todos os contextos.
         budget,domain=budgets[i],domains[i]  # Config.
         contexts,models={},{}  # Reuso B02.
         records=[]  # Agregados.
@@ -394,10 +406,9 @@ def run_scale(chains,*,domains,budgets,external,oversized):  # Entradas artifici
                 row["prepare_status"]="expected_refusal"  # Não executa.
             else:  # Cadeia já construída.
                 if m not in contexts:  # Uma preparação por tamanho.
-                    view,receipt,schema,representation,elapsed=chains[m]  # Seleção.
-                    start=perf_counter()  # Tempo.
-                    context,_=prepare_integrated(view,receipt,schema,representation,recorte=recorte,domain=domain,budget=budget)  # Ajuste.
-                    row.update(chain_seconds=elapsed,prepare_seconds=perf_counter()-start,prepare_status="executed")  # Estágios.
+                    elapsed=chains[m][4]  # Tempo de construção da cadeia.
+                    context,prepare_seconds=prepared[recorte,m]  # Contexto já validado.
+                    row.update(chain_seconds=elapsed,prepare_seconds=prepare_seconds,prepare_status="executed")  # Estágios.
                     contexts[m]=context  # Reuso.
                     if b<=6:  # Não ajusta B07/B08.
                         models[m]=fit_integrated(context,budget=budget)  # Ajuste.
@@ -424,6 +435,8 @@ def run_scale(chains,*,domains,budgets,external,oversized):  # Entradas artifici
             records.append(row)  # Evidência.
         evidence.append({"kind":"scale_metadata","recorte":recorte,"fixture":FIXTURE,"reference_sizes":list(sizes),"class_sizes":list(D_SIZES),"platform":platform.system(),"python":platform.python_version(),"limits":{f.name:getattr(budget.per_call,f.name) for f in fields(budget.per_call)},"aggregate":dict(budget.aggregate)})  # Inventário.
         evidence.extend(records)  # 15 por recorte.
+    for row in evidence:  # Versão em cada registro.
+        row["schema_version"]=SCHEMA_VERSION  # Identidade de esquema.
     require(len(evidence)==45,"INT-E008")  # Agenda completa.
     return evidence  # Não imprime.
 
@@ -508,7 +521,9 @@ def validate_quality(q,recorte,m,N,r):  # Relatório completo.
             count(q[name],lo,N)  # Denominador.
             finite(q[rate],0,1)  # Faixa.
             same(q[name]/N,q[rate])  # Coerência.
-        count(q["novel_profiles_distinct"],0,min(q["novel_profile_rows"],q["unique_profiles"]))  # Subconjunto.
+        lower=max(int(q["novel_profile_rows"]>0),q["unique_profiles"]-(N-q["novel_profile_rows"]))  # Perfis inéditos necessários para explicar a diversidade.
+        count(q["novel_profiles_distinct"],lower,min(q["novel_profile_rows"],q["unique_profiles"]))  # Subconjunto com limite inferior.
+        require(q["novel_profile_rows"]<=N-q["exact_matches"],"INT-E008")  # Perfil inédito não pode coincidir integralmente com treino.
         require(q["unique_profiles"]<=q["unique"],"INT-E008")  # Diversidade.
         if i==1:  # SEM.
             require(q["novel_profile_rows"]+q["exact_matches"]==N and q["unique_profiles"]==q["unique"] and q["geometric_nearest_mean"] is None and q["geometric_nearest_median"] is None,"INT-E008")  # Ausência e relações.
@@ -603,11 +618,12 @@ def validate_nominal(records):  # Valida todas as chaves.
     require(type(records) is list and len(records)==41,"INT-E008")  # Cardinalidade.
     seen=set()  # Chaves.
     for r in records:  # Registros.
+        require(type(r) is dict and r.get("schema_version")==SCHEMA_VERSION,"INT-E008")  # Versão explícita.
         i=index(r["recorte"])  # Recorte.
         recorte=r["recorte"]  # Nome.
         kind=r["kind"]  # Tipo.
         if kind=="metadata":  # Configuração.
-            keys(r,"kind recorte fixture scenario reference_size dimension population generations seeds k crossover mutation sigma platform python fit replay")  # Campos.
+            keys(r,"schema_version kind recorte fixture scenario reference_size dimension population generations seeds k crossover mutation sigma platform python fit replay")  # Campos.
             require(r["fixture"]==FIXTURE and r["scenario"]=="P0" and r["seeds"]==[17,31] and all(type(s) is int for s in r["seeds"]),"INT-E008")  # Agenda.
             for k,v in (("reference_size",64),("dimension",(3,16,19)[i]),("population",16),("generations",4),("k",5)):  # Inteiros.
                 count(r[k],v,v)  # Exato.
@@ -623,14 +639,14 @@ def validate_nominal(records):  # Valida todas as chaves.
             method=r["method"]  # Método.
             key=(recorte,r["seed"],method)  # Chave.
             if kind=="condition":  # Braço.
-                keys(r,"kind recorte seed method test_generation train_generation quality discrimination")  # Campos.
+                keys(r,"schema_version kind recorte seed method test_generation train_generation quality discrimination")  # Campos.
                 require(method in METHODS[i],"INT-E008")  # Método.
                 for name in ("test_generation","train_generation"):  # Papéis.
                     validate_generation(r[name],recorte,method,64,16,4)  # Contadores.
                 validate_quality(r["quality"],recorte,64,16,16)  # Qualidade.
                 validate_discrimination(r["discrimination"],recorte,16,16,None)  # Avaliação.
             else:  # Controle.
-                keys(r,"kind recorte seed method discrimination")  # Campos.
+                keys(r,"schema_version kind recorte seed method discrimination")  # Campos.
                 require(kind=="control" and method in ("negative_control","positive_control"),"INT-E008")  # Tipo.
                 validate_discrimination(r["discrimination"],recorte,16,16,method.removesuffix("_control"))  # Papel.
         require(key not in seen,"INT-E008")  # Sem duplicatas.
@@ -648,11 +664,12 @@ def validate_scale(records):  # Esquema e agenda fechados.
     require(type(records) is list and len(records)==45,"INT-E008")  # Total.
     seen=set()  # Chaves.
     for r in records:  # Registros.
+        require(type(r) is dict and r.get("schema_version")==SCHEMA_VERSION,"INT-E008")  # Versão explícita.
         recorte=r["recorte"]  # Recorte.
         i=index(recorte)  # Índice.
         kind=r["kind"]  # Tipo.
         if kind=="scale_metadata":  # Metadados.
-            keys(r,"kind recorte fixture reference_sizes class_sizes platform python limits aggregate")  # Campos.
+            keys(r,"schema_version kind recorte fixture reference_sizes class_sizes platform python limits aggregate")  # Campos.
             require(r["fixture"]==FIXTURE and r["reference_sizes"]==[64,256,1024,2048,4096,8192] and r["class_sizes"]==list(D_SIZES),"INT-E008")  # Agenda.
             require(type(r["platform"]) is str and r["platform"] in ("Linux","Windows","Darwin") and type(r["python"]) is str and len(r["python"].split("."))==3 and all(p.isascii() and p.isdecimal() for p in r["python"].split(".")),"INT-E008")  # Ambiente declarado.
             cls=geo.GeoBudget if i==0 else typed.TypedBudget  # Orçamento.
@@ -661,7 +678,7 @@ def validate_scale(records):  # Esquema e agenda fechados.
             cls(**r["limits"])  # Valida.
             key=(recorte,"M",None)  # Chave.
         elif kind=="reference":  # Escala.
-            keys(r,"kind recorte block id reference_size population generations planned_proposals planned_fitness_distances planned_dominance_pairs planned_quality_distances planned_contingency_terms chain_seconds prepare_seconds fit generation empirical quality prepare_status fit_status generation_status quality_status code")  # Campos.
+            keys(r,"schema_version kind recorte block id reference_size population generations planned_proposals planned_fitness_distances planned_dominance_pairs planned_quality_distances planned_contingency_terms chain_seconds prepare_seconds fit generation empirical quality prepare_status fit_status generation_status quality_status code")  # Campos.
             require(r["block"]=="B" and r["id"] in tuple(f"B{b:02}" for b in range(1,10)),"INT-E008")  # ID.
             b=int(r["id"][1:])  # Índice.
             m,N,G=B_CASES[b-1]  # Agenda.
@@ -699,7 +716,7 @@ def validate_scale(records):  # Esquema e agenda fechados.
                 require(r["quality"] is None,"INT-E008")  # Null.
             key=(recorte,"B",r["id"])  # Chave.
         else:  # Discriminação.
-            keys(r,"kind recorte block id class_size planned_knn planned_gradient planned_auc status code discrimination")  # Campos.
+            keys(r,"schema_version kind recorte block id class_size planned_knn planned_gradient planned_auc status code discrimination")  # Campos.
             n=r["class_size"]  # Tamanho.
             require(kind=="discrimination_scale" and r["block"]=="D" and type(n) is int and n in D_SIZES and r["id"]==f"D{n:02}","INT-E008")  # Agenda.
             for k,v in (("planned_knn",4*n*n),("planned_gradient",800*n*FEATURES[i]),("planned_auc",n*n)):  # Previsões.

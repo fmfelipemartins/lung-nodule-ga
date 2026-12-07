@@ -16,7 +16,7 @@ def reject(call):  # Recusa sanitizada.
 @pytest.mark.parametrize("name",["../escape","bad.name","bad name","não","x"*81])  # TI17.
 def test_destination_invalid(tmp_path,name):  # Nome/traversal.
     path=tmp_path/name  # Não cria.
-    reject(lambda:persistence.persist_integrated({},path,source_commit="a"*40))  # Recusa.
+    reject(lambda:persistence.persist_integrated({},path,root=tmp_path,source_commit="a"*40))  # Recusa.
     assert not path.exists()  # Sem escrita.
 
 
@@ -25,7 +25,7 @@ def test_destination_existing(tmp_path):  # TI17.
     target.mkdir()  # Destino anterior.
     marker=target/"prior.txt"  # Evidência anterior.
     marker.write_bytes(b"prior")  # Conteúdo inventado.
-    reject(lambda:persistence.persist_integrated({},target,source_commit="a"*40))  # Não sobrescreve.
+    reject(lambda:persistence.persist_integrated({},target,root=tmp_path,source_commit="a"*40))  # Não sobrescreve.
     assert marker.read_bytes()==b"prior" and {p.name for p in target.iterdir()}=={"prior.txt"}  # Preserva.
 
 
@@ -36,10 +36,10 @@ def test_destination_link(tmp_path):  # Link detectável.
     try:  # Windows pode negar criação.
         link.symlink_to(root,target_is_directory=True)  # Teste local.
     except (OSError,NotImplementedError):  # Não simula sucesso.
-        assert persistence._destination(root/"run")==root/"run"  # Teste de caminho regular.
+        assert persistence._destination(root/"run",root=root)==root/"run"  # Teste de caminho regular.
         return  # Link não disponível; caso regular ainda validado.
-    reject(lambda:persistence._destination(link/"run"))  # Recusa alias.
-    reject(lambda:persistence.verify_integrated(link))  # Recusa link final.
+    reject(lambda:persistence._destination(link/"run",root=link))  # Recusa alias.
+    reject(lambda:persistence.verify_integrated(link,root=tmp_path))  # Recusa link final.
 
 
 @pytest.mark.parametrize("data",[b'{"a":1,"a":2}\n',b'{"x":NaN}\n',b'{"x":Infinity}\n',b'{"x":1}',b'{"x":true,}\n',b'\xff'])  # TI17.
@@ -59,19 +59,19 @@ def test_size_bounds(tmp_path):  # TI16/17.
 
 
 def test_invalid_envelope(tmp_path):  # TI18.
-    reject(lambda:persistence.persist_integrated({"unexpected":1},tmp_path/"bad",source_commit="a"*40))  # Não cria.
+    reject(lambda:persistence.persist_integrated({"unexpected":1},tmp_path/"bad",root=tmp_path,source_commit="a"*40))  # Não cria.
     assert not (tmp_path/"bad").exists()  # Sem efeito.
 
 
 def exercise_persistence(report,root,commit,monkeypatch):  # Chamado uma vez pelo ensaio integrado.
     original=deepcopy(report)  # Agregados apenas.
     directory=root/"complete"  # Destino novo.
-    receipt=persistence.persist_integrated(report,directory,source_commit=commit)  # Uma persistência nominal.
-    assert receipt==persistence.verify_integrated(directory) and receipt["files"]==5 and receipt["status"]=="completed"  # Releitura.
+    receipt=persistence.persist_integrated(report,directory,root=root,source_commit=commit)  # Uma persistência nominal.
+    assert receipt==persistence.verify_integrated(directory,root=root) and receipt["files"]==5 and receipt["status"]=="completed"  # Releitura.
     assert report==original  # Não altera origem.
     assert receipt["manifest_sha256"]==sha256((directory/"manifest.json").read_bytes()).hexdigest()  # Hash independente.
-    reject(lambda:persistence.persist_integrated(report,directory,source_commit=commit))  # Sem sobrescrita.
-    assert receipt==persistence.verify_integrated(directory)  # Preservado.
+    reject(lambda:persistence.persist_integrated(report,directory,root=root,source_commit=commit))  # Sem sobrescrita.
+    assert receipt==persistence.verify_integrated(directory,root=root)  # Preservado.
     # Cópias de bytes do relatório já persistido: nenhuma nova execução de motor.
     payloads={p.name:p.read_bytes() for p in directory.iterdir()}  # Inventário.
     for name in ("configuration.json","metrics.json","resources.json","manifest.json","COMPLETED.json"):  # Adulterações isoladas.
@@ -79,7 +79,7 @@ def exercise_persistence(report,root,commit,monkeypatch):  # Chamado uma vez pel
         target.mkdir()  # Fictício.
         for filename,data in payloads.items():  # Copia.
             (target/filename).write_bytes(data+(b" " if filename==name else b""))  # Altera um.
-        reject(lambda:persistence.verify_integrated(target))  # Detecta.
+        reject(lambda:persistence.verify_integrated(target,root=root))  # Detecta.
     for mode in ("missing","extra","both","duplicate","bad_commit","bad_schema","bad_size"):  # Inventário e conteúdo.
         target=root/mode  # Destino separado.
         target.mkdir()  # Fictício.
@@ -103,7 +103,7 @@ def exercise_persistence(report,root,commit,monkeypatch):  # Chamado uma vez pel
             values["COMPLETED.json"]=persistence._bytes({"status":"completed","manifest_sha256":sha256(values["manifest.json"]).hexdigest()})  # Marcador.
         for name,data in values.items():  # Copia.
             (target/name).write_bytes(data)  # Apenas temporário.
-        reject(lambda:persistence.verify_integrated(target))  # Recusa.
+        reject(lambda:persistence.verify_integrated(target,root=root))  # Recusa.
     real_write=persistence._write  # Primitiva original.
     for phase in ("configuration.json","metrics.json","resources.json","manifest.json","COMPLETED.json"):  # Falhas antes/depois.
         for after in (False,True):  # Dois pontos de injeção.
@@ -116,9 +116,9 @@ def exercise_persistence(report,root,commit,monkeypatch):  # Chamado uma vez pel
                 real_write(path,data)  # Outras fases.
             with monkeypatch.context() as patch:  # Isolado.
                 patch.setattr(persistence,"_write",fail)  # Injeção.
-                reject(lambda:persistence.persist_integrated(report,target,source_commit=commit))  # Sem sucesso.
+                reject(lambda:persistence.persist_integrated(report,target,root=root,source_commit=commit))  # Sem sucesso.
             assert target.exists() and (target/"FAILED.json").exists()  # Parcial.
-            reject(lambda:persistence.verify_integrated(target))  # Nunca sucesso.
+            reject(lambda:persistence.verify_integrated(target,root=root))  # Nunca sucesso.
     real_read=persistence._read  # Primitiva.
     target=root/"read_failure"  # Falha de releitura.
     def fail_read(path):  # Simula erro.
@@ -127,10 +127,26 @@ def exercise_persistence(report,root,commit,monkeypatch):  # Chamado uma vez pel
         return real_read(path)  # Demais.
     with monkeypatch.context() as patch:  # Isolado.
         patch.setattr(persistence,"_read",fail_read)  # Falha.
-        reject(lambda:persistence.persist_integrated(report,target,source_commit=commit))  # Recusa.
+        reject(lambda:persistence.persist_integrated(report,target,root=root,source_commit=commit))  # Recusa.
     assert (target/"FAILED.json").exists() and not (target/"COMPLETED.json").exists()  # Não declara sucesso.
-    reject(lambda:persistence.verify_integrated(target))  # Falha preservada.
-    assert receipt==persistence.verify_integrated(directory) and report==original  # Original preservado.
+    reject(lambda:persistence.verify_integrated(target,root=root))  # Falha preservada.
+    target=root/"combined_failure"  # Falha após COMPLETED e antes de FAILED.
+    def fail_both(path,data):  # Duas falhas controladas.
+        if path.name=="FAILED.json":  # Bloqueia o registro de falha.
+            raise OSError("simulated")  # Sem escrita.
+        real_write(path,data)  # Preserva a escrita original.
+        if path.name=="COMPLETED.json":  # Falha após conclusão aparente.
+            raise OSError("simulated")  # Invalidação necessária.
+    with monkeypatch.context() as patch:  # Injeção isolada.
+        patch.setattr(persistence,"_write",fail_both)  # Sem motores.
+        reject(lambda:persistence.persist_integrated(report,target,root=root,source_commit=commit))  # Recusa.
+    assert not (target/"COMPLETED.json").exists() and not (target/"FAILED.json").exists()  # Não declara sucesso.
+    assert (target/"INVALID_COMPLETED.json").read_bytes()==payloads["COMPLETED.json"]  # Preserva bytes.
+    reject(lambda:persistence.verify_integrated(target,root=root))  # Não aceita falso sucesso.
+    assert receipt==persistence.verify_integrated(directory,root=root) and report==original  # Original preservado.
+    assert receipt["version"]==persistence.VERSION and set(receipt["inventory"])==set(payloads)  # Inventário fechado.
+    assert receipt["bytes"]==sum(map(len,payloads.values()))  # Total independente.
+    assert all(receipt["inventory"][name]=={"bytes":len(data),"sha256":sha256(data).hexdigest()} for name,data in payloads.items())  # Oráculo dos bytes.
     return receipt  # Sanitizado.
 
 
@@ -143,3 +159,15 @@ def test_reparse_metadata(tmp_path,monkeypatch):  # Oráculo independente de pri
         return SimpleNamespace(st_mode=stat.S_IFDIR,st_file_attributes=getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",1024)) if self==path else original(self)  # Não toca disco.
     monkeypatch.setattr(Path,"lstat",metadata)  # Simula metadado Windows.
     reject(lambda:persistence._ordinary(path,directory=True))  # Recusa.
+
+
+def test_authorized_root(tmp_path):  # Dois diretórios temporários distintos não são intercambiáveis.
+    authorized=tmp_path/"authorized"  # Raiz declarada.
+    other=tmp_path/"other"  # Região não autorizada.
+    authorized.mkdir()  # Prepara raiz.
+    other.mkdir()  # Outro diretório regular.
+    target=other/"run"  # Nome admissível, pai inválido.
+    reject(lambda:persistence.persist_integrated({},target,root=authorized,source_commit="a"*40))  # Bloqueia antes de escrita.
+    reject(lambda:persistence.verify_integrated(target,root=authorized))  # Mesma fronteira para leitura.
+    reject(lambda:persistence._destination(authorized/"nested"/"run",root=authorized))  # Não aceita neto.
+    assert not target.exists() and not tuple(authorized.iterdir()) and not tuple(other.iterdir())  # Sem efeito.
