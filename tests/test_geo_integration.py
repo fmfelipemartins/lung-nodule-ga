@@ -264,3 +264,139 @@ def test_forged(context,models):  # TG14; proteção de fronteira.
     result = geo.evolve_geo(context,geo.GeoConfig(2,0,1,1,0,0,0))  # Duas propostas.
     for obj in (context,models[2],result,*result.proposals):  # Verifica repr padrão.
         assert "FAKE" not in repr(obj) and "genes=" not in repr(obj) and "inspection_rows=" not in repr(obj) and "centers=" not in repr(obj)  # Não expõe conteúdo.
+
+
+@pytest.mark.parametrize("field,value",[("population",True),("population",1),("generations",True),("generations",-1),("seed",-1),("seed",2**64),("seed",True),("k",0),("k",4097),("k",True),("crossover",nan),("crossover",1.1),("mutation",-.01),("mutation",True),("sigma",inf),("sigma",-1)])  # AT02/TG06.
+def test_invalid_config(field,value):  # Recusa parâmetros fora do contrato antes de execução.
+    code = "GEO-E001" if field in ("crossover","mutation","sigma") else "GEO-E004"  # Distingue validação de operadores e inteiros.
+    _reject(code,lambda:replace(SMALL,**{field:value}))  # Não inicia geração.
+
+
+def test_bad_spec_schema(chain,context):  # AT02/TG01; verifica fronteiras próprias.
+    _reject("GEO-E001",lambda:geo.prepare_geo(chain[2],chain[3],{},chain[5],domain=DOMAIN,budget=BUDGET))  # Schema inválido.
+    _reject("GEO-E001",lambda:geo.prepare_geo(chain[2],chain[3],chain[4],{},domain=DOMAIN,budget=BUDGET))  # Representação inválida.
+    wrong = adapter.TrainingReference(adapter._SPECS["R-SEM"],context.reference.inspection_rows)  # Forja recorte incompatível.
+    _reject("GEO-E001",lambda:geo.fit_geo_baselines(replace(context,reference=wrong)))  # Recusa antes de ajuste.
+    _reject("GEO-E004",lambda:geo.fit_geo_baselines(replace(context,budget=replace(BUDGET,reference=63))))  # Não trunca referência.
+
+
+def test_scale_overflow(chain,context,monkeypatch):  # AT02/TG03; números puramente analíticos.
+    ref = adapter.TrainingReference(adapter._SPECS["R-GEO"],((-1e308,60,250),)*3+((1e308,60,250),)*3)  # IQR impossível em float.
+    monkeypatch.setattr(adapter,"prepare_reference",lambda *a:(ref,None))  # Isola a fronteira numérica, não a proveniência.
+    wide = geo.GeoDomain((-1.1e308,30,120),(1.1e308,90,380))  # Domínio finito explícito.
+    _reject("GEO-E003",lambda:_prepare(chain,wide))  # Rejeita overflow no ajuste.
+    bad = replace(context.transform,widths=(0.,1.,1.))  # Forja parâmetro incompatível.
+    _reject("GEO-E003",lambda:geo.fit_geo_baselines(replace(context,transform=bad)))  # Não refaz ajuste.
+    _reject("GEO-E003",lambda:geo._objective((1e308,0,0),((-1e308,0,0),),1))  # Distância não finita.
+
+
+def test_budget_boundaries(context,models,monkeypatch):  # AT02/TG06; sem executar máximos.
+    exact = replace(BUDGET,reference=6,population=2,generations=0,proposals=2,fitness_distances=12,dominance_pairs=0)  # Teto reduzido verificável.
+    assert geo._preflight(geo.GeoConfig(2,0,0,6,0,0,0),6,exact)==(2,12,0)  # Fronteiras simultâneas.
+    _reject("GEO-E004",lambda:geo._preflight(geo.GeoConfig(2,1,0,6,0,0,0),6,exact))  # Gerações excedidas.
+    _reject("GEO-E004",lambda:geo._preflight(geo.GeoConfig(3,0,0,6,0,0,0),6,exact))  # População excedida.
+    _reject("GEO-E004",lambda:geo._preflight(geo.GeoConfig(2,0,0,1,0,0,0),5,BUDGET))  # Referência abaixo do mínimo.
+    def forbidden(*args,**kwargs):  # Impede sorteio após erro.
+        raise AssertionError("sorteio antes de preflight")  # Falha se alcançado.
+    monkeypatch.setattr(legacy.Gaussian,"draw",forbidden)  # Espiona trabalho paramétrico.
+    for size,seed,budget in ((True,7,BUDGET),(1,7,BUDGET),(2,True,BUDGET),(2,7,replace(BUDGET,sampling_attempts=1))):  # Violações isoladas.
+        _reject("GEO-E004",lambda:geo.sample_geo(context,models[2],size=size,seed=seed,budget=budget))  # Falha antes de sortear.
+
+
+def test_gmm_exact_budget():  # AT01/TG06/TG09; 6*3*51=918.
+    ctx = _context(((12,60,250),)*6,budget=replace(BUDGET,gmm_components_rows=918))  # Referência constante.
+    models = geo.fit_geo_baselines(ctx)  # Ajusta no limite.
+    assert models[2].model.center==(0.,0.,0.)  # Média de constante.
+    assert models[2].model.lower==((.1,0.,0.),(0.,.1,0.),(0.,0.,.1))  # Ridge de covariância zero.
+    assert models[3].model.weights==pytest.approx((1/3,)*3,rel=1e-12,abs=1e-12)  # Mistura degenerada regularizada.
+    assert all(row==(.01,.01,.01) for row in models[3].model.variances)  # Piso explícito.
+    _reject("GEO-E004",lambda:geo.fit_geo_baselines(replace(ctx,budget=replace(ctx.budget,gmm_components_rows=917))))  # Um abaixo do necessário.
+
+
+@pytest.mark.parametrize("step",[0,50])  # AT01/TG10; falha intermediária ou final.
+def test_gmm_insufficient_mass(monkeypatch,step):  # Força massa nula controladamente no E-step.
+    ctx = _context(((12,60,250),)*6)  # Referência constante, sem dados reais.
+    original = legacy.exp  # Preserva exponencial fora da injeção.
+    calls = 0  # Conta avaliações de componente.
+    def collapse(value):  # Instrumenta apenas exp usada no EM.
+        nonlocal calls  # Atualiza contador local.
+        index = calls  # Identifica componente e etapa.
+        calls += 1  # Conta chamada.
+        return 0. if index//18==step and index%3==2 else original(value)  # Anula um componente na etapa fixada.
+    monkeypatch.setattr(legacy,"exp",collapse)  # Não modifica algoritmo histórico.
+    _reject("GEO-E005",lambda:geo.fit_geo_baselines(ctx))  # Exige erro fixo sem saída parcial.
+    assert calls==18*(step+1)  # Distingue falha precoce e diagnóstico final.
+
+
+def test_gmm_nonfinite(monkeypatch):  # AT01/TG10; não finitude no ajuste.
+    ctx = _context(((12,60,250),)*6)  # Fixture analítica constante.
+    monkeypatch.setattr(legacy,"exp",lambda value:nan)  # Injeta aritmética inválida no EM.
+    _reject("GEO-E005",lambda:geo.fit_geo_baselines(ctx))  # Nenhum modelo inválido é retornado.
+
+
+def test_gmm_terciles(monkeypatch):  # AT01/TG10; verifica inicialização lexicográfica inclusive empates.
+    from math import log,exp  # Oráculo independente de log-densidade.
+    from statistics import mean  # Calcula momentos dos grupos.
+    rows = ((12,65,260),(12,55,245),(13,63,255),(12,55,240),(13,50,230),(12,60,250))  # Empates de primeira e segunda coordenadas.
+    ctx = _context(rows)  # Escala única.
+    z = ctx.reference_z  # Entrada efetiva.
+    ordered = sorted(z)  # Ordem lexicográfica especificada.
+    groups = (ordered[:2],ordered[2:4],ordered[4:])  # Tercis iguais de seis.
+    scores = []  # Oráculo da primeira observação em cada componente.
+    for group in groups:  # Calcula parâmetros iniciais.
+        center = tuple(mean(c) for c in zip(*group))  # Média de cada tercil.
+        var = tuple(max(.01,mean((r[j]-center[j])**2 for r in group)) for j in range(3))  # Variância diagonal com piso.
+        scores.append(log(1/3)-.5*sum(log(v)+(x-c)**2/v for x,c,v in zip(z[0],center,var)))  # Log-densidade.
+    first = []  # Retém três argumentos da primeira normalização.
+    def capture(value):  # Espiona argumentos sem alterar matemática.
+        if len(first)<3:  # Limita diagnóstico.
+            first.append(value)  # Retém apenas escores analíticos.
+        return exp(value)  # Preserva cálculo.
+    monkeypatch.setattr(legacy,"exp",capture)  # Captura inicialização.
+    model = geo.fit_geo_baselines(ctx)[3].model  # Executa EM previsto.
+    assert first==pytest.approx([v-max(scores) for v in scores],rel=1e-12,abs=1e-12)  # Confere tercis e desempates.
+    reversed_model = geo.fit_geo_baselines(_context(tuple(reversed(rows))))[3].model  # Permuta somente ordem de entrada.
+    assert reversed_model.weights==pytest.approx(model.weights,rel=1e-12,abs=1e-12)  # Mesma solução nesta fixture.
+    for a,b in zip(reversed_model.centers,model.centers,strict=True):  # Confere centros.
+        assert a==pytest.approx(b,rel=1e-12,abs=1e-12)  # Não exige igualdade bit a bit.
+
+
+def test_raw_baseline_rng(context,models,monkeypatch):  # AT02/TG08; cópia e RNG isolado.
+    import random  # Examina RNG global sem alterá-lo.
+    state = random.getstate()  # Captura estado inicial.
+    calls = []  # Conta inversas da validação de contexto.
+    original = adapter.ContinuousTransform.inverse  # Guarda inversa existente.
+    def inverse(self,row):  # Instrumenta todas as inversas.
+        calls.append(1)  # Conta apenas chamadas.
+        return original(self,row)  # Preserva aritmética.
+    monkeypatch.setattr(adapter.ContinuousTransform,"inverse",inverse)  # Espiona round-trip.
+    rows = context.reference.generator_rows()  # Obtém entrada bruta.
+    for model in models[:2]:  # Verifica métodos sem modelo.
+        calls.clear()  # Zera contador local.
+        a = geo.sample_geo(context,model,size=16,seed=123,budget=BUDGET)  # Gera saída.
+        rng = Random(123)  # Oráculo de RNG privado.
+        expected = tuple(rng.choice(rows) for _ in range(16)) if model.method=="empirical" else tuple(tuple(rng.choice(c) for c in zip(*rows)) for _ in range(16))  # Reproduz escolhas brutas.
+        assert a.population==expected and len(calls)==len(rows)  # Só inversas de validação, nenhuma na emissão.
+        assert random.getstate()==state  # RNG global intacto.
+
+
+def test_post_prepare_isolation(chain,monkeypatch,capsys):  # AT02/TG13–14; origem alterada após preparo.
+    from copy import deepcopy  # Isola fixture compartilhada.
+    view = deepcopy(chain[2])  # Cria seleção fictícia independente.
+    ctx,evidence = geo.prepare_geo(view,*chain[3:],domain=DOMAIN,budget=BUDGET)  # Prepara fronteira.
+    before = ctx.reference.generator_rows()  # Guarda genes imutáveis.
+    view.records[0][FIELDS[0]] = 17.  # Altera somente origem fictícia.
+    assert ctx.reference.generator_rows()==before and not evidence.real_data_authorized  # Preserva contexto e flags.
+    def forbidden(*args,**kwargs):  # Proíbe acesso à origem e I/O.
+        raise AssertionError("acesso indevido")  # Interrompe teste.
+    monkeypatch.setattr(adapter,"prepare_reference",forbidden)  # Bloqueia reprojeção.
+    monkeypatch.setattr(adapter,"validate_partition",forbidden)  # Bloqueia seleção integral.
+    monkeypatch.setattr(adapter,"fit_transform",forbidden)  # Bloqueia novo ajuste.
+    monkeypatch.setattr(Path,"open",forbidden)  # Bloqueia I/O de Path.
+    monkeypatch.setattr("builtins.open",forbidden)  # Bloqueia I/O direto.
+    model = geo.GeoBaseline(ctx,"empirical",None,0.)  # Modelo sem ajuste.
+    sample = geo.sample_geo(ctx,model,size=2,seed=17,budget=BUDGET)  # Consome apenas contexto.
+    assert all(row in before for row in sample.population)  # Não usa origem alterada.
+    _reject("GEO-E001",lambda:geo.sample_geo(ctx,replace(model,context=object()),size=2,seed=17,budget=BUDGET))  # Falha sanitizada.
+    captured = capsys.readouterr()  # Inspeciona saída de sucesso e erro.
+    assert captured.out==captured.err==""  # Nenhum conteúdo na saída padrão.
