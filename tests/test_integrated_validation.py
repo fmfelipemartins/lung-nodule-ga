@@ -286,7 +286,7 @@ def test_late_nominal_receipt(chain,monkeypatch):  # TI08; validação substanti
     for name in ("fit_integrated","generate_integrated","describe_integrated","evaluate_integrated"):  # Consumidores.
         monkeypatch.setattr(iv,name,forbidden)  # Bloqueia.
     ext={base+s:external(base+s) for base in (300000,400000,500000,600000) for s in (17,31)}  # Agenda conhecida.
-    reject("INT-E003",lambda:iv.run_integrated(*chain[2:],plans=PLANS,domains=DOMAINS,external=ext))  # Falha do recibo.
+    reject("TYP-E001",lambda:iv.run_integrated(*chain[2:],plans=PLANS,domains=DOMAINS,external=ext))  # Guarda canônica de prepare_typed encapsula recibo inválido.
     assert seen==list(iv.RECORTES)  # Último recorte alcançado antes dos motores.
 
 
@@ -367,7 +367,7 @@ def _full_integrated_study(tmp_path,monkeypatch,capsys):  # TI10/11/12/16/17/18;
         patch.setattr(iv,"prepare_integrated",late)  # Injeção.
         for name in ("fit_integrated","generate_integrated","describe_integrated","evaluate_integrated"):  # Consumidores.
             patch.setattr(iv,name,forbidden)  # Recusa antes do trabalho.
-        reject("INT-E003",lambda:iv.run_scale(scale_chains,domains=DOMAINS,budgets=BUDGETS,external=scale_external,oversized=oversized))  # Sem benchmark.
+        reject("TYP-E001",lambda:iv.run_scale(scale_chains,domains=DOMAINS,budgets=BUDGETS,external=scale_external,oversized=oversized))  # Guarda canônica tipada; sem benchmark.
     assert seen==[(r,m) for r in iv.RECORTES for m in (64,256,1024,2048,4096,8192)]  # Última condição alcançada.
     # Instrumenta chamadas nativas da passagem única; recusas não podem iniciá-las.
     starts={}  # Contadores de entrada, não estimativa de custo interno.
