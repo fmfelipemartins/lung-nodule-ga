@@ -48,3 +48,21 @@ CB4-01–18: contrato, compatibilidade B2/B3, posição, cardinalidade, IDs, ras
 ## 7. Governança
 
 Somente três novos arquivos no candidato G-B4-02, sem mudanças em B2/B3, workflow, dependências ou main; sem merge nesta intervenção. PA01–PA07 permanecem postergadas; B2.3A/B/C, B2.7, B3.6/B3.7, B4.6/B4.7 condicionadas. Inventário cumulativo de 35 itens aprovado (7 administrativos, 8 tecnológicos condicionados, 10 pendências e 10 propostas DC; não são bloqueios independentes). Atualizações administrativas agrupadas em marco posterior.
+
+## Adendo candidato 0.2 — revisão de aceite B4 após P002/P010
+
+Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento administrativo [LNG-EVT0086](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A89:L89). Deliberações posteriores expressas pelo pesquisador em conversa: P002 A+C (referência posicional hipotética e sensibilidade a pareamentos alternativos); P010 dispensada como requisito interno autônomo, preservando histórico e obrigações aplicáveis. P001–P009: 9/9 deliberadas pelo pesquisador, validação acadêmica pendente. P010 não é concluída por verificação de conformidade. A dispensa não altera PP01–PP10/DC013, não autoriza tratamento, transferência ou publicação e não substitui permissões, condições de uso ou exigências éticas/institucionais aplicáveis. Nenhum aceite CB adicional, congelamento de split, execução real, acesso ao holdout, release ou autorização de merge decorre desta minuta.
+
+**Vigência condicionada:** o texto abaixo é uma proposta de substituição explícita dos requisitos de aceite indicados, não dos controles estruturais, interfaces ou testes históricos. Somente passa a reger aceites após ratificação acadêmica pertinente (em especial A+C), revisão contratual aprovada e formalização explícita autorizada; merge documental isolado não satisfaz essa condição. Até então vale o contrato anterior. Preservar IDs, CB-01–18, testes, estados e evidências históricas. Para qualquer operação, verificar custódia, escopo autorizado e obrigações aplicáveis; P010 não é mais um requisito interno autônomo candidato, sem dispensar exigências externas. Nenhuma autorização de execução real decorre desta revisão.
+
+### CB4-19 / B4.6 — redação candidata
+
+Validar identidade da entrada e custódia/escopo autorizado, reaproveitando a ingestão protegida B2/B3 quando pertinente; confirmar cardinalidade, integridade estrutural, ordem, tipos, valores, localizadores e reversibilidade das listas interpretadas. Exigir ratificação acadêmica da referência posicional A+C no recorte (inclusive geometria), sem declarar correspondência clínica, manter `semantic_alignment_confirmed=false` e plano de sensibilidade pré-especificado para a investigação pertinente. Não exigir comprovação impossível da correspondência como condição deste recorte, nem tratar a hipótese como prova. Reutilizar CF05 somente após auditoria de adequação. Se a hipótese for rejeitada, redesenhar contrato/recorte antes de avançar.
+
+### CB4-20 / B4.7 — redação candidata
+
+Auditar CB4-19 no escopo ratificado e obter aceite explícito; revisão textual, CI ou aceite do pesquisador da hipótese não satisfazem este critério por si.
+
+O índice `annotation_index` continua localizador base zero da posição original; `source_record_number` identifica o registro lógico. Não usar índice como ID de médico. Nenhum campo, flag ou comportamento de `expand_records` é alterado. Cenários de sensibilidade são visões derivadas versionadas, não modificações do resultado canônico de expansão.
+
+Ver [adendo transversal](ADENDO_CONTRATUAL_TRANSICAO_REAL.md) para dependências, critérios e regra de ativação. Estado formal inalterado: 5/7 do bloco, ambos os critérios acima permanecem abertos.

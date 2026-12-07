@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.5 — consolidação das deliberações do pesquisador **[MINUTA — não vigente]**
+**Revisão candidata:** 0.6 · 06/12/2026 — P002 deliberada e P010 dispensada internamente **[MINUTA — não vigente]**
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Política
@@ -147,3 +147,14 @@ Fundação 47/57 aceites, B1–B3 encerradas, B4–B8 abertas; dez subatividades
 | DC015 | Definida pelo pesquisador; validação acadêmica pendente | P009: baselines empírico, marginal, estatísticos adequados ao tipo e eventual neural; sem superioridade presumida. |
 
 DC001–007 e DC011–013 preservadas, particularmente DC002 (orientação de Saulo). A mudança de interpretação operacional da expansão requer deliberação própria; não se reinterpreta a orientação como autorização de inventar pares. F1–F7 científicos continuam Proposta. Fundação 47/57; nenhum aceite CB novo. Ver [adendo contratual candidato](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md), [plano candidato](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md) e pauta acadêmica de apoio. Nenhuma aprovação externa, alteração de split, execução real, merge ou release nesta elaboração.
+
+## Adendo candidato — nova deliberação P002/P010
+
+Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento administrativo [LNG-EVT0086](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A89:L89). Deliberações posteriores expressas pelo pesquisador em conversa: P002 A+C (referência posicional hipotética e sensibilidade a pareamentos alternativos); P010 dispensada como requisito interno autônomo, preservando histórico e obrigações aplicáveis. P001–P009: 9/9 deliberadas pelo pesquisador, validação acadêmica pendente. P010 não é concluída por verificação de conformidade. A dispensa não altera PP01–PP10/DC013, não autoriza tratamento, transferência ou publicação e não substitui permissões, condições de uso ou exigências éticas/institucionais aplicáveis. Nenhum aceite CB adicional, congelamento de split, execução real, acesso ao holdout, release ou autorização de merge decorre desta minuta.
+
+| ID | Decisão expressa do pesquisador | Limite e próxima ação |
+|---|---|---|
+| P002 | Adotar expansão simultânea por posição como referência operacional; preservar todas as avaliações, sem consenso, com rastreabilidade paciente/nódulo/posição; analisar sensibilidade a pareamentos alternativos intranódulo. | Identidade de médico e correspondência intranódulo não comprovadas, inclusive geometria. `semantic_alignment_confirmed=false` permanece. Não pressupor independência ou distribuição conjunta clínica verdadeira. Ratificar com Saulo; aprovar redação contratual; pré-especificar sensibilidade. |
+| P010 | Dispensar como requisito interno autônomo de transição e retirar da lista ativa de deliberações. | Não apagar ID/histórico, não declarar regularidade, dispensa ética, licença ou autorização. Condições externas aplicáveis continuam obrigatórias no escopo de cada operação; em caso de dúvida material sobre autorização, não executar a operação afetada. |
+
+Esta seção candidata atualiza a interpretação dos estados da seção anterior; as demais entradas P e DC permanecem. DC002 não é alterada. Pareamento hipotético não autoriza inventar perfis de médicos, nem implica que os dados realmente estejam desalinhados. Os 9/9 aceites do pesquisador não encerram as pendências formais acadêmicas. Revisão dos critérios em [adendo](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md) e plano em [transição](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md).

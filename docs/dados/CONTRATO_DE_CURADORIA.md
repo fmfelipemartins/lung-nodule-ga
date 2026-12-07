@@ -48,3 +48,19 @@ FTB5-01: dois pacientes fictícios, quatro registros com 1,2,5,2 anotações; de
 ## 7. Intervenções futuras e governança
 
 B5.6 depende de autorização protegida, validações aplicáveis de B2/B3/B4, P002, P010 e deliberações P003–P005. Não aplicar regras adaptativas com holdout reservado; separar regras fundamentadas na fonte das inferidas empiricamente. Eventuais manifestos de intervenção registrarão identificador, política, identidade de entrada/saída, localizador, atributo, operação, valores anterior/posterior, justificativa, autorização e commit; nenhuma instância ou motor de intervenção é implementado. B5.7 depende de auditoria e aceite. Somente três arquivos novos em G-B5-02; merge separado. PA01–PA08 postergadas; inventário aceito de 38 itens (8 administrativos, 10 tecnológicos condicionados, 10 pendências P, 10 propostas DC). Atualizações administrativas agrupadas.
+
+## Adendo candidato 0.2 — revisão de aceite B5 após P002/P010
+
+Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento administrativo [LNG-EVT0086](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A89:L89). Deliberações posteriores expressas pelo pesquisador em conversa: P002 A+C (referência posicional hipotética e sensibilidade a pareamentos alternativos); P010 dispensada como requisito interno autônomo, preservando histórico e obrigações aplicáveis. P001–P009: 9/9 deliberadas pelo pesquisador, validação acadêmica pendente. P010 não é concluída por verificação de conformidade. A dispensa não altera PP01–PP10/DC013, não autoriza tratamento, transferência ou publicação e não substitui permissões, condições de uso ou exigências éticas/institucionais aplicáveis. Nenhum aceite CB adicional, congelamento de split, execução real, acesso ao holdout, release ou autorização de merge decorre desta minuta.
+
+**Vigência condicionada:** o texto abaixo é uma proposta de substituição explícita dos requisitos de aceite indicados, não dos controles estruturais, interfaces ou testes históricos. Somente passa a reger aceites após ratificação acadêmica pertinente (em especial A+C), revisão contratual aprovada e formalização explícita autorizada; merge documental isolado não satisfaz essa condição. Até então vale o contrato anterior. Preservar IDs, CB-01–18, testes, estados e evidências históricas. Para qualquer operação, verificar custódia, escopo autorizado e obrigações aplicáveis; P010 não é mais um requisito interno autônomo candidato, sem dispensar exigências externas. Nenhuma autorização de execução real decorre desta revisão.
+
+### CB5-19 / B5.6 — redação candidata
+
+Reavaliar a curadoria preserve-only-v0.1 reportada, após requisitos pertinentes de B4, preservando cardinalidade, tipos, valores, diagnósticos, localizadores e linhagem. Ratificar P003–P005; preservar código 5 desconhecido fora do domínio clínico de referência, multiplicidades e unidades/escalas nativas. Manter AC07 como limitação semântica; sua interpretação como impedimento absoluto à referência operacional seria substituída somente após ativação da revisão de CB4-19. Domínio de geração do código 5 é decisão separada; intervenções exigem manifesto e autorização.
+
+### CB5-20 / B5.7 — redação candidata
+
+Auditar política aplicável, reconciliação e evidências CB5-19; obter aceite formal, sem presumir autorização do piloto.
+
+Ver [adendo transversal](ADENDO_CONTRATUAL_TRANSICAO_REAL.md) para dependências, critérios e regra de ativação. Estado formal inalterado: 5/7 do bloco, ambos os critérios acima permanecem abertos.

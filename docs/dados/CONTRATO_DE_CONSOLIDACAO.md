@@ -41,3 +41,19 @@ CB8-01–18 candidatos tecnológicos; CB8-19 consolidação documental/operacion
 ## 7. Inventário
 
 47 pendências aceitas: PA01–PA11 (11), B2.3A–C/B2.7/B3.6–7/B4.6–7/B5.6–7/B6.6–7/B7.6–7/B8.6–7 (16), P001–P010 (10), DC006–DC015 (10). Não encerrar, renumerar ou reconciliar itens nesta intervenção. B8.6 coordena atividades existentes, não duplica sua execução. Não criar registros de experimentos fictícios; merge exige autorização separada. Custódia, sincronização local, revisão documental, matriz e anexos continuam postergados.
+
+## Adendo candidato 0.2 — revisão de aceite B8 após P002/P010
+
+Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento administrativo [LNG-EVT0086](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A89:L89). Deliberações posteriores expressas pelo pesquisador em conversa: P002 A+C (referência posicional hipotética e sensibilidade a pareamentos alternativos); P010 dispensada como requisito interno autônomo, preservando histórico e obrigações aplicáveis. P001–P009: 9/9 deliberadas pelo pesquisador, validação acadêmica pendente. P010 não é concluída por verificação de conformidade. A dispensa não altera PP01–PP10/DC013, não autoriza tratamento, transferência ou publicação e não substitui permissões, condições de uso ou exigências éticas/institucionais aplicáveis. Nenhum aceite CB adicional, congelamento de split, execução real, acesso ao holdout, release ou autorização de merge decorre desta minuta.
+
+**Vigência condicionada:** o texto abaixo é uma proposta de substituição explícita dos requisitos de aceite indicados, não dos controles estruturais, interfaces ou testes históricos. Somente passa a reger aceites após ratificação acadêmica pertinente (em especial A+C), revisão contratual aprovada e formalização explícita autorizada; merge documental isolado não satisfaz essa condição. Até então vale o contrato anterior. Preservar IDs, CB-01–18, testes, estados e evidências históricas. Para qualquer operação, verificar custódia, escopo autorizado e obrigações aplicáveis; P010 não é mais um requisito interno autônomo candidato, sem dispensar exigências externas. Nenhuma autorização de execução real decorre desta revisão.
+
+### CB8-19 / B8.6 — redação candidata
+
+Consolidar evidências das etapas pertinentes, recibos, rastreabilidade, integridade, proteção e reconciliação de versões. Verificar compatibilidade B6/B7 e controles de acesso, sem afirmar isolamento absoluto; aproveitar evidências CF05/PR30 onde adequadas. Não repetir processamento sem autorização.
+
+### CB8-20 / B8.7 — redação candidata
+
+Auditar requisitos e obter aceite expresso de encerramento da Fundação; decisão de release separada, podendo permanecer sem release. Não autoriza piloto ou acesso ao holdout.
+
+Ver [adendo transversal](ADENDO_CONTRATUAL_TRANSICAO_REAL.md) para dependências, critérios e regra de ativação. Estado formal inalterado: 5/7 do bloco, ambos os critérios acima permanecem abertos.
