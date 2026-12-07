@@ -1,6 +1,6 @@
 # Política operacional de proteção dos dados
 
-**Projeto Lung Nodule GA · Revisão 0.2 · 06/12/2026 — P010 condicionada** **[MINUTA — não vigente]**
+**Projeto Lung Nodule GA · Revisão candidata 0.3 · 06/12/2026 — P010 dispensada como portão interno** **[MINUTA — não vigente]**
 
 ## 1. Objetivo e escopo
 
@@ -74,3 +74,9 @@ DC013 permanece como proposta. P010 permanece pendente quanto às exigências é
 ## Adendo candidato — P010, 06/12/2026
 
 Minuta não vigente. O pesquisador aceita PP01–PP10 e restringe utilização ao contexto autorizado da pesquisa. DC013 definida pelo pesquisador desde CF07; a seção 10 original é histórica. P010 permanece condicionada: confirmar licença/condições de acesso e uso do derivado e fonte, escopo, responsável pela custódia, exigências éticas e institucionais junto a Saulo e instâncias competentes. Não presumir dispensa, conformidade ou permissão de redistribuição. Dados brutos, processados e sintéticos derivados permanecem protegidos; nenhum envio ao GitHub/CI. Identificadores fora dos genes, não confundir isso com anonimização. Resultados agregados também passam por revisão de conteúdo, metadados, destino e autorização. Autorizações de uso interno, divulgação acadêmica e redistribuição são distintas. Preservar reserva final contra ajuste adaptativo; nenhuma autorização de execução, transferência ou publicação decorre deste adendo. A divulgação privada anteriormente autorizada é específica à reunião, sem extensão automática. Nenhuma consulta institucional foi realizada nesta minuta.
+
+## Adendo candidato — alcance da dispensa de P010
+
+Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento administrativo [LNG-EVT0086](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A89:L89). Deliberações posteriores expressas pelo pesquisador em conversa: P002 A+C (referência posicional hipotética e sensibilidade a pareamentos alternativos); P010 dispensada como requisito interno autônomo, preservando histórico e obrigações aplicáveis. P001–P009: 9/9 deliberadas pelo pesquisador, validação acadêmica pendente. P010 não é concluída por verificação de conformidade. A dispensa não altera PP01–PP10/DC013, não autoriza tratamento, transferência ou publicação e não substitui permissões, condições de uso ou exigências éticas/institucionais aplicáveis. Nenhum aceite CB adicional, congelamento de split, execução real, acesso ao holdout, release ou autorização de merge decorre desta minuta.
+
+Os princípios PP01–PP10 e DC013 permanecem integralmente preservados. A dispensa refere-se exclusivamente à lista de requisitos internos de transição; não é parecer de conformidade, dispensa ética, licença ou permissão institucional. Cada operação (uso interno, análise, transferência, divulgação ou redistribuição) requer verificação de escopo e das autorizações pertinentes, quando aplicáveis, sem presunção de regularidade. Na presença de obrigação não atendida ou incerteza material de autorização, suspender a operação afetada e encaminhar à instância competente. Não exigir a conclusão administrativa de P010 como condição adicional se a operação estiver devidamente autorizada. Manter dados brutos, intermediários, processados e sintéticos sob proteção, excluir dados reais da CI/Git, preservar controle de acesso, revisão de conteúdo e finalidade. Nenhum novo uso foi autorizado.

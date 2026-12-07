@@ -53,3 +53,19 @@ SPL-E001 schema; E002 entrada; E003 configuração; E004 inconsistência de cura
 FTB7-01–08: integração B2–B5/B7; grupos homogêneos e desbalanceados; malignidade heterogênea; cotas inviáveis; chaves repetidas/anomalias; adulterações; partições com lacunas. TB7-01–10: 6+6+8+7+6+8+7+6+5+5=64 casos mínimos planejados; comparar coleta e regressão dos 379 casos anteriores em Ubuntu 24.04 e Windows 2025. CB7-01–18 candidatos a aceite tecnológico; CB7-19/20 condicionados. Não confundir evidência artificial com validação científica. Quatro novos arquivos, sem alteração dos 41 blobs, dependências ou workflow. Merge separado.
 
 Inventário aceito de 44 itens: PA01–PA10 (10), B2.3A–C/B2.7/B3.6–7/B4.6–7/B5.6–7/B6.6–7/B7.6–7 (14), P001–P010 (10), DC006–DC015 (10). Compatibilização B6/B7 pertence a B6.6/B7.6. Não reconciliar administração nesta intervenção.
+
+## Adendo candidato 0.2 — revisão de aceite B7 após P002/P010
+
+Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento administrativo [LNG-EVT0086](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A89:L89). Deliberações posteriores expressas pelo pesquisador em conversa: P002 A+C (referência posicional hipotética e sensibilidade a pareamentos alternativos); P010 dispensada como requisito interno autônomo, preservando histórico e obrigações aplicáveis. P001–P009: 9/9 deliberadas pelo pesquisador, validação acadêmica pendente. P010 não é concluída por verificação de conformidade. A dispensa não altera PP01–PP10/DC013, não autoriza tratamento, transferência ou publicação e não substitui permissões, condições de uso ou exigências éticas/institucionais aplicáveis. Nenhum aceite CB adicional, congelamento de split, execução real, acesso ao holdout, release ou autorização de merge decorre desta minuta.
+
+**Vigência condicionada:** o texto abaixo é uma proposta de substituição explícita dos requisitos de aceite indicados, não dos controles estruturais, interfaces ou testes históricos. Somente passa a reger aceites após ratificação acadêmica pertinente (em especial A+C), revisão contratual aprovada e formalização explícita autorizada; merge documental isolado não satisfaz essa condição. Até então vale o contrato anterior. Preservar IDs, CB-01–18, testes, estados e evidências históricas. Para qualquer operação, verificar custódia, escopo autorizado e obrigações aplicáveis; P010 não é mais um requisito interno autônomo candidato, sem dispensar exigências externas. Nenhuma autorização de execução real decorre desta revisão.
+
+### CB7-19 / B7.6 — redação candidata
+
+Auditar SG01 exploratório, identidade do snapshot, grupos disjuntos, atribuições fixas e proporções-alvo 70/15/15 por paciente; preservar peso uniforme por anotação e vínculos. Congelar manifesto antes de ajuste adaptativo; registrar exposição histórica da EDA global, sem declarar holdout intocado. Cenários A+C preservam atribuições de paciente e partição; não selecionar split por resultado.
+
+### CB7-20 / B7.7 — redação candidata
+
+Obter aceite explícito do protocolo de segregação e da evidência de congelamento, com proteção da reserva. Não implica acesso ao holdout.
+
+Ver [adendo transversal](ADENDO_CONTRATUAL_TRANSICAO_REAL.md) para dependências, critérios e regra de ativação. Estado formal inalterado: 5/7 do bloco, ambos os critérios acima permanecem abertos.

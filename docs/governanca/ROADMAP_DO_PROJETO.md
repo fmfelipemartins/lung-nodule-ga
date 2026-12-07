@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.14 — deliberações e portão real **[MINUTA — não vigente]**
+**Revisão candidata:** 0.15 · 06/12/2026 — P002/P010 e portões revisados **[MINUTA — não vigente]**
 **Base de revisão:** [PR #19 integrado, baseline `f872f55`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/f872f55f73568a17dd80833ed86789c5ebd7059a); [revisão 0.10](https://github.com/fmfelipemartins/lung-nodule-ga/blob/f872f55f73568a17dd80833ed86789c5ebd7059a/docs/governanca/ROADMAP_DO_PROJETO.md).  
 **Origem do legado:** [recorte original `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884); [release científica v1.0.0 `50b1b6b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/50b1b6b0c8775d626428bf16030e511c1e554ed6); [estado editorial/engenharia NC13 `9c2757b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/9c2757b061e06fcc9c0156a3f09bb97cb15fcd24).
 
@@ -313,3 +313,21 @@ Minuta de revisão 0.14, não vigente. Base PR #29 integrado, `54d15196118d27c27
 | B8 | Reavaliar CB8-19/20 e dependências, auditoria e aceite explícito; release separado. |
 
 O [adendo contratual](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md) propõe revisão dos dez critérios sem promovê-los nem mudar IDs. A condição semântica CB4-19 vigente exige confirmação; aceitação futura de hipótese de pareamento operacional deve alterar o contrato explicitamente, não declarar confirmação inexistente. O [plano de transição](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md) propõe: deliberação acadêmica/ética; revisão e aceites da Fundação; adaptador artificial tipado; protocolo pré-especificado; piloto real protegido autorizado; avaliação final separada. R-GEO primeiro é recomendação condicionada, não ordem aprovada. A Fundação deve preferencialmente ser encerrada antes do piloto; nenhuma exceção autorizada. O portão real anterior permanece: proveniência e semântica adequadas ao recorte, condições de uso, curadoria, protocolo pré-especificado, split congelado, autorização específica. Sem alteração de código, dados, split, holdout, merge ou release nesta minuta.
+
+## Adendo candidato — portão real após deliberação P002/P010
+
+Base: PR #30 integrado, `31725ecfda9c45b0ca9ebd253393757144c7c3a5`, encerramento administrativo [LNG-EVT0086](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A89:L89). Deliberações posteriores expressas pelo pesquisador em conversa: P002 A+C (referência posicional hipotética e sensibilidade a pareamentos alternativos); P010 dispensada como requisito interno autônomo, preservando histórico e obrigações aplicáveis. P001–P009: 9/9 deliberadas pelo pesquisador, validação acadêmica pendente. P010 não é concluída por verificação de conformidade. A dispensa não altera PP01–PP10/DC013, não autoriza tratamento, transferência ou publicação e não substitui permissões, condições de uso ou exigências éticas/institucionais aplicáveis. Nenhum aceite CB adicional, congelamento de split, execução real, acesso ao holdout, release ou autorização de merge decorre desta minuta.
+
+Fundação mantém 47/57 (82,46%), B1–B3 encerradas e B4–B8 com 5/7 cada; F1–F7 científicos Proposta; 30 PRs integrados, 605 casos distintos, 22.915 aprovações acumuladas, 67/69 suítes integrais, 86 eventos na baseline administrativa. Sem novos testes. 9 P ativas, todas deliberadas pelo pesquisador; P010 histórica dispensada internamente. A coluna de critérios da seção 3 e o portão de §9 continuam vigentes até aprovação explícita da revisão candidata; esta redação não substitui automaticamente critérios por merge documental.
+
+| Portão candidato | Próxima ação |
+|---|---|
+| T0 | Consolidar nova deliberação por PR e reconciliar somente após autorizações pertinentes. |
+| T1 | Ratificar A+C e demais escolhas com Saulo; delimitar validade da referência operacional. Não exigir encerramento autônomo de P010. |
+| T2 | Aprovar revisão B4–B8; auditar evidências e aceitar critérios individualmente. |
+| T3 | Auditar/adaptar interfaces usando exclusivamente fixtures inventadas; autorização separada. |
+| T4 | Pré-especificar protocolo, recorte, sensibilidade, controles e congelar split após auditoria; verificar escopo de uso autorizado e obrigações aplicáveis. |
+| T5 | Piloto real protegido, treino/validação, autorização específica; sem reserva final. |
+| T6 | Avaliação final separada, protocolo congelado e autorização específica de holdout. |
+
+Portão real **candidato**: identidade e proveniência adequadas ao recorte; semântica adequada à hipótese operacional explicitamente ratificada e ao escopo de inferência; curadoria, revisão/aceites pertinentes, proteção e permissões aplicáveis, protocolo pré-especificado, split congelado e autorização específica. A remoção de P010 como item de lista não remove exigências externas nem permite ignorar impedimentos materiais. Preferir encerrar Fundação antes do piloto; nenhuma exceção autorizada. Ver [adendo](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md) e [plano](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md).
