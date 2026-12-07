@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.13 — consolidação do percurso artificial F1–F7  
+**Revisão:** 06/12/2026 · 0.14 — deliberações e portão real **[MINUTA — não vigente]**
 **Base de revisão:** [PR #19 integrado, baseline `f872f55`](https://github.com/fmfelipemartins/lung-nodule-ga/commit/f872f55f73568a17dd80833ed86789c5ebd7059a); [revisão 0.10](https://github.com/fmfelipemartins/lung-nodule-ga/blob/f872f55f73568a17dd80833ed86789c5ebd7059a/docs/governanca/ROADMAP_DO_PROJETO.md).  
 **Origem do legado:** [recorte original `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884); [release científica v1.0.0 `50b1b6b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/50b1b6b0c8775d626428bf16030e511c1e554ed6); [estado editorial/engenharia NC13 `9c2757b`](https://github.com/fmfelipemartins/iris-ga-minimal/tree/9c2757b061e06fcc9c0156a3f09bb97cb15fcd24).
 
@@ -299,3 +299,17 @@ O pesquisador aceitou expressamente a implementação, CI, resultados e parecer 
 F1/F2 planejamento provisório; F3 motor contínuo e persistência inicial; F4 ablações, Energy Swap e nichos; F5 representação mista; F6 comparação de 13 braços; F7 robustez, sensibilidade, avaliação e replay. Todo o percurso é exclusivamente artificial, com escolhas de engenharia provisórias; nenhum experimento científico real ou acesso a holdout. Resultados negativos preservados: não demonstrada superioridade evolutiva; novidade não garante fidelidade nem indistinguibilidade. GMM e condicional são baselines competitivos. Divergência histórica de nichos localizada na primeira proposta G3 ID 208, sobreviventes G29, progenitores G30; causa elementar pendente. Não se afirma equivalência binária.
 
 Fundação 47/57 aceites, B1–B3 encerradas, B4–B8 abertas; dez subatividades remanescentes. P001–P010 e DC008/009/010/014/015 permanecem abertas/provisórias; DC001–007 e DC011–013 preservadas. Nenhum critério de aceite ou decisão científica é alterado. F1–F7 científicos permanecem propostas. O parecer de percurso artificial é favorável condicionado; fechamento administrativo depende de reconciliação verificada. Drive e referências locais/ChatGPT não se presumem sincronizados; confirmar custódia, HEAD e cópias. Versão 0.1.0.dev0 preservada; sem release. Não se amplia autorização restrita da EDA nem se autoriza execução real.
+
+## Adendo candidato — deliberações e portão real, 06/12/2026
+
+Minuta de revisão 0.14, não vigente. Base PR #29 integrado, `54d15196118d27c275b4ed6b375bcfbbde9b3501`; encerramento administrativo F1–F7 registrado em [LNG-EVT0082](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A85:L85). Não alterar estados científicos de F1–F7 (`Proposta`), aceites históricos ou versão da aplicação. Fundação 47/57, 3/8 blocos encerrados; dez subatividades remanescentes. As afirmações anteriores sobre dez P abertas e cinco DC provisórias são fotografias históricas: a nova deliberação do pesquisador, ainda não formalizada, estabelece oito P deliberadas, P002/P010 condicionadas e aceite das cinco DC008/009/010/014/015, validação acadêmica pendente.
+
+| Bloco | Próxima ação candidata |
+|---|---|
+| B4 | Deliberar P002/P010; eventual revisão explícita do contrato de expansão e validação estrutural no recorte aprovado. |
+| B5 | Ratificar preservação P003–P005, avaliar evidências CF05 e condições B4/P010; não alterar domínio gerativo implicitamente. |
+| B6 | Validar representações candidatas P006, complementar EDA local autorizada, distinguir associações observadas de pareamentos hipotéticos. |
+| B7 | Auditar e congelar split agrupado 70/15/15; pesos uniformes por anotação; exposição histórica declarada. |
+| B8 | Reavaliar CB8-19/20 e dependências, auditoria e aceite explícito; release separado. |
+
+O [adendo contratual](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md) propõe revisão dos dez critérios sem promovê-los nem mudar IDs. A condição semântica CB4-19 vigente exige confirmação; aceitação futura de hipótese de pareamento operacional deve alterar o contrato explicitamente, não declarar confirmação inexistente. O [plano de transição](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md) propõe: deliberação acadêmica/ética; revisão e aceites da Fundação; adaptador artificial tipado; protocolo pré-especificado; piloto real protegido autorizado; avaliação final separada. R-GEO primeiro é recomendação condicionada, não ordem aprovada. A Fundação deve preferencialmente ser encerrada antes do piloto; nenhuma exceção autorizada. O portão real anterior permanece: proveniência e semântica adequadas ao recorte, condições de uso, curadoria, protocolo pré-especificado, split congelado, autorização específica. Sem alteração de código, dados, split, holdout, merge ou release nesta minuta.

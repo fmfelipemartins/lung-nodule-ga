@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.4 — aceite tecnológico condicionado F7  
+**Revisão:** 06/12/2026 · 0.5 — consolidação das deliberações do pesquisador **[MINUTA — não vigente]**
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Política
@@ -118,3 +118,32 @@ O pesquisador aceitou expressamente a implementação, CI, resultados e parecer 
 F1/F2 planejamento provisório; F3 motor contínuo e persistência inicial; F4 ablações, Energy Swap e nichos; F5 representação mista; F6 comparação de 13 braços; F7 robustez, sensibilidade, avaliação e replay. Todo o percurso é exclusivamente artificial, com escolhas de engenharia provisórias; nenhum experimento científico real ou acesso a holdout. Resultados negativos preservados: não demonstrada superioridade evolutiva; novidade não garante fidelidade nem indistinguibilidade. GMM e condicional são baselines competitivos. Divergência histórica de nichos localizada na primeira proposta G3 ID 208, sobreviventes G29, progenitores G30; causa elementar pendente. Não se afirma equivalência binária.
 
 Fundação 47/57 aceites, B1–B3 encerradas, B4–B8 abertas; dez subatividades remanescentes. P001–P010 e DC008/009/010/014/015 permanecem abertas/provisórias; DC001–007 e DC011–013 preservadas. Nenhum critério de aceite ou decisão científica é alterado. F1–F7 científicos permanecem propostas. O parecer de percurso artificial é favorável condicionado; fechamento administrativo depende de reconciliação verificada. Drive e referências locais/ChatGPT não se presumem sincronizados; confirmar custódia, HEAD e cópias. Versão 0.1.0.dev0 preservada; sem release. Não se amplia autorização restrita da EDA nem se autoriza execução real.
+
+## Adendo candidato — deliberações do pesquisador P001–P010, 06/12/2026
+
+**Minuta, não vigente.** Origem: aceites expressos do pesquisador nesta conversa, posteriores à reconciliação F7 (LNG-EVT0082). Os registros anteriores são fotografias históricas. Não atribuir aprovação ao orientador. A aceitação de princípios não comprova fatos não verificados, não encerra critérios CB nem autoriza execução. Status propostos para formalização: oito pendências deliberadas no escopo do pesquisador, duas condicionadas.
+
+| ID | Deliberação expressa | Limite / próxima ação |
+|---|---|---|
+| P001 | Aceitar `lung_nodule_image_metadata.csv` como fonte oficial de trabalho; dispensar recuperação da extração original como bloqueio autônomo; preservar bruto e rastreabilidade. | Não certifica proveniência, autoria ou licença; P010 permanece. |
+| P002 | Cada lista contém avaliações do mesmo caso; pesquisador declara que não consegue garantir identidade do médico entre casos nem correspondência das posições dentro do mesmo caso. | **Condicionada.** Comprimentos compatíveis não comprovam semântica; índice posicional não identifica médico. Decidir com Saulo se referência posicional + sensibilidade é admissível; rever CB4-19 explicitamente se aprovada. Não afirmar que listas estão necessariamente desalinhadas. |
+| P003 | Preservar todas as quantidades observadas, inclusive mais de quatro; não excluir por multiplicidade. | Não inferir número de médicos distintos; rastrear valores e posições. |
+| P004 | Preservar código 5 de Internal Structure como categoria nominal de significado desconhecido; não imputar, corrigir ou excluir. | Não validar significado clínico; domínio gerativo ainda a deliberar. |
+| P005 | Preservar unidades e escalas de origem, sem conversão ou inversão não fundamentadas; lobulação/espiculação ordinais; escalonamento matemático ajustado apenas no treino. | Não afirmar unidades físicas ou direção clínica não verificadas; restringir plausibilidade a evidências disponíveis. |
+| P006 | R-GEO: três contínuos (diâmetro, área, volume); R-SEM: seis ordinais e dois nominais; R-MIX: onze genes; IDs/centroide fora dos genes; cinco níveis de malignidade preservados mas fora do gerador inicial. | Representações candidatas; uso multivariado condicionado a P002. Não escolher ordem obrigatória, domínio do código 5 ou uso futuro de malignidade sem deliberação. |
+| P007 | Split por paciente 70/15/15 (proporções-alvo), peso uniforme por anotação, preservar vínculos, transformações só treino, sensibilidade posterior a pesos por nódulo/paciente. | Auditar e congelar manifesto; reconhecer EDA global histórica, impedir ajuste adaptativo pelo holdout; não declarar independência de linhas. |
+| P008 | Distinguir novidade geométrica, combinatória e genealógica; distâncias tipadas, coincidências integrais, não penalizar coincidências categóricas naturais indiscriminadamente. | Avaliar com fidelidade/plausibilidade/indistinguibilidade; não confundir novidade com privacidade; pesos/limiares em protocolo. |
+| P009 | Indistinguibilidade operacional, fidelidade, novidade e plausibilidade; NSGA-II inicial, inicialização empírica e operadores tipados; baselines apropriados; discriminador pós-geração; desenho controlado, populações completas, resultados negativos preservados. | Pré-especificar objetivos, restrições, mecanismos, métricas, orçamento, repetições e limiares por protocolo. Não copiar hiperparâmetros artificiais; avaliação multivariada depende de P002. |
+| P010 | Uso restrito à pesquisa autorizada; custódia protegida; não publicar bruto/processado; excluir IDs dos genes; divulgação agregada sujeita a revisão; sintéticos não automaticamente anônimos. | **Condicionada.** Confirmar condições de uso da fonte e do derivado, exigências éticas e institucionais com Saulo/instâncias pertinentes; publicação sintética requer análise e autorização próprias. Nenhuma dispensa presumida. |
+
+### Atualização candidata das cinco decisões provisórias
+
+| ID | Estado proposto | Escopo e condição |
+|---|---|---|
+| DC008 | Definida pelo pesquisador; validação acadêmica pendente | P007: paciente, 70/15/15, peso por anotação; congelamento depende de auditoria. |
+| DC009 | Definida pelo pesquisador; validação acadêmica pendente | P006: cinco níveis preservados, fora do processo gerativo inicial; suspeita radiológica não é diagnóstico. |
+| DC010 | Definida pelo pesquisador; validação acadêmica pendente | P008/P009: indistinguibilidade operacional e qualidade; BA próxima de 0,5 não é prova geral. |
+| DC014 | Definida pelo pesquisador; validação acadêmica pendente | P009: avaliação discriminativa pós-geração, sem integração automática ao fitness e sem ajuste no holdout. |
+| DC015 | Definida pelo pesquisador; validação acadêmica pendente | P009: baselines empírico, marginal, estatísticos adequados ao tipo e eventual neural; sem superioridade presumida. |
+
+DC001–007 e DC011–013 preservadas, particularmente DC002 (orientação de Saulo). A mudança de interpretação operacional da expansão requer deliberação própria; não se reinterpreta a orientação como autorização de inventar pares. F1–F7 científicos continuam Proposta. Fundação 47/57; nenhum aceite CB novo. Ver [adendo contratual candidato](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md), [plano candidato](../metodologia/PLANO_TRANSICAO_DADOS_REAIS.md) e pauta acadêmica de apoio. Nenhuma aprovação externa, alteração de split, execução real, merge ou release nesta elaboração.
