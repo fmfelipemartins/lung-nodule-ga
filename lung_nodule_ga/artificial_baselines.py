@@ -22,6 +22,10 @@ class Gaussian:  # Representa uma normal trivariada.
 def fit_gaussian(rows: tuple) -> Gaussian:  # Ajusta normal completa por máxima verossimilhança regularizada.
     if not rows or any(len(r)!=3 or not in_domain(r) for r in rows):  # Confere entrada artificial.
         raise ValueError("F6_GAUSS_INPUT")  # Rejeita entrada inválida.
+    return _fit_gaussian_numeric(rows)  # Preserva o contrato e o domínio A3.
+
+
+def _fit_gaussian_numeric(rows: tuple) -> Gaussian:  # Ajuste numérico compartilhado, entrada validada pelo chamador.
     center = tuple(mean(c) for c in zip(*rows))  # Calcula média.
     cov = [[mean((r[i]-center[i])*(r[j]-center[j]) for r in rows)+(RIDGE if i==j else 0) for j in range(3)] for i in range(3)]  # Calcula covariância ML com ridge.
     lower = [[0.]*3 for _ in range(3)]  # Inicializa Cholesky.
@@ -47,6 +51,10 @@ class Mixture:  # Representa mistura diagonal de três normais.
 def fit_mixture(rows: tuple) -> Mixture:  # Ajusta mistura diagonal com EM fixo.
     if len(rows)<6 or any(len(r)!=3 or not in_domain(r) for r in rows):  # Confere referência.
         raise ValueError("F6_GMM_INPUT")  # Recusa referência incompatível.
+    return _fit_mixture_numeric(rows)  # Preserva o contrato e o domínio A3.
+
+
+def _fit_mixture_numeric(rows: tuple, *, check_final: bool = False) -> Mixture:  # Compartilha EM sem mudar o caminho histórico.
     ordered=sorted(rows)  # Ordena por primeiro gene e desempates.
     groups=[ordered[i*len(rows)//3:(i+1)*len(rows)//3] for i in range(3)]  # Inicializa grupos por tercis.
     centers=[tuple(mean(c) for c in zip(*g)) for g in groups]  # Inicializa médias.
@@ -65,6 +73,8 @@ def fit_mixture(rows: tuple) -> Mixture:  # Ajusta mistura diagonal com EM fixo.
             ll+=peak+log(total)  # Acumula log-verossimilhança.
         history.append(ll)  # Registra etapa.
         if step==50:  # Encerra após diagnóstico final.
+            if check_final and min(sum(r[i] for r in resp) for i in range(3)) < 1e-8:  # Confere massa final apenas no novo caminho.
+                raise ArithmeticError("F6_GMM_EMPTY")  # Interrompe ajuste colapsado.
             break  # Não atualiza novamente.
         totals=[sum(r[i] for r in resp) for i in range(3)]  # Calcula massas dos componentes.
         if min(totals)<1e-8:  # Detecta colapso.
