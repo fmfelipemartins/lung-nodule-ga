@@ -1,7 +1,7 @@
 # Registro de implementação da Fundação de Dados
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
-**Revisão:** 0.5 · 06/12/2026 — consolidação artificial, Fundação condicionada  
+**Revisão:** 0.6 · 06/12/2026 — revisão de prontidão condicionada **[MINUTA — não vigente]**
 **Escopo:** registrar evidências operacionais e auditoria CF05; nenhum novo processamento, aceite de subatividade, divulgação ou release nesta revisão.
 
 ## 1. Estado
@@ -158,3 +158,9 @@ O pesquisador aceitou expressamente a implementação, CI, resultados e parecer 
 F1/F2 planejamento provisório; F3 motor contínuo e persistência inicial; F4 ablações, Energy Swap e nichos; F5 representação mista; F6 comparação de 13 braços; F7 robustez, sensibilidade, avaliação e replay. Todo o percurso é exclusivamente artificial, com escolhas de engenharia provisórias; nenhum experimento científico real ou acesso a holdout. Resultados negativos preservados: não demonstrada superioridade evolutiva; novidade não garante fidelidade nem indistinguibilidade. GMM e condicional são baselines competitivos. Divergência histórica de nichos localizada na primeira proposta G3 ID 208, sobreviventes G29, progenitores G30; causa elementar pendente. Não se afirma equivalência binária.
 
 Fundação 47/57 aceites, B1–B3 encerradas, B4–B8 abertas; dez subatividades remanescentes. P001–P010 e DC008/009/010/014/015 permanecem abertas/provisórias; DC001–007 e DC011–013 preservadas. Nenhum critério de aceite ou decisão científica é alterado. F1–F7 científicos permanecem propostas. O parecer de percurso artificial é favorável condicionado; fechamento administrativo depende de reconciliação verificada. Drive e referências locais/ChatGPT não se presumem sincronizados; confirmar custódia, HEAD e cópias. Versão 0.1.0.dev0 preservada; sem release. Não se amplia autorização restrita da EDA nem se autoriza execução real.
+
+## Adendo candidato — revisão de prontidão da Fundação, 06/12/2026
+
+Minuta não vigente; base PR #29 e LNG-EVT0082. Encerramento administrativo da trilha artificial confirmado no diário, sem avanço científico. Fundação permanece 47/57 (82,46%), B1–B3 encerradas, B4–B8 5/7 cada. Evidências CF05 preservadas, baseadas em relatos de execução e auditoria do pesquisador, não nova leitura independente. Não declarar B4.6–B8.7 concluídas por aceites de princípios.
+
+P001 aceita fonte de trabalho; P003–P005 ratificam curadoria preserve-only; P006–P009 estabelecem representação, split, novidade e metodologia candidatos com aceite do pesquisador. P002 esclarecida como ausência de garantia de alinhamento intranódulo, não identificação de médico por posição; P010 aceita política mas exige confirmação das condições de uso/ética. O contrato B4 ainda exige confirmação semântica. Revisão proposta não pode ser confundida com comprovação. Adotar o pareamento posicional como hipótese mais sensibilidade apenas mediante deliberação acadêmica e revisão formal. O [adendo contratual candidato](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md) especifica individualmente CB4-19/20 a CB8-19/20, critérios vigentes, evidências e próximos requisitos; nenhum critério substituído nesta etapa. B8.6 tem evidência de reconciliação administrativa, mas não satisfaz todos os requisitos. Split exploratório não congelado, holdout historicamente exposto a EDA global. Nenhum novo dado, artefato privado ou processamento acessado; nenhuma nova suíte, release, alteração de versão ou execução real.

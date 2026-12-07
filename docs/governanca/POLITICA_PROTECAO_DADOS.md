@@ -1,6 +1,6 @@
 # Política operacional de proteção dos dados
 
-**Projeto Lung Nodule GA · Revisão 0.1 · 05/12/2026**
+**Projeto Lung Nodule GA · Revisão 0.2 · 06/12/2026 — P010 condicionada** **[MINUTA — não vigente]**
 
 ## 1. Objetivo e escopo
 
@@ -70,3 +70,7 @@ DC013 permanece como proposta. P010 permanece pendente quanto às exigências é
 | Revisão | Data | Registro |
 |---|---|---|
 | 0.1 | 05/12/2026 | Registro inicial de PP01–PP10, da organização dos diretórios e dos controles preventivos de versionamento. |
+
+## Adendo candidato — P010, 06/12/2026
+
+Minuta não vigente. O pesquisador aceita PP01–PP10 e restringe utilização ao contexto autorizado da pesquisa. DC013 definida pelo pesquisador desde CF07; a seção 10 original é histórica. P010 permanece condicionada: confirmar licença/condições de acesso e uso do derivado e fonte, escopo, responsável pela custódia, exigências éticas e institucionais junto a Saulo e instâncias competentes. Não presumir dispensa, conformidade ou permissão de redistribuição. Dados brutos, processados e sintéticos derivados permanecem protegidos; nenhum envio ao GitHub/CI. Identificadores fora dos genes, não confundir isso com anonimização. Resultados agregados também passam por revisão de conteúdo, metadados, destino e autorização. Autorizações de uso interno, divulgação acadêmica e redistribuição são distintas. Preservar reserva final contra ajuste adaptativo; nenhuma autorização de execução, transferência ou publicação decorre deste adendo. A divulgação privada anteriormente autorizada é específica à reunião, sem extensão automática. Nenhuma consulta institucional foi realizada nesta minuta.
