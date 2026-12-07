@@ -364,6 +364,7 @@ def test_isolation(chain,context,tmp_path,monkeypatch,capsys):  # TT15.
     prepared,_=typed.prepare_typed(view,*chain[3:],recorte=context.domain.spec.name,domain=context.domain,budget=BUDGET)  # Prepara.
     view.records[0][FIELDS[3]]=5  # Muta origem depois do preparo.
     assert prepared.reference==context.reference  # Tuplas isoladas.
+    assert prepared.transform==context.transform and prepared.embeddings==context.embeddings and prepared.reference_z==context.reference_z  # Escala e embedding preservados.
     def forbidden(*args,**kwargs):  # Proíbe I/O e ajuste.
         raise AssertionError("operação indevida")  # Interrompe.
     for name in ("prepare_reference","fit_transform","validate_partition"):  # Fronteiras.
@@ -371,8 +372,25 @@ def test_isolation(chain,context,tmp_path,monkeypatch,capsys):  # TT15.
     monkeypatch.setattr(Path,"open",forbidden)  # I/O.
     monkeypatch.setattr("builtins.open",forbidden)  # I/O direto.
     cfg=_config(context,n=2,g=1)  # Quatro propostas por contexto.
-    a,b=typed.evolve_typed(context,cfg),typed.evolve_typed(other,cfg)  # Duas evoluções.
-    assert a.proposals==b.proposals and a.generations==b.generations and "genes=" not in repr(a) and "inspection_rows=" not in repr(context)  # Isolamento.
+    a,b,c=(typed.evolve_typed(ctx,cfg) for ctx in (context,other,prepared))  # Três evoluções, incluindo origem mutada.
+    assert a.proposals==b.proposals==c.proposals and a.generations==b.generations==c.generations and a.final==b.final==c.final  # Invariância efetiva.
+    assert "genes=" not in repr(a) and "inspection_rows=" not in repr(context)  # Protege representação.
+    from lung_nodule_ga import typed_evaluation as ev, split as partitioning  # Consumidores e seleção.
+    monkeypatch.setattr(partitioning,"prepare_partition",forbidden)  # Proíbe materializar seleção.
+    expected,observed=typed.fit_typed_baselines(context),typed.fit_typed_baselines(prepared)  # Ajuste estatístico permitido, não escala.
+    for m1,m2 in zip(expected,observed,strict=True):  # Três baselines, dois contextos.
+        p1=typed.sample_typed(context,m1,size=4,seed=19,budget=BUDGET)  # Emissão de controle.
+        p2=typed.sample_typed(prepared,m2,size=4,seed=19,budget=BUDGET)  # Emissão após mutação.
+        assert p1.population==p2.population and p1.attempts==p2.attempts and p1.fallback_accepted==p2.fallback_accepted  # Igualdade sem tempos.
+    q1=ev.describe_typed(context,p1.population,budget=BUDGET)  # Qualidade de controle.
+    q2=ev.describe_typed(prepared,p2.population,budget=BUDGET)  # Qualidade isolada.
+    assert {k:v for k,v in q1.items() if k!="evaluation_seconds"}=={k:v for k,v in q2.items() if k!="evaluation_seconds"}  # Agregados.
+    inputs=tuple(tuple(r if context.domain.continuous else r[3:] for r in external(seed,4)) for seed in (100,101,102,103))  # Quatro objetos artificiais.
+    d1=ev.evaluate_typed(context,*inputs,budget=BUDGET)  # Controle discriminativo.
+    d2=ev.evaluate_typed(prepared,*inputs,budget=BUDGET)  # Após mutação.
+    assert {k:v for k,v in d1.items() if k!="evaluation_seconds"}=={k:v for k,v in d2.items() if k!="evaluation_seconds"}  # Sem feedback.
+    for obj in (prepared,prepared.reference,prepared.transform,a,*a.proposals,*observed,p2):  # Reprs sensíveis.
+        assert all(token not in repr(obj) for token in ("genes=","inspection_rows=","population=","profiles=","centers=","FAKE-T-P"))  # Sem dados individuais.
     assert capsys.readouterr()==("","")  # Sem exposição.
 
 
@@ -406,3 +424,125 @@ def test_scale_overflow(chain,monkeypatch):  # TT04; escala não representável,
         adapter.fit_transform(ref)  # IQR impossível.
     assert err.value.code=="INT-E006"  # Falha numérica.
     _reject("TYP-E002",lambda:_prepare(chain,MIX))  # Domínio bloqueia referência antes de fit.
+
+
+class _ScriptedRng:  # RNG mínimo para oráculos de operadores.
+    def __init__(self,draws,*,last=False,gaussian=0.):  # Sequência declarada.
+        self.draws=iter(draws)  # Bernoullis.
+        self.last=last  # Escolhe um extremo da lista.
+        self.gaussian=gaussian  # Perturbação injetada.
+        self.normal_calls=[]  # Registra sigma.
+    def random(self):  # Bernoulli.
+        return next(self.draws)  # Ordem exata.
+    def choice(self,values):  # Vizinho ou categoria.
+        return values[-1] if self.last else values[0]  # Oráculo.
+    def gauss(self,mu,sigma):  # Perturbação.
+        self.normal_calls.append((mu,sigma))  # Registra chamada.
+        return self.gaussian  # Valor controlado.
+
+
+@pytest.mark.parametrize("last",[False,True])  # AT01; dois vizinhos interiores.
+def test_interior_and_unobserved(last):  # Referência discreta constante.
+    parent=(3,)*6+(2,3)  # Categoria observada única.
+    ctx=_ctx((parent,)*6,SEM)  # Domínio documental completo.
+    rng=_ScriptedRng([.9]+[0.]*8,last=last)  # Inativo, todas mutações.
+    result,alpha,donors,mask,_=typed._vary(parent,parent,ctx,_config(ctx,cross=0,mutation=1),rng)  # Operadores.
+    assert result==((4,)*6+(4,6) if last else (2,)*6+(1,1))  # Dois vizinhos e categorias ausentes.
+    assert alpha is None and donors==(0,)*8 and all(mask) and not rng.normal_calls  # SEM não sorteia Gaussianas.
+    assert ctx.domain.contains(result) and result not in ctx.reference.inspection_rows  # Admissibilidade.
+
+
+def test_partial_copy_and_sigma_zero():  # AT01; precisão das cópias brutas.
+    a=(12.,61,251)+COMMON  # Tipos mistos deliberados.
+    b=(14.,65,260)+COMMON  # Escala não degenerada.
+    ctx=_ctx((a,)*3+(b,)*3,MIX)  # Referência de seis linhas.
+    cfg=replace(_config(ctx,cross=0,mutation=.5),sigma=0.)  # Sigma real zero.
+    rng=_ScriptedRng([.9,0.]+[.9]*10)  # Apenas eixo 1.
+    row,_,_,mask,unchanged=typed._vary(a,b,ctx,cfg,rng)  # Muta zero.
+    assert row==a and unchanged and mask==(True,)+(False,)*10 and rng.normal_calls==[(0,0.)]  # No-op numérico.
+    rng=_ScriptedRng([.9,0.]+[.9]*10,gaussian=.25)  # Um eixo muda.
+    row,_,_,mask,unchanged=typed._vary(a,b,ctx,replace(cfg,sigma=.15),rng)  # Inverte só quando necessário.
+    assert row[0]==pytest.approx(12.5,abs=1e-12) and not unchanged  # IQR=2.
+    assert row[1:]==a[1:] and tuple(type(x) for x in row[1:])==tuple(type(x) for x in a[1:])  # Cópias brutas exatas.
+    rng=_ScriptedRng([.9,0.]+[.9]*10,gaussian=1000.)  # Fora do domínio finito.
+    row,*_=typed._vary(a,b,ctx,cfg,rng)  # Sem clipping.
+    assert row[0]>MIX.upper[0] and not MIX.contains(row) and row[1:]==a[1:]  # Candidato rejeitável.
+    for value in (inf,1e308):  # Não finitude direta e overflow na inversa.
+        rng=_ScriptedRng([.9,0.]+[.9]*10,gaussian=value)  # Injeção.
+        _reject("TYP-E003",lambda:typed._vary(a,b,ctx,cfg,rng))  # Aborta, não rejeição ordinária.
+
+
+@pytest.mark.parametrize("field,value",[("widths",(1e-320,1.,1.)),("centers",(nan,60.,250.)),("positions",(0,1,1)),("zero_iqr",(1,False,False))])  # AT01.
+def test_transform_forged(field,value):  # Valida parâmetros e aplicação.
+    ctx=_ctx(((12,60,250)+COMMON,)*3+((14,65,260)+COMMON,)*3,MIX)  # Contexto válido.
+    bad=replace(ctx,transform=replace(ctx.transform,**{field:value}))  # Forja escala.
+    _reject("TYP-E003",lambda:typed.evolve_typed(bad,_config(ctx,n=2,g=0)))  # Antes do fitness.
+
+
+@pytest.mark.parametrize("field,value,code",[("reference",None,"TYP-E001"),("domain",None,"TYP-E001"),("budget",None,"TYP-E001"),("reference_z",(),"TYP-E003"),("embeddings",(),"TYP-E003"),("fit_seconds",nan,"TYP-E008")])  # AT04.
+def test_context_forged(context,field,value,code):  # Contextos malformados.
+    bad=replace(context,**{field:value})  # Sem fit.
+    _reject(code,lambda:typed.fit_typed_baselines(bad))  # Fronteira de consumo.
+
+
+@pytest.mark.parametrize("domain",[SEM,MIX],ids=["SEM","MIX"])  # AT04; teto de referência.
+def test_8193_rejected(chain,domain,monkeypatch):  # Antes de trabalho de inspeção ou ajuste.
+    ctx=_ctx((domain.lower+COMMON,)*6,domain)  # Contexto mínimo.
+    ref=adapter.TrainingReference(domain.spec,(domain.lower+COMMON,)*8193)  # Não ajusta referência grande.
+    bad=replace(ctx,reference=ref)  # Contexto forjado.
+    def forbidden(*args,**kwargs):  # Detecta trabalho após recusa.
+        raise AssertionError("inspeção ou fit antes do preflight")  # Falha.
+    monkeypatch.setattr(adapter.TrainingReference,"generator_rows",forbidden)  # Bloqueia inspeção.
+    monkeypatch.setattr(adapter,"fit_transform",forbidden)  # Bloqueia escala.
+    monkeypatch.setattr(adapter,"prepare_reference",lambda *args:(ref,None))  # Isola projeção.
+    _reject("TYP-E004",lambda:typed.evolve_typed(bad,_config(ctx,n=2,g=0)))  # Consumo.
+    _reject("TYP-E004",lambda:_prepare(chain,domain))  # Preparo.
+
+
+@pytest.mark.parametrize("method_index",[0,1,2])  # AT02/04; modelos e orçamento.
+def test_model_negative(context,models,method_index,monkeypatch):  # Todos os métodos.
+    model=models[method_index]  # Modelo canônico.
+    call=lambda model,budget=BUDGET:typed.sample_typed(context,model,size=2,seed=17,budget=budget)  # Fronteira.
+    _reject("TYP-E001",lambda:call(None))  # Objeto nulo.
+    _reject("TYP-E005",lambda:call(replace(model,method=None)))  # Rótulo malformado.
+    if method_index==2:  # Suporte observado.
+        invalid=model.profiles[0][:-2]+(5,1)  # Categoria fora.
+        _reject("TYP-E005",lambda:call(replace(model,profiles=(invalid,)+model.profiles[1:])))  # Suporte forjado.
+        _reject("TYP-E005",lambda:call(replace(model,weights=(0,)+model.weights[1:])))  # Peso zero.
+        _reject("TYP-E005",lambda:call(replace(model,weights=(True,)+model.weights[1:])))  # Tipo não inteiro.
+        _reject("TYP-E004",lambda:call(model,replace(BUDGET,profiles=32)))  # Perfil abaixo de q.
+    _reject("TYP-E004",lambda:call(model,None))  # Orçamento explícito.
+    def forbidden(*args,**kwargs):  # Detecta inspeção antes do limite efetivo.
+        raise AssertionError("referência excessiva inspecionada")  # Falha.
+    monkeypatch.setattr(adapter.TrainingReference,"generator_rows",forbidden)  # Bloqueia.
+    _reject("TYP-E004",lambda:call(model,replace(BUDGET,reference=63)))  # Limite efetivo.
+
+
+def test_conditional_retry_exact(chain,monkeypatch):  # AT02/04; novo sorteio e teto exato.
+    ctx,_=_prepare(chain,MIX)  # Referência artificial.
+    model=typed.fit_typed_baselines(ctx)[2]  # Ajuste único.
+    common=model.profiles.index(COMMON)  # Índice frequente.
+    rare=next(i for i,v in enumerate(model.rare) if v)  # Índice raro.
+    events=[]  # Ordem das chamadas.
+    class Controlled:  # RNG injetado.
+        def __init__(self,seed):  # Inicializa sequência.
+            self.indices=iter((rare,common,rare))  # Rejeitado, aceito, aceito.
+        def choices(self,values,weights,k):  # Sorteia perfil.
+            assert tuple(values)==tuple(range(33)) and weights==model.weights and k==1  # Suporte exato.
+            i=next(self.indices)  # Próximo.
+            events.append(("profile",i))  # Registra.
+            return [i]  # Resultado.
+    def draw(obj,rng):  # Geometria controlada.
+        i=events[-1][1]  # Perfil recém sorteado.
+        assert obj is model.models[i]  # Modelo correspondente.
+        events.append(("draw",i))  # Ordem.
+        return (1000.,1000.,1000.) if len(events)==2 else (0.,0.,0.)  # Primeira fora, demais mediana.
+    monkeypatch.setattr(typed,"Random",Controlled)  # Sem alterar fixture.
+    monkeypatch.setattr(numeric.Gaussian,"draw",draw)  # Injeção numérica.
+    result=typed.sample_typed(ctx,model,size=2,seed=17,budget=replace(BUDGET,sampling_attempts=3,profiles=33))  # Limite exato.
+    assert (result.attempts,result.accepted,result.rejected,result.fallback_attempted,result.fallback_accepted)==(3,2,1,2,1)  # Contadores.
+    assert tuple(r[3:] for r in result.population)==(model.profiles[common],model.profiles[rare])  # Novo perfil após rejeição.
+    assert events==[("profile",rare),("draw",rare),("profile",common),("draw",common),("profile",rare),("draw",rare)]  # Ordem.
+    events.clear()  # Repete com teto insuficiente.
+    _reject("TYP-E006",lambda:typed.sample_typed(ctx,model,size=2,seed=17,budget=replace(BUDGET,sampling_attempts=2)))  # Sem resultado parcial.
+    assert len(events)==4  # Exatamente duas tentativas.

@@ -171,8 +171,8 @@ def _budget(context,budget=None):  # Confere orçamento de consumo.
 
 
 @_guard("TYP-E001")  # Protege fronteira.
-def _raw(context):  # Revalida relação sem novo ajuste.
-    limits = _budget(context)  # Confere contexto e orçamento.
+def _raw(context,budget=None):  # Revalida relação sem novo ajuste.
+    limits = _budget(context,budget)  # Confere contexto e orçamento efetivo.
     _require(type(context.reference) is adapter.TrainingReference and type(context.domain) is TypedDomain,"TYP-E001")  # Tipos.
     spec = _spec(context.reference.spec)  # Recorte.
     context.domain.__post_init__()  # Revalida domínio.
@@ -203,6 +203,8 @@ def prepare_typed(view: PartitionView,receipt: PartitionReceipt,schema: dict,rep
     budget.__post_init__()  # Confere teto.
     _require(domain.spec.name==recorte,"TYP-E001")  # Não combina recortes.
     reference,evidence = adapter.prepare_reference(view,receipt,schema,representation,recorte)  # Valida recibo.
+    _require(type(reference) is adapter.TrainingReference and type(reference.inspection_rows) is tuple,"TYP-E001")  # Confere referência projetada.
+    _require(6<=len(reference.inspection_rows)<=budget.reference,"TYP-E004")  # Recusa excesso antes da inspeção/fit.
     try:  # Protege exceção documental.
         rows = reference.generator_rows()  # Não descarta código 5.
     except adapter.IntegrationError:  # Sanitiza.
@@ -399,6 +401,7 @@ def _fit_counts(context,groups,limits):  # Preflight antes de ajuste numérico.
 
 def _validate_model(context,model,rows):  # Revalida vínculo e parâmetros.
     _require(type(model) is TypedBaseline and model.context is context,"TYP-E001")  # Identidade.
+    _require(type(model.method) is str,"TYP-E005")  # Rótulo estrito.
     _require(all(type(v) is int and v>=0 for v in (model.mean_terms,model.covariance_terms,model.factorizations)),"TYP-E005")  # Contadores estritos.
     _require(_number(model.fit_seconds) and model.fit_seconds>=0,"TYP-E005")  # Tempo.
     if model.method in ("empirical","independent_marginals"):  # Sem ajuste.
@@ -443,8 +446,9 @@ def fit_typed_baselines(context: TypedTrainingContext) -> tuple[TypedBaseline,..
 
 @_guard("TYP-E006")  # Protege amostragem.
 def sample_typed(context: TypedTrainingContext,model: TypedBaseline,*,size: int,seed: int,budget: TypedBudget) -> TypedSample:  # Emite população integral.
-    rows = _raw(context)  # Confere contexto.
+    _require(type(budget) is TypedBudget,"TYP-E004")  # Orçamento público explícito, sem None implícito.
     limits = _budget(context,budget)  # Teto efetivo.
+    rows = _raw(context,limits)  # Recusa referência excessiva antes da revalidação.
     _require(len(rows)<=limits.reference and _integer(size,2,limits.population) and _integer(seed,0,2**64-1),"TYP-E004")  # Preflight.
     _validate_model(context,model,rows)  # Vínculo.
     _require(len(model.profiles)<=limits.profiles,"TYP-E004")  # Suporte.

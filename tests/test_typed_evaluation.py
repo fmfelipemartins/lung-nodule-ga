@@ -2,6 +2,9 @@
 import json  # Serializa agregados autorizados.
 import platform  # Identifica ambiente.
 from dataclasses import replace  # Reduz tetos em testes.
+from copy import deepcopy  # Exercita rejeição de evidência adulterada.
+from itertools import combinations  # Oráculos de pares e chaves.
+from math import isclose  # Tolerância pré-especificada.
 from math import sqrt,isfinite,nan  # Oráculos e validações.
 
 import pytest  # Organiza testes.
@@ -155,6 +158,182 @@ def _generation_summary(result):  # Lista positiva de agregados.
     return {"attempts":result.attempts,"accepted":result.accepted,"rejected":result.rejected,"fallback_attempted":result.fallback_attempted,"fallback_accepted":result.fallback_accepted,"seconds":result.sampling_seconds}  # Sem genes.
 
 
+
+def _keys(obj,names):  # Allowlist fechada de campos.
+    assert type(obj) is dict and set(obj)==set(names.split())  # Recusa ausentes e inesperados.
+
+
+def _num(value,lo=None,hi=None):  # Número finito, sem bool.
+    assert type(value) in (int,float) and isfinite(value)  # JSON numérico.
+    assert (lo is None or value>=lo) and (hi is None or value<=hi)  # Limites semânticos.
+
+
+def _count(value,lo,hi):  # Inteiro estrito.
+    assert type(value) is int and lo<=value<=hi  # Contadores.
+
+
+def _same(a,b):  # Tolerância contratual, não ajustada.
+    assert isclose(a,b,abs_tol=1e-12,rel_tol=1e-12)  # Oráculo.
+
+
+def _vector(values,n,lo=0,hi=1):  # Dimensão e tipo.
+    assert type(values) in (list,tuple) and len(values)==n  # Tamanho exato.
+    for value in values:  # Cada componente.
+        _num(value,lo,hi)  # Finitude e faixa.
+
+
+def _mean_field(values,reported):  # Média ou ausência legítima.
+    if values:  # Família presente.
+        _num(reported,0,1)  # Média normalizada.
+        _same(sum(values)/len(values),reported)  # Coerência.
+    else:  # Família inexistente.
+        assert reported is None  # Não confunde null com zero.
+
+
+def _check_generation(record,method):  # Esquema por papel de geração.
+    if method=="nsga2":  # Ledger agregado.
+        _keys(record,"proposals evaluated rejected fitness_distances dominance_pairs_bound seconds")  # Campos exatos.
+        _count(record["proposals"],80,80)  # N*(G+1).
+        _count(record["evaluated"],16,80)  # G0 admissível.
+        _count(record["rejected"],0,64)  # Rejeições possíveis.
+        assert record["evaluated"]+record["rejected"]==80  # Contabilidade.
+        _count(record["fitness_distances"],record["evaluated"]*64,record["evaluated"]*64)  # Distâncias efetivas.
+        _count(record["dominance_pairs_bound"],2464,2464)  # Teto Pareto.
+    else:  # Baselines.
+        _keys(record,"attempts accepted rejected fallback_attempted fallback_accepted seconds")  # Campos exatos.
+        _count(record["accepted"],16,16)  # População completa.
+        _count(record["attempts"],16,1600 if method=="conditional_gaussian" else 16)  # Teto.
+        _count(record["rejected"],record["attempts"]-16,record["attempts"]-16)  # Contagem.
+        _count(record["fallback_attempted"],0,record["attempts"] if method=="conditional_gaussian" else 0)  # Fallback.
+        _count(record["fallback_accepted"],0,min(16,record["fallback_attempted"]))  # Aceitas.
+        assert record["fallback_attempted"]-record["fallback_accepted"]<=record["rejected"]  # Rejeições raras.
+    _num(record["seconds"],0)  # Tempo separado.
+
+
+def _check_quality_part(q,n,m):  # Fidelidade por referência.
+    _keys(q,"reference_size continuous_w1 continuous_w1_mean ordinal_w1 ordinal_w1_mean nominal_tv nominal_tv_mean energy_v energy_negative_roundoff spearman discrete_contingency_tv discrete_contingency_tv_mean mixed_contingency_tv mixed_contingency_tv_mean")  # Lista positiva.
+    _count(q["reference_size"],m,m)  # Denominador.
+    for name,dim in (("continuous_w1",n),("ordinal_w1",6),("nominal_tv",2)):  # Marginais.
+        _vector(q[name],dim,0,1+1e-12)  # Dimensões.
+        _mean_field(q[name],q[name+"_mean"])  # Média.
+    _num(q["energy_v"],-1e-12,2+1e-12)  # Energia V.
+    assert type(q["energy_negative_roundoff"]) is bool and q["energy_negative_roundoff"]==(q["energy_v"]<0)  # Flag.
+    expected={f"{i+1}-{j+1}" for i,j in combinations(range(n+6),2)}  # Pares não nominais.
+    assert type(q["spearman"]) is dict and set(q["spearman"])==expected  # 15/36 pares.
+    for pair in q["spearman"].values():  # Duas referências.
+        _keys(pair,"reference population")  # Campos.
+        for value in pair.values():  # Correlação ou constante.
+            if value is not None:  # Definida.
+                _num(value,-1-1e-12,1+1e-12)  # Faixa.
+    expected_discrete={f"{i+1}-{j+1}" for i,j in combinations(range(n,n+8),2)}  # 28 pares.
+    expected_mixed={f"{i+1}-{j+1}" for i in range(n) for j in range(n,n+8)}  # 0/24 pares.
+    for name,expected in (("discrete_contingency_tv",expected_discrete),("mixed_contingency_tv",expected_mixed)):  # Contingências.
+        assert type(q[name]) is dict and set(q[name])==expected  # Chaves exatas.
+        values=tuple(q[name].values())  # Agregados.
+        _vector(values,len(expected),0,1+1e-12)  # TV.
+        _mean_field(values,q[name+"_mean"])  # Média ou null.
+
+
+def _check_quality(q,n):  # Esquema completo de qualidade nominal.
+    _keys(q,"population_size train comparison nearest_mean nearest_median reverse_mean geometric_nearest_mean geometric_nearest_median exact_matches exact_match_rate unique unique_fraction novel_profile_rows novel_profile_fraction novel_profiles_distinct unique_profiles unique_profile_fraction continuous_quantiles domain_violations typed_distances geometric_distances quality_distances contingency_terms evaluation_seconds")  # Campos exatos.
+    _count(q["population_size"],16,16)  # Denominador.
+    _check_quality_part(q["train"],n,64)  # Treino.
+    _check_quality_part(q["comparison"],n,16)  # Externa.
+    for name in ("nearest_mean","nearest_median","reverse_mean"):  # Distâncias tipadas.
+        _num(q[name],0,1+1e-12)  # Faixa.
+    for count,rate,lo in (("exact_matches","exact_match_rate",0),("unique","unique_fraction",1),("novel_profile_rows","novel_profile_fraction",0),("unique_profiles","unique_profile_fraction",1)):  # Denominadores.
+        _count(q[count],lo,16)  # Inteiro.
+        _num(q[rate],0,1)  # Fração.
+        _same(q[count]/16,q[rate])  # Coerência.
+    _count(q["novel_profiles_distinct"],0,min(q["novel_profile_rows"],q["unique_profiles"]))  # Subconjunto.
+    assert q["unique_profiles"]<=q["unique"] and bool(q["novel_profiles_distinct"])==bool(q["novel_profile_rows"])  # Relações.
+    if n:  # MIX.
+        for name in ("geometric_nearest_mean","geometric_nearest_median"):  # Busca contínua.
+            _num(q[name],0,1+1e-12)  # Faixa.
+        assert type(q["continuous_quantiles"]) in (list,tuple) and len(q["continuous_quantiles"])==3  # Três atributos.
+        for col in q["continuous_quantiles"]:  # Quartis.
+            _vector(col,3)  # Q1/mediana/Q3.
+            assert col[0]<=col[1]<=col[2]  # Ordem.
+    else:  # SEM.
+        assert q["continuous_quantiles"] is q["geometric_nearest_mean"] is q["geometric_nearest_median"] is None  # Ausência.
+        assert q["novel_profile_rows"]+q["exact_matches"]==16 and q["unique_profiles"]==q["unique"]  # Coincidência SEM.
+    for name,value in (("domain_violations",0),("typed_distances",8192),("geometric_distances",1024 if n else 0),("quality_distances",9216 if n else 8192),("contingency_terms",5824 if n else 3136)):  # Oráculos.
+        _count(q[name],value,value)  # Contabilidade.
+    _num(q["evaluation_seconds"],0)  # Tempo.
+
+
+def _check_discrimination(d,n,control):  # Esquema de discriminação.
+    _keys(d,"control train_size test_size features knn logistic knn_distances gradient_terms auc_pairs_per_evaluator evaluation_seconds")  # Campos.
+    assert d["control"]==control  # Papel.
+    for name,value in (("train_size",32),("test_size",32),("features",210 if n else 153),("knn_distances",1024),("gradient_terms",2688000 if n else 1958400),("auc_pairs_per_evaluator",256)):  # Oráculos.
+        _count(d[name],value,value)  # Inteiros.
+    for name in ("knn","logistic"):  # Dois avaliadores.
+        m=d[name]  # Métricas.
+        _keys(m,"balanced_accuracy roc_auc specificity sensitivity")  # Campos.
+        _vector(tuple(m.values()),4)  # Faixas.
+        _same(m["balanced_accuracy"],(m["specificity"]+m["sensitivity"])/2)  # BA.
+        for k in ("specificity","sensitivity"):  # Classes de 16.
+            _same(m[k]*16,round(m[k]*16))  # Denominador.
+        _same(m["roc_auc"]*512,round(m["roc_auc"]*512))  # Pares e meio crédito.
+    _num(d["evaluation_seconds"],0)  # Tempo.
+
+
+def _validate_evidence(records):  # AT05; valida antes de emitir qualquer linha.
+    assert type(records) is list and len(records)==26  # Total.
+    expected=set()  # Chaves esperadas.
+    observed=set()  # Chaves emitidas.
+    for recorte in ("R-SEM","R-MIX"):  # Recortes.
+        third="conditional_gaussian" if recorte=="R-MIX" else "joint_discrete"  # Método específico.
+        expected.add((recorte,None,None))  # Metadados.
+        expected.update((recorte,s,m) for s in (17,31) for m in ("nsga2","empirical","independent_marginals",third,"negative_control","positive_control"))  # Matriz fechada.
+    for r in records:  # Cada registro.
+        assert type(r) is dict and r.get("recorte") in ("R-SEM","R-MIX")  # Recorte.
+        recorte=r["recorte"]  # Identidade.
+        n=3 if recorte=="R-MIX" else 0  # Offset.
+        third="conditional_gaussian" if n else "joint_discrete"  # Método.
+        key=(recorte,r.get("seed"),r.get("method"))  # Chave.
+        assert key in expected and key not in observed  # Sem duplicatas.
+        observed.add(key)  # Registra.
+        if r.get("kind")=="metadata":  # Metadados.
+            _keys(r,"kind recorte fixture platform python reference_size dimension population generations seeds k crossover mutation sigma fit_seconds baseline_fit_seconds profiles rare_profiles weight_sum mean_terms covariance_terms factorizations nominal_evolutions nominal_proposals nominal_fitness_distances nominal_baseline_attempts replay")  # Campos exatos.
+            assert r["fixture"]=="TYPED-ENG-v0.1" and r["platform"]==platform.system() and r["python"]==platform.python_version()  # Identificação.
+            assert r["seeds"]==[17,31] and all(type(x) is int for x in r["seeds"])  # Seeds.
+            for k,v in (("reference_size",64),("dimension",19 if n else 16),("population",16),("generations",4),("k",5),("profiles",33),("rare_profiles",32),("weight_sum",97),("mean_terms",384 if n else 0),("covariance_terms",864 if n else 0),("factorizations",2 if n else 0),("nominal_evolutions",4),("nominal_proposals",320)):  # Contrato.
+                _count(r[k],v,v)  # Contagem.
+            for k,v in (("crossover",.9),("mutation",.2),("sigma",.15 if n else 0)):  # Configuração congelada.
+                _num(r[k])  # Tipo.
+                assert r[k]==v  # Igualdade.
+            _num(r["fit_seconds"],0)  # Tempo.
+            _keys(r["baseline_fit_seconds"],"empirical independent_marginals "+third)  # Métodos.
+            for t in r["baseline_fit_seconds"].values():  # Tempos.
+                _num(t,0)  # Finitude.
+            _count(r["nominal_fitness_distances"],4096,20480)  # G0 de quatro evoluções.
+            _count(r["nominal_baseline_attempts"],192,6528 if n else 192)  # Tentativas.
+            _check_generation(r["replay"],"nsga2")  # Replay.
+        else:  # Condições e controles.
+            assert type(r["seed"]) is int and r["seed"] in (17,31)  # Seed.
+            method=r["method"]  # Método.
+            if r.get("kind")=="condition":  # Braço gerativo.
+                _keys(r,"kind recorte seed method test_generation train_generation quality discrimination")  # Campos.
+                assert method in ("nsga2","empirical","independent_marginals",third)  # Método.
+                _check_generation(r["test_generation"],method)  # Papel teste.
+                _check_generation(r["train_generation"],method)  # Papel treino.
+                _check_quality(r["quality"],n)  # Agregados.
+                _check_discrimination(r["discrimination"],n,None)  # Sem controle.
+            else:  # Controle.
+                _keys(r,"kind recorte seed method discrimination")  # Campos.
+                assert r["kind"]=="control" and method in ("negative_control","positive_control")  # Tipo.
+                _check_discrimination(r["discrimination"],n,method.removesuffix("_control"))  # Papel.
+    assert observed==expected  # Cobertura total.
+    for recorte in ("R-SEM","R-MIX"):  # Reconciliação dos metadados.
+        meta=next(r for r in records if r["recorte"]==recorte and r["kind"]=="metadata")  # Metadados.
+        groups=[r for r in records if r["recorte"]==recorte and r["kind"]=="condition"]  # Braços.
+        evo=[r[p] for r in groups if r["method"]=="nsga2" for p in ("test_generation","train_generation")]  # Quatro evoluções.
+        sam=[r[p] for r in groups if r["method"]!="nsga2" for p in ("test_generation","train_generation")]  # Doze amostras.
+        assert len(evo)==4 and len(sam)==12 and sum(r["fitness_distances"] for r in evo)==meta["nominal_fitness_distances"] and sum(r["attempts"] for r in sam)==meta["nominal_baseline_attempts"]  # Coerência.
+        assert {k:v for k,v in meta["replay"].items() if k!="seconds"}=={k:v for k,v in evo[0].items() if k!="seconds"}  # Replay contábil.
+
+
 def test_nominal_study(chain,monkeypatch,capsys):  # TT16; 8 evoluções + 2 replays, 800 propostas.
     contexts=tuple(_prepare(chain,d)[0] for d in (SEM,MIX))  # Um contexto por recorte.
     fitted=tuple(typed.fit_typed_baselines(ctx) for ctx in contexts)  # Um ajuste por recorte.
@@ -206,8 +385,84 @@ def test_nominal_study(chain,monkeypatch,capsys):  # TT16; 8 evoluções + 2 rep
         evidence.append({"kind":"metadata","recorte":d.spec.name,"fixture":"TYPED-ENG-v0.1","platform":platform.system(),"python":platform.python_version(),"reference_size":len(ctx.embeddings),"dimension":d.dimension,"population":16,"generations":4,"seeds":[17,31],"k":5,"crossover":.9,"mutation":.2,"sigma":.15 if h else 0.,"fit_seconds":ctx.fit_seconds,"baseline_fit_seconds":{m.method:m.fit_seconds for m in baselines},"profiles":len(model.profiles),"rare_profiles":sum(model.rare) if h else sum(w<6 for w in model.weights),"weight_sum":sum(model.weights),"mean_terms":model.mean_terms,"covariance_terms":model.covariance_terms,"factorizations":model.factorizations,"nominal_evolutions":len(ledger),"nominal_proposals":sum(len(r.proposals) for r in ledger),"nominal_fitness_distances":sum(r.fitness_distances for r in ledger),"nominal_baseline_attempts":sum(r.attempts for r in samples),"replay":_generation_summary(replay)})  # Agregados de ajuste.
         evidence.extend(records)  # Condições.
     assert len(evidence)==26 and len({(r["recorte"],r.get("seed"),r.get("method")) for r in evidence})==26  # Chaves únicas.
+    _validate_evidence(evidence)  # Valida allowlist, tipos, chaves, denominadores e contabilidade antes da emissão.
+    condition_index=next(i for i,r in enumerate(evidence) if r["kind"]=="condition")  # Braço SEM.
+    for path,value in ((("unexpected",),1),(("quality","unexpected"),[]),(("quality","train","spearman","unexpected"),{}),(("quality","train","ordinal_w1"),(0.,)*5),(("quality","exact_match_rate"),2.),(("quality","population_size"),True),(("discrimination","knn","roc_auc"),nan),(("test_generation","fitness_distances"),1)):  # Esquema adverso.
+        altered=deepcopy(evidence)  # Cópia somente de agregados.
+        obj=altered[condition_index]  # Campo.
+        for name in path[:-1]:  # Percorre nível.
+            obj=obj[name]  # Desce.
+        obj[path[-1]]=value  # Injeta falha.
+        with pytest.raises(AssertionError):  # Não emite.
+            _validate_evidence(altered)  # Recusa.
+    altered=deepcopy(evidence)  # Campo ausente.
+    del altered[condition_index]["quality"]["train"]["nominal_tv"]  # Remove.
+    with pytest.raises(AssertionError):  # Recusa ausência.
+        _validate_evidence(altered)  # Não emite.
+    altered=deepcopy(evidence)  # Duplicata.
+    altered[-1]=altered[-2]  # Substitui chave.
+    with pytest.raises(AssertionError):  # Recusa.
+        _validate_evidence(altered)  # Não emite.
     lines=[json.dumps(r,sort_keys=True,allow_nan=False) for r in evidence]  # JSON estrito antes da emissão.
     assert all("FAKE-T-P" not in line and '"genes"' not in line and '"localizers"' not in line and '"inspection_rows"' not in line and '"parents"' not in line for line in lines)  # Nenhum dado individual.
     with capsys.disabled():  # Disponibiliza evidência no log.
         for line in lines:  # Uma linha por registro.
             print("TYPED_ENG_V01 "+line)  # Agregado artificial.
+
+
+@pytest.mark.parametrize("i,j",tuple(combinations(range(4),2)))  # AT03; todos os seis pares.
+def test_discrimination_role_alias(context,i,j,monkeypatch):  # Reuso de qualquer objeto.
+    inputs=[_project(external(s,4),context.domain) for s in (100,101,102,103)]  # Quatro papéis distintos.
+    inputs[j]=inputs[i]  # Alias intencional.
+    def forbidden(*args,**kwargs):  # Não treina nem avalia.
+        raise AssertionError("avaliador chamado antes de validar papéis")  # Falha.
+    monkeypatch.setattr(ev,"_knn",forbidden)  # Bloqueia.
+    monkeypatch.setattr(ev,"_logistic",forbidden)  # Bloqueia.
+    _reject("TYP-E007",lambda:ev.evaluate_typed(context,*inputs,budget=BUDGET))  # Rejeição.
+
+
+def test_discrimination_equal_values(context):  # AT03; coincidências não são alias.
+    rows=_project(external(100,4),context.domain)  # Lei artificial.
+    roles=tuple(tuple(r for r in rows) for _ in range(4))  # Objetos distintos, valores iguais.
+    assert len({id(r) for r in roles})==4 and all(r==rows for r in roles)  # Oráculo.
+    d=ev.evaluate_typed(context,*roles,budget=BUDGET)  # Aceita igualdade de valores.
+    for name in ("knn","logistic"):  # Dois discriminadores.
+        assert d[name]["balanced_accuracy"]==d[name]["roc_auc"]==.5  # Classes idênticas.
+
+
+@pytest.mark.parametrize("bad",[nan,float("inf"),-float("inf")])  # AT03; não finitude.
+def test_discrimination_nonfinite(bad,monkeypatch):  # Contínuos.
+    ctx=_ctx(((12,60,250)+COMMON,)*6,MIX)  # Contexto mínimo.
+    roles=[external(s,4) for s in (100,101,102,103)]  # Entradas.
+    def forbidden(*args,**kwargs):  # Não avalia.
+        raise AssertionError("entrada não finita")  # Falha.
+    monkeypatch.setattr(ev,"_knn",forbidden)  # Bloqueia.
+    monkeypatch.setattr(ev,"_logistic",forbidden)  # Bloqueia.
+    for i in range(4):  # Todos os papéis.
+        args=roles.copy()  # Cópia.
+        args[i]=((bad,)+roles[i][0][1:],)+roles[i][1:]  # Injeta.
+        _reject("TYP-E007",lambda:ev.evaluate_typed(ctx,*args,budget=BUDGET))  # Rejeita.
+    _reject("TYP-E007",lambda:ev.describe_typed(ctx,args[-1],budget=BUDGET))  # Qualidade.
+    _reject("TYP-E007",lambda:ev.describe_typed(ctx,roles[0],comparison=args[-1],budget=BUDGET))  # Comparação.
+    _reject("TYP-E007",lambda:ev._features((bad,)))  # Helper.
+
+
+def test_consumers_preflight(context,monkeypatch):  # AT04; orçamento efetivo antes de inspecionar.
+    rows=tuple(_project(external(s,4),context.domain) for s in (100,101,102,103))  # Papéis.
+    def forbidden(*args,**kwargs):  # Impede inspeção.
+        raise AssertionError("inspeção antes do limite efetivo")  # Falha.
+    monkeypatch.setattr(adapter.TrainingReference,"generator_rows",forbidden)  # Espião.
+    for budget in (None,replace(BUDGET,reference=63)):  # Inválido ou insuficiente.
+        _reject("TYP-E004",lambda:ev.describe_typed(context,rows[0],budget=budget))  # Qualidade.
+        _reject("TYP-E004",lambda:ev.evaluate_typed(context,*rows,budget=budget))  # Discriminação.
+
+
+def test_quality_no_generator(context,monkeypatch):  # AT04; avaliação não chama gerador.
+    rows=_project(external(100,4),context.domain)  # População externa inventada.
+    def forbidden(*args,**kwargs):  # Bloqueia geração e novo ajuste.
+        raise AssertionError("geração ou ajuste indevido")  # Falha.
+    for name in ("evolve_typed","fit_typed_baselines","sample_typed"):  # Geradores.
+        monkeypatch.setattr(typed,name,forbidden)  # Bloqueia.
+    monkeypatch.setattr(adapter,"fit_transform",forbidden)  # Escala congelada.
+    result=ev.describe_typed(context,rows,budget=BUDGET)  # Somente avaliação.
+    assert result["population_size"]==4 and result["domain_violations"]==0  # Agregado.

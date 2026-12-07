@@ -61,8 +61,9 @@ def _quality_counts(m,n,r,continuous,budget):  # Preflight antes de operações 
 
 @_guard("TYP-E007")  # Protege avaliação.
 def describe_typed(context: TypedTrainingContext,population: Rows,*,comparison: Rows | None=None,budget: TypedBudget) -> dict:  # Qualidade externa ao fitness.
-    raw = _raw(context)  # Valida contexto sem novo fit.
+    _require(type(budget) is TypedBudget,"TYP-E004")  # Exige orçamento explícito.
     limits = _budget(context,budget)  # Confere limite efetivo.
+    raw = _raw(context,limits)  # Valida sem novo fit nem referência excessiva.
     domain = context.domain  # Domínio.
     _require(len(raw)<=limits.reference,"TYP-E004")  # Não reduz referência.
     _population(population,domain,limits.population)  # Valida população.
@@ -142,13 +143,15 @@ def _discrimination_counts(a,b,n0,n1,d,limits):  # Preflight discriminativo.
 
 @_guard("TYP-E007")  # Protege fronteira.
 def evaluate_typed(context: TypedTrainingContext,reference_train: Rows,generated_train: Rows,reference_test: Rows,generated_test: Rows,*,budget: TypedBudget,control: str | None=None) -> dict:  # Dois avaliadores externos.
-    raw = _raw(context)  # Revalida escala.
+    _require(type(budget) is TypedBudget,"TYP-E004")  # Exige orçamento explícito.
     limits = _budget(context,budget)  # Limites.
+    raw = _raw(context,limits)  # Revalida escala sob teto efetivo.
     _require(len(raw)<=limits.reference,"TYP-E004")  # Não trunca.
     _require(control is None or type(control) is str and control in ("negative","positive"),"TYP-E007")  # Papel explícito.
     for rows in (reference_train,generated_train,reference_test,generated_test):  # Todos os conjuntos.
         _population(rows,context.domain,limits.population)  # Controles também válidos.
-    _require(len(reference_train)==len(generated_train) and len(reference_test)==len(generated_test) and reference_train is not reference_test and generated_train is not generated_test,"TYP-E007")  # Balanceamento e objetos distintos.
+    _require(len(reference_train)==len(generated_train) and len(reference_test)==len(generated_test),"TYP-E007")  # Balanceamento por papel.
+    _require(len({id(reference_train),id(generated_train),id(reference_test),id(generated_test)})==4,"TYP-E007")  # Recusa toda reutilização de objeto, não coincidências de valores.
     a,b = len(reference_train)+len(generated_train),len(reference_test)+len(generated_test)  # Tamanhos.
     h,knn_count,grad,pairs = _discrimination_counts(a,b,len(reference_test),len(generated_test),context.domain.dimension,limits)  # Preflight.
     start = perf_counter()  # Mede.
