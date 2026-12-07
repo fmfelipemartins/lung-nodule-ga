@@ -2,7 +2,7 @@
 
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
-**Revisão:** 06/12/2026 · 0.5 — candidata CF07, planejamento científico provisório  
+**Revisão:** 06/12/2026 · 0.6 — síntese do percurso artificial  
 **Marco histórico de origem:** [Iris GA Minimal, commit `384821c`](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884)
 
 ## 1. Identidade e situação inicial
@@ -101,3 +101,11 @@ CF07.1–3 aceitas. DC006, DC007, DC011, DC012 e DC013 aprovadas expressamente p
 Fundação: 47/57 subatividades aceitas (82,46%); B1–B3 encerradas (3/8), B4–B8 5/7 cada, 8/8 implementadas preliminarmente. F1/F2: planejamento candidato, sem aceite científico; F3–F7 sem execução científica. Zero experimentos e resultados científicos. Versão 0.1.0.dev0 preservada, sem release. Os estados de versões anteriores são fotografias históricas; este adendo registra o estado posterior sem alterar critérios dos contratos.
 
 Ver [Plano integrado CF07–F1/F2](PLANO_CF07_F1_F2.md) e [Registro de decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md).
+
+## Adendo — percurso artificial F1–F7, 06/12/2026
+
+O pesquisador aceitou expressamente a implementação, CI, resultados e parecer condicionado F7 e autorizou o merge do PR #28 e a consolidação dos cinco ambientes. [PR #28](https://github.com/fmfelipemartins/lung-nodule-ga/pull/28) integrado em `ab137649dce614d46fd0d3c00d871148f233c371`; comparação candidato/merge sem divergências. [CI 47716169447](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47716169447): 605/605 em Ubuntu e Windows; fotografia pós-PR28: 20.495 aprovações acumuladas, 63/65 suítes integralmente aprovadas, duas falhas históricas. Matriz LNG-EVT0076–0077 conferida. Ver [síntese e parecer](../metodologia/SINTESE_TRILHA_ARTIFICIAL.md).
+
+F1/F2 planejamento provisório; F3 motor contínuo e persistência inicial; F4 ablações, Energy Swap e nichos; F5 representação mista; F6 comparação de 13 braços; F7 robustez, sensibilidade, avaliação e replay. Todo o percurso é exclusivamente artificial, com escolhas de engenharia provisórias; nenhum experimento científico real ou acesso a holdout. Resultados negativos preservados: não demonstrada superioridade evolutiva; novidade não garante fidelidade nem indistinguibilidade. GMM e condicional são baselines competitivos. Divergência histórica de nichos localizada na primeira proposta G3 ID 208, sobreviventes G29, progenitores G30; causa elementar pendente. Não se afirma equivalência binária.
+
+Fundação 47/57 aceites, B1–B3 encerradas, B4–B8 abertas; dez subatividades remanescentes. P001–P010 e DC008/009/010/014/015 permanecem abertas/provisórias; DC001–007 e DC011–013 preservadas. Nenhum critério de aceite ou decisão científica é alterado. F1–F7 científicos permanecem propostas. O parecer de percurso artificial é favorável condicionado; fechamento administrativo depende de reconciliação verificada. Drive e referências locais/ChatGPT não se presumem sincronizados; confirmar custódia, HEAD e cópias. Versão 0.1.0.dev0 preservada; sem release. Não se amplia autorização restrita da EDA nem se autoriza execução real.
