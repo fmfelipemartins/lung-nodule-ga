@@ -32,3 +32,19 @@ def test_notebook_report_validation():  # Estrutura e escopo.
         bad[key] = value  # Adultera.
         with pytest.raises(ValueError,match="SEM-N00"):  # Falha explícita.
             validate_report(bad)  # Sem saída parcial.
+
+
+def test_notebook_executes_complete_artificial_report(tmp_path):  # Regressão da leitura de frequências e renderização.
+    from lung_nodule_ga.semantic_pilot import SemanticPlan, run_artificial  # Executor da fixture, não dados reais.
+    from lung_nodule_ga.semantic_notebook import execute  # Mesmo caminho usado no Actions.
+    plan = SemanticPlan(seeds=(101,),population=8,generations=2,reference_target=32,reference_maximum=36,mixture_iterations=10)  # Piloto reduzido.
+    report = run_artificial(plan=plan,patients=80)  # Relatório completo dos cinco métodos.
+    source = tmp_path/"report.json"  # Entrada persistida.
+    source.write_text(json.dumps(report,allow_nan=False),encoding="utf-8")  # Mesmo contrato JSON do piloto nominal.
+    output = tmp_path/"executed.ipynb"  # Cópia renderizada.
+    execute(source,output,commit="artificial-regression")  # Executa todas as células.
+    notebook = nbformat.read(output,as_version=4)  # Lê saídas verificadas.
+    code_cells = [c for c in notebook.cells if c.cell_type=="code"]  # Todas as células de código.
+    assert len(code_cells)==13 and all(c.execution_count is not None for c in code_cells)  # Nenhuma célula omitida.
+    assert all(o.output_type!="error" for c in code_cells for o in c.outputs)  # Sem erros silenciosos.
+    assert sum("image/png" in o.get("data",{}) for c in code_cells for o in c.outputs)==9  # Nove figuras efetivamente incorporadas.

@@ -59,13 +59,14 @@ def execute(report_path: Path, output: Path, *, commit: str = "não informado") 
         raise ValueError("SEM-N004")  # Não publica saídas na fonte.
     env = dict(os.environ,LUNG_NODULE_GA_SEM9_REPORT=str(report_path.resolve()),LUNG_NODULE_GA_SEM9_REPORT_SHA256=sha256(raw).hexdigest(),LUNG_NODULE_GA_SEM9_COMMIT=commit,MPLBACKEND="Agg")  # Ambiente do kernel.
     executed = NotebookClient(notebook,timeout=120,kernel_name="python3",allow_errors=False,resources={"metadata":{"path":str(root)}}).execute(env=env)  # Somente leitura do relatório.
+    code_cells = tuple(c for c in executed.cells if c.cell_type=="code")  # Células executáveis.
+    count = len(code_cells)  # Contagem.
+    figures = sum("image/png" in o.get("data",{}) for c in code_cells for o in c.outputs)  # Figuras incorporadas.
+    expected_figures = sum(c.source.count("plt.show()") for c in code_cells)  # Um painel por chamada explícita.
+    if figures != expected_figures or any(c.execution_count is None or any(o.output_type=="error" for o in c.outputs) for c in code_cells):  # Confere execução integral.
+        raise ValueError("SEM-N005")  # Não grava renderização incompleta.
     with output.open("x",encoding="utf-8") as stream:  # Nunca sobrescreve.
-        nbformat.write(executed,stream)  # Cópia renderizada.
-    count = sum(cell.cell_type=="code" for cell in executed.cells)  # Contagem.
-    figures = sum("image/png" in o.get("data",{}) for c in executed.cells if c.cell_type=="code" for o in c.outputs)  # Figuras incorporadas.
-    # O backend Agg pode não capturar plt.show; o notebook ativa explicitamente o backend inline.
-    if figures < 8:  # Espera todos os painéis previstos.
-        raise ValueError("SEM-N005")  # Não anuncia renderização incompleta.
+        nbformat.write(executed,stream)  # Cópia renderizada validada.
     controls = {kind:{k:{"passed":sum(c["diagnostic_pass"][k] for c in report["controls"] if c["control"]==kind),"total":sum(c["control"]==kind for c in report["controls"])} for k in ("knn","logistic")} for kind in ("negative","positive")}  # Diagnósticos reais.
     print(json.dumps({"notebook_cells":len(executed.cells),"executed_code_cells":count,"figures":figures,"report_sha256":sha256(raw).hexdigest(),"controls":controls,"mixture_converged":sum(f["converged"] for f in report["mixture_fits"]),"mixture_fits":len(report["mixture_fits"])},allow_nan=False))  # Evidência agregada.
 
