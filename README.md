@@ -48,6 +48,10 @@ uv sync --locked --check --offline --group dev --group notebook
 
 A sincronização pode obter dependências quando houver autorização de rede. Não sobrescrever ambientes ou acervos existentes. Para executar os testes artificiais, seguir as condições de custódia temporária do [guia de reprodução](docs/REPRODUCAO_DO_AMBIENTE.md#reprodução-do-candidato-demonstrativo) e do [workflow](.github/workflows/ci.yml).
 
+## Notebook de resultados reais agregados
+
+[Resultados do piloto real R-GEO](notebooks/Lung_Nodule_GA_Demo_Real_Agregados.ipynb): edição de consulta, com sete gráficos incorporados e tabelas de métricas agregadas já calculadas. Seis figuras preservam os pixels originais; a sétima reorganiza medianas existentes. Não é um executor do piloto nem requer acesso ao acervo privado. A autorização expressa do pesquisador de 09/12/2026 limita-se a esta edição de agregados no repositório privado e não substitui condições de uso ou exigências institucionais aplicáveis. Não há dados por observação, gráficos de dispersão de registros individuais, carregador privado ou configuração de custódia. O notebook real original, os acervos e os dados derivados permanecem protegidos. Não executar esta edição na CI. A release v0.2.0 continua congelada; os resultados são exploratórios, sem validação clínica ou superioridade geral demonstrada.
+
 ## Notebook demonstrativo artificial
 
 [Notebook R-GEO](notebooks/Lung_Nodule_GA_Demo_Artificial.ipynb): 82 células (51 Markdown e 31 de código). A cópia versionável não contém saídas de execução. Selecionar o kernel Python 3.11.18 da `.venv` e abrir na raiz do checkout ou em `notebooks`.
@@ -69,11 +73,11 @@ São 1.494 casos distintos e 2.988 aprovações nas duas plataformas, não execu
 
 - `lung_nodule_ga/`: implementação da preparação de dados, motores e piloto.
 - `tests/`: verificações com fixtures artificiais.
-- `notebooks/`: notebooks versionáveis de demonstração artificial.
+- `notebooks/`: demonstração artificial e edição de consulta de resultados reais agregados, especificamente autorizada para acesso restrito.
 - `docs/`: contratos, protocolos, decisões, evidências e legado.
 - `.github/workflows/`: integração contínua.
 
-Dados brutos, processados, sintéticos derivados de dados reais, configurações privadas, notebooks reais e acervos protegidos não integram o escopo versionável nem a CI. A política PP01–PP10 permanece aplicável; exclusão do Git não equivale a anonimização ou controle de acesso.
+Dados brutos, processados, sintéticos derivados de dados reais, configurações privadas, notebooks reais originais e acervos protegidos não integram o escopo versionável nem a CI. A edição de consulta de agregados é uma exceção documental restrita, sem acesso a dados individuais e sem ampliação automática de autorização. A política PP01–PP10 permanece aplicável; exclusão do Git não equivale a anonimização ou controle de acesso.
 
 [Roadmap](docs/governanca/ROADMAP_DO_PROJETO.md) · [Decisões científicas](docs/governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md) · [Contexto científico](docs/governanca/CONTEXTO_CIENTIFICO_DO_PROJETO.md) · [Proveniência](docs/dados/PROVENIENCIA_DO_DATASET.md) · [Referências](docs/governanca/REFERENCIAS_OFICIAIS_DO_PROJETO.md) · [Política de proteção](docs/governanca/POLITICA_PROTECAO_DADOS.md) · [Reprodução](docs/REPRODUCAO_DO_AMBIENTE.md) · [Matriz experimental](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit)
 
