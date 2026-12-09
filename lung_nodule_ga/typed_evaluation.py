@@ -34,27 +34,30 @@ def _bin(value,lo,hi):  # Limiar fixado pelo domínio.
 def _quality(domain,reference,population,rz,pz):  # Compara conjuntos completos.
     n = domain.continuous  # Número de contínuos.
     c = tuple(wasserstein([r[i] for r in reference],[r[i] for r in population])/(domain.upper[i]-domain.lower[i]) for i in range(n))  # W1 contínua normalizada.
-    o = tuple(wasserstein([r[i] for r in reference],[r[i] for r in population])/4 for i in range(n,n+6))  # W1 ordinal.
-    nominal = tuple(_tv([r[i] for r in reference],[r[i] for r in population]) for i in range(n+6,n+8))  # TV nominal.
+    ordinal_axes = tuple(i for i,g in enumerate(domain.spec.genes) if g.nature=="ordinal")  # Deriva posições ordinais.
+    nominal_axes = tuple(i for i,g in enumerate(domain.spec.genes) if g.nature=="nominal")  # Deriva posições nominais.
+    discrete_axes = tuple(i for i,g in enumerate(domain.spec.genes) if g.nature!="continuous")  # Mantém ordem canônica.
+    o = tuple(wasserstein([r[i] for r in reference],[r[i] for r in population])/4 for i in ordinal_axes)  # W1 ordinal.
+    nominal = tuple(_tv([r[i] for r in reference],[r[i] for r in population]) for i in nominal_axes)  # TV nominal.
     joint = energy(rz,pz)  # Energia V tipada.
     correlations = {}  # Dependências não nominais.
-    for i,j in combinations(range(n+6),2):  # Todos os pares.
+    for i,j in combinations((*range(n),*ordinal_axes),2):  # Pares contínuos e ordinais.
         correlations[f"{i+1}-{j+1}"] = {"reference":spearman([r[i] for r in reference],[r[j] for r in reference]),"population":spearman([r[i] for r in population],[r[j] for r in population])}  # Preserva null.
     contingency = {}  # Dependências discretas.
-    for i,j in combinations(range(n,n+8),2):  # 28 pares.
+    for i,j in combinations(discrete_axes,2):  # Todos os pares discretos.
         contingency[f"{i+1}-{j+1}"] = _tv([(r[i],r[j]) for r in reference],[(r[i],r[j]) for r in population])  # TV conjunta.
     mixed = {}  # Pares contínuo-discreto.
     for i in range(n):  # Contínuos.
-        for j in range(n,n+8):  # Discretos.
+        for j in discrete_axes:  # Discretos.
             mixed[f"{i+1}-{j+1}"] = _tv([(_bin(r[i],domain.lower[i],domain.upper[i]),r[j]) for r in reference],[(_bin(r[i],domain.lower[i],domain.upper[i]),r[j]) for r in population])  # Bins fixos.
     _require(all(isfinite(x) for x in (*c,*o,*nominal,joint,*contingency.values(),*mixed.values())) and all(v is None or isfinite(v) for pair in correlations.values() for v in pair.values()),"TYP-E007")  # Valida resultados.
     return {"reference_size":len(reference),"continuous_w1":c,"continuous_w1_mean":mean(c) if c else None,"ordinal_w1":o,"ordinal_w1_mean":mean(o),"nominal_tv":nominal,"nominal_tv_mean":mean(nominal),"energy_v":joint,"energy_negative_roundoff":joint<0,"spearman":correlations,"discrete_contingency_tv":contingency,"discrete_contingency_tv_mean":mean(contingency.values()),"mixed_contingency_tv":mixed,"mixed_contingency_tv_mean":mean(mixed.values()) if mixed else None}  # Sem linhas brutas.
 
 
-def _quality_counts(m,n,r,continuous,budget):  # Preflight antes de operações quadráticas.
+def _quality_counts(m,n,r,continuous,budget,discrete=8):  # Preflight antes de operações quadráticas.
     typed = m*m+n*n+3*m*n+(r*r+n*n+r*n if r else 0)  # Energia, ida e volta.
     geometric = m*n if continuous else 0  # Busca geométrica independente.
-    terms = (52 if continuous else 28)*(m+n+(r+n if r else 0))  # Contingências.
+    terms = (discrete*(discrete-1)//2+continuous*discrete)*(m+n+(r+n if r else 0))  # Deriva custo de contingências.
     _require(typed+geometric<=budget.quality_distances and terms<=budget.contingency_terms,"TYP-E004")  # Recusa antes de avaliar.
     return typed,geometric,terms  # Contadores.
 
@@ -70,7 +73,7 @@ def describe_typed(context: TypedTrainingContext,population: Rows,*,comparison: 
     if comparison is not None:  # Valida comparação explícita.
         _population(comparison,domain,limits.reference)  # Mesmo domínio.
     m,n = len(raw),len(population)  # Denominadores.
-    typed,geometric,terms = _quality_counts(m,n,len(comparison) if comparison is not None else 0,domain.continuous,limits)  # Preflight.
+    typed,geometric,terms = _quality_counts(m,n,len(comparison) if comparison is not None else 0,domain.continuous,limits,len(domain.spec.genes)-domain.continuous)  # Preflight.
     start = perf_counter()  # Mede avaliação.
     rz,pz = context.embeddings,tuple(domain.embed(row) for row in population)  # Embedding fixo.
     train = _quality(domain,raw,population,rz,pz)  # Comparação de ajuste.

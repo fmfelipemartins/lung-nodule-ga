@@ -40,7 +40,7 @@ def external(seed,size=16):  # Referência externa da mesma lei.
     return tuple(law(1+rng.randrange(64),rng.randrange(2),rng) for _ in range(size))  # Não materializa partição.
 
 
-def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=None):  # Constrói origem inventada.
+def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=None,semantic9=False):  # Constrói origem inventada.
     schema = read_schema(DOCS/"schema.json")  # Contrato.
     representation = json.loads((DOCS/"representacao_candidata.json").read_text(encoding="utf-8"))  # Representação.
     rng = Random(701)  # Lei.
@@ -48,7 +48,7 @@ def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=
     for p in range(1,65):  # 64 pacientes.
         pid = f"FAKE-T-P{p:03d}"  # Identificador fictício.
         row = dict(zip(schema["identifiers"],(pid,"FAKE-T-STUDY","FAKE-T-SERIES","FAKE-T-NODULE"),strict=True))  # Chave.
-        pair = tuple(law(p,a,rng) for a in (0,1))  # Duas anotações.
+        pair = tuple(law(p,a,rng) for a in range(4 if semantic9 else 2))  # Duas ou quatro anotações fictícias.
         for field,spec in schema["annotation_fields"].items():  # Campos de origem.
             if field in FIELDS:  # Genes.
                 values = [r[FIELDS.index(field)] for r in pair]  # Ordem simultânea.
@@ -57,9 +57,9 @@ def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=
                 if external_patient==pid and field==FIELDS[0]:  # Perturba somente origem externa fictícia.
                     values[0] = 17.  # Dentro do domínio.
             elif spec["type"]=="vector3":  # Centroide excluído.
-                values = [[9,8,7] if metadata else [1,2,3] for _ in range(2)]  # Fictício.
-            else:  # Malignidade excluída.
-                values = [5,5] if metadata else [1,1]  # Não diagnóstico.
+                values = [[9,8,7] if metadata else [1,2,3] for _ in pair]  # Fictício.
+            else:  # Suspeita radiológica, fora dos recortes históricos.
+                values = [1+(p+a)%5 for a in range(len(pair))] if semantic9 else [5,5] if metadata else [1,1]  # Níveis artificiais.
             row[field] = repr(values)  # Serializa listas.
         records.append(row)  # Ordem.
     path = tmp_path/f"{name}.csv"  # Arquivo temporário.
@@ -546,3 +546,72 @@ def test_conditional_retry_exact(chain,monkeypatch):  # AT02/04; novo sorteio e 
     events.clear()  # Repete com teto insuficiente.
     _reject("TYP-E006",lambda:typed.sample_typed(ctx,model,size=2,seed=17,budget=replace(BUDGET,sampling_attempts=2)))  # Sem resultado parcial.
     assert len(events)==4  # Exatamente duas tentativas.
+
+
+SEM9 = typed.TypedDomain(adapter._SPECS["R-SEM9"],(),())  # Novo domínio discreto.
+SEM9_FIELDS = tuple("Nodule "+name for name in ("Subtlety","Internal Structure","Calcification","Sphericity","Margin","Lobulation","Spiculation","Texture","Malignancy"))  # Oráculo independente.
+
+
+@pytest.fixture(scope="module")  # Cadeia artificial exclusiva da v0.3.
+def chain_sem9(tmp_path_factory):  # Quatro anotações por origem fictícia.
+    return _chain(tmp_path_factory.mktemp("sem9"),semantic9=True)  # Usa ingestão, expansão, curadoria e segregação.
+
+
+def test_sem9_projection(chain_sem9):  # Confere unidade de análise e ordem canônica.
+    curated,split,view,receipt,_,_ = chain_sem9  # Evidência artificial.
+    assert len(curated.records)==256 and len(view.records)==128 and receipt.patient_count==32  # Quatro por registro.
+    assert len(adapter._SPECS["R-SEM"].genes)==8 and len(adapter._SPECS["R-MIX"].genes)==11  # Não altera históricos.
+    assert tuple(g.name for g in SEM9.spec.genes)==SEM9_FIELDS  # Nove genes na ordem do CSV.
+    assert sum(g.nature=="ordinal" for g in SEM9.spec.genes)==7 and sum(g.nature=="nominal" for g in SEM9.spec.genes)==2  # Tipos.
+    context,evidence = _prepare(chain_sem9,SEM9)  # Projeta somente treino.
+    expected = tuple(tuple(row[name] for name in SEM9_FIELDS) for row in view.records)  # Oráculo por nome.
+    assert context.reference.generator_rows()==context.reference_z==expected  # Sem escala contínua.
+    assert evidence.localizers==tuple((row["source_record_number"],row["annotation_index"]) for row in view.records)  # Vínculo separado.
+    for source in {r["source_record_number"] for r in view.records}:  # Confere cada origem.
+        group = [r for r in view.records if r["source_record_number"]==source]  # Anotações do mesmo registro.
+        assert sorted(r["annotation_index"] for r in group)==[0,1,2,3]  # Sem consenso ou perda.
+        assert len({r["Nodule Malignancy"] for r in group})==4  # Valores diferentes preservados.
+    assert not evidence.semantic_alignment_confirmed and not evidence.real_data_authorized  # Pareamento posicional não confirma semântica.
+
+
+def test_sem9_embedding():  # Oráculos de distância e validade.
+    low = (1,)*9  # Perfil artificial válido.
+    high = (5,4,6,5,5,5,5,5,5)  # Extremos válidos.
+    assert SEM9.dimension==17 and len(SEM9.embed(low))==17  # Sete ordinais e dez indicadores.
+    assert dist(SEM9.embed(low),SEM9.embed(high))==pytest.approx(1)  # Peso máximo igual por gene.
+    assert dist(SEM9.embed(low),SEM9.embed(low[:-1]+(2,)))==pytest.approx(1/12)  # Passo ordinal.
+    for category in (2,3,4):  # Não há ordem nominal.
+        assert dist(SEM9.embed(low),SEM9.embed((1,category)+low[2:]))==pytest.approx(1/3)  # Mesma diferença por categoria.
+    for row in (low[:-1],(1,5)+low[2:],low[:-1]+(6,),low[:-1]+(True,),low[:-1]+(1.,)):  # Formas e valores inválidos.
+        assert not SEM9.contains(row)  # Sem coerção.
+
+
+def test_sem9_invalid_reference(chain_sem9,tmp_path):  # Código desconhecido não vira categoria gerativa.
+    pid = chain_sem9[2].records[0]["Patient ID"]  # Identificador inventado.
+    changed = _chain(tmp_path,name="sem9_invalid",unknown=pid,semantic9=True)  # Introduz somente código inválido artificial.
+    ref,evidence = adapter.prepare_reference(*changed[2:],"R-SEM9")  # Inspeção sem apagar linhas.
+    assert len(ref.inspection_rows)==128 and evidence.projected_domain_exceptions  # Preserva ocorrência.
+    assert not ref.ready_for_artificial_use  # Bloqueia emissão.
+    _reject("TYP-E002",lambda:_prepare(changed,SEM9))  # Falha explícita.
+
+
+def test_sem9_engine_smoke(chain_sem9):  # Teste mínimo de compatibilidade do motor, não piloto.
+    ctx,_ = _prepare(chain_sem9,SEM9)  # Contexto artificial.
+    config = typed.TypedConfig(4,2,17,5,.9,1/9,0.)  # Pequeno orçamento fixo.
+    first = typed.evolve_typed(ctx,config)  # Executa duas gerações.
+    second = typed.evolve_typed(ctx,config)  # Replay.
+    assert first.proposals==second.proposals and first.generations==second.generations  # Determinismo no mesmo ambiente.
+    assert len(first.proposals)==12 and first.evaluated==12 and first.rejected==0  # Propostas válidas.
+    assert len(first.final)==4 and len(first.generations)==3  # População completa.
+    assert all(SEM9.contains(q.genes) and len(q.mask)==9 for q in first.proposals)  # Nove genes.
+    assert all(len(q.donors)==9 for q in first.proposals if q.generation)  # Genealogia discreta.
+
+
+def test_sem9_quality_shape(chain_sem9):  # Evita omissão de genes na avaliação tipada existente.
+    from lung_nodule_ga import typed_evaluation as evaluation  # Reutiliza avaliação externa.
+    ctx,_ = _prepare(chain_sem9,SEM9)  # Contexto artificial.
+    rows = ctx.reference.generator_rows()  # Referência completa fictícia.
+    result = evaluation.describe_typed(ctx,rows,budget=BUDGET)["train"]  # Identidade como oráculo.
+    assert len(result["ordinal_w1"])==7 and len(result["nominal_tv"])==2  # Todos os genes.
+    assert len(result["spearman"])==21 and len(result["discrete_contingency_tv"])==36  # Todos os pares relevantes.
+    assert result["ordinal_w1_mean"]==result["nominal_tv_mean"]==result["discrete_contingency_tv_mean"]==0  # Identidade.
