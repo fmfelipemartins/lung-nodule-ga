@@ -9,8 +9,12 @@ from pathlib import Path  # Arquivos locais.
 from .semantic_pilot import METHODS, VERSION  # Contrato, sem execução experimental.
 
 
-def validate_report(report: dict) -> None:  # Confere identidade e completude mínimas.
-    if report.get("protocol") != VERSION or report.get("representation") != "R-SEM9" or report.get("source",{}).get("kind") != "artificial" or report.get("holdout_used") is not False:  # Escopo.
+def validate_report(report: dict) -> None:  # Entrada pública artificial permanece restrita.
+    _validate_structure(report,"artificial")  # Não admite relatórios reais na CI.
+
+
+def _validate_structure(report: dict,kind: str) -> None:  # Validação estrutural compartilhada, sem leitura de arquivos.
+    if report.get("protocol") != VERSION or report.get("representation") != "R-SEM9" or report.get("source",{}).get("kind") != kind or report.get("holdout_used") is not False:  # Escopo.
         raise ValueError("SEM-N001")  # Não aceita outra origem declarada.
     seeds = report["plan"]["seeds"]  # Sementes.
     population = report["plan"]["population"]  # Tamanho esperado.
