@@ -8,7 +8,7 @@ Este guia descreve como configurar e verificar a infraestrutura de `lung-nodule-
 
 ## 2. Pré-requisitos e arquivos de referência
 
-Use Git, uv **0.13.13** e CPython **3.11.18** gerenciado pelo uv. Execute os comandos na raiz de uma cópia autorizada e use um diretório próprio para cada ambiente. Os arquivos declarativos são [.python-version](../.python-version), [pyproject.toml](../pyproject.toml) e [uv.lock](../uv.lock). O projeto usa layout plano e `package = false`. A versão de desenvolvimento é `0.1.0.dev0`. pandas é dependência direta, NumPy é transitiva e pytest pertence ao grupo `dev`.
+Use Git, uv **0.13.13** e CPython **3.11.18** gerenciado pelo uv. Execute os comandos na raiz de uma cópia autorizada e use um diretório próprio para cada ambiente. Os arquivos declarativos são [.python-version](../.python-version), [pyproject.toml](../pyproject.toml) e [uv.lock](../uv.lock). O projeto usa layout plano e `package = false`. A versão histórica de desenvolvimento era `0.1.0.dev0`; a versão declarativa do marco de distribuição é `0.2.0`. pandas é dependência direta, NumPy é transitiva e pytest pertence ao grupo `dev`.
 
 ## 3. Obtenção do código e identidade
 

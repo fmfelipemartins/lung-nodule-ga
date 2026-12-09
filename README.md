@@ -2,7 +2,7 @@
 
 Projeto de pesquisa de mestrado em Ciência da Computação — PPGCC/IFCE. Autor: Felipe Martins. Orientador: Prof. Dr. Saulo Anderson Freitas de Oliveira.
 
-## Versão demonstrativa 0.1 — candidata
+## Versão 0.2.0 — protótipo científico demonstrativo
 
 O projeto investiga geração tabular sintética por computação evolutiva, na perspectiva de Natural Generative AI (NatGenAI), com metadados de nódulos pulmonares derivados do LIDC-IDRI. Cada anotação constitui uma amostra; os vínculos por paciente e nódulo são preservados. Anotações relacionadas não são observações estatisticamente independentes. Suspeita radiológica de malignidade não é diagnóstico clínico. A expansão posicional é uma hipótese operacional; alinhamento semântico e unidades geométricas permanecem não confirmados.
 
@@ -16,7 +16,7 @@ O recorte R-GEO utiliza diâmetro, área de superfície e volume. O NSGA-II inve
 | M04 | Gaussiana multivariada |
 | M05 | Mistura de gaussianas diagonal |
 
-O piloto experimental real e sua auditoria foram encerrados no escopo exploratório. A validação tecnológica final também foi encerrada. A consolidação demonstrativa está em andamento; não há release nem validação clínica. A versão declarativa permanece `0.1.0.dev0` até deliberação específica. O acervo e os resultados detalhados reais permanecem sob custódia privada; a reserva final (holdout) não participou do piloto.
+O piloto experimental real e sua auditoria foram encerrados no escopo exploratório. A validação tecnológica final também foi encerrada. A implementação demonstrativa foi integrada pelo [PR #37](https://github.com/fmfelipemartins/lung-nodule-ga/pull/37), com conteúdo idêntico ao candidato aprovado na [CI 48221473249](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48221473249): 1.494 testes artificiais por plataforma. A versão 0.2.0 identifica este marco de distribuição, sem alterar a baseline científica demonstrativa 0.1. Não constitui validação clínica nem conclusão acadêmica. O acervo e os resultados detalhados reais permanecem sob custódia privada; a reserva final (holdout) não participou do piloto.
 
 ## Fluxo demonstrativo
 
