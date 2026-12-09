@@ -1,6 +1,9 @@
 name: Infrastructure CI
 
 on:
+  push:
+    branches:
+      - codex/v0.1-validation
   pull_request:
     branches:
       - main
@@ -34,12 +37,12 @@ jobs:
       - name: Checkout candidate commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
       - name: Verify candidate commit
         env:
-          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
@@ -57,7 +60,7 @@ jobs:
 
       - name: Synchronize locked dependencies
         run: >
-          uv sync --locked --group dev
+          uv sync --locked --group dev --group notebook
           --python 3.11.18
           --managed-python
           --no-python-downloads
@@ -68,9 +71,12 @@ jobs:
           uv --version
           uv lock --check --offline
           uv pip check --offline
-          uv sync --locked --check --offline --group dev
+          uv sync --locked --check --offline --group dev --group notebook
 
       - name: Run infrastructure tests
+        env:
+          LUNG_NODULE_GA_ARCHIVE_ROOT: ${{ runner.temp }}
+          LUNG_NODULE_GA_ARCHIVE_NAME: pilot-artificial-ci-v01
         run: >
           uv run --no-sync --no-python-downloads
           python -B -m pytest tests/

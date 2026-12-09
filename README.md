@@ -1,46 +1,80 @@
-# lung-nodule-ga
+# Lung Nodule GA
 
-Projeto de mestrado em Ciência da Computação no PPGCC/IFCE sobre geração de dados tabulares sintéticos para pesquisa com metadados de nódulos pulmonares do LIDC-IDRI.
+Projeto de pesquisa de mestrado em Ciência da Computação — PPGCC/IFCE. Autor: Felipe Martins. Orientador: Prof. Dr. Saulo Anderson Freitas de Oliveira.
 
-## Escopo e estado
+## Versão demonstrativa 0.1 — candidata
 
-O objeto de estudo definido é o Lung Nodule Image Metadata. A orientação registrada adota uma anotação por amostra, preservando os vínculos por paciente e nódulo. A avaliação de um método evolutivo multiobjetivo para gerar dados sintéticos é uma proposta científica em validação. Genesis (16/16) e ACL (24/24) encerradas. B1 — Ambiente foi encerrada por aceite expresso do pesquisador após G-B1-09D, com [LNG-EVT0014](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A17:L17), [ENT-B1-08](https://drive.google.com/file/d/1BcjPK81cuS4pPkLYKeOGOiYim0Ce4AqZ/view) custodiado e auditoria final aceita. O parecer anterior é condicional por sua data de emissão; o aceite posterior completou a condição. G-RD-01 confirmou a presença do parecer e o inventário de 47 arquivos privados, sem recálculo independente do hash. B2 — Proveniência e B3 — Ingestão foram formalmente encerradas por aceite expresso em 06/12/2026 ([LNG-EVT0042](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A45:L45) e [LNG-EVT0046](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A49:L49)), no escopo tecnológico/documental e com ressalvas. B2.1/B2.2 foram aceitas com lacunas; B2.4–B2.6 foram aceitas e integradas preliminarmente pelo [PR #9](https://github.com/fmfelipemartins/lung-nodule-ga/pull/9); B2.3A–C foram executadas e aceitas; B2.7 aceita com ressalvas. B3.1–B3.5 foram aceitas no escopo artificial e integradas pelo [PR #11](https://github.com/fmfelipemartins/lung-nodule-ga/pull/11); B3.6 aceita por reaproveitamento da única ingestão protegida de B2.3B (CB3-19); B3.7/CB3-20 aceita. A intervenção G-PD-01–03 suprimiu PD-OC01 da versão corrente do contexto científico pelo [PR #10](https://github.com/fmfelipemartins/lung-nodule-ga/pull/10); a referência permanece alcançável no histórico, sem reescrita. DC006–DC015 conservam o estado de propostas; P001–P010 permanecem pendentes. B4–B8 foram implementadas e integradas preliminarmente, com validação exclusivamente artificial; B4–B8 permanecem formalmente abertas. F1–F7 não iniciadas. Houve autenticação e ingestão real protegidas em B2.3; não houve expansão, curadoria, execução científica ou release. Fundação de Dados: 8/8 blocos com implementação tecnológica integrada, 3/8 formalmente encerrados (37,5%); 47/57 subatividades aceitas nos respectivos escopos (82,46%): B1 8/8, B2 e B3 7/7 cada, B4–B8 5/7 cada. Esses denominadores não medem progresso científico. F1–F7: 0/7. v0.1.0 permanece proposta. [Contexto científico](docs/governanca/CONTEXTO_CIENTIFICO_DO_PROJETO.md) · [Decisões científicas](docs/governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md) · [Matriz oficial](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit)
+O projeto investiga geração tabular sintética por computação evolutiva, na perspectiva de Natural Generative AI (NatGenAI), com metadados de nódulos pulmonares derivados do LIDC-IDRI. Cada anotação constitui uma amostra; os vínculos por paciente e nódulo são preservados. Anotações relacionadas não são observações estatisticamente independentes. Suspeita radiológica de malignidade não é diagnóstico clínico. A expansão posicional é uma hipótese operacional; alinhamento semântico e unidades geométricas permanecem não confirmados.
 
-Contratos preliminares: [proveniência](docs/dados/PROVENIENCIA_DO_DATASET.md), [schema](docs/dados/schema.json), [dicionário](docs/dados/DICIONARIO_DE_DADOS.md), [ingestão](docs/dados/CONTRATO_DE_INGESTAO.md), [expansão](docs/dados/CONTRATO_DE_EXPANSAO.md), [curadoria](docs/dados/CONTRATO_DE_CURADORIA.md), [EDA e representação](docs/dados/CONTRATO_EDA_REPRESENTACAO.md), [segregação](docs/dados/CONTRATO_DE_SEGREGACAO.md), [consolidação](docs/dados/CONTRATO_DE_CONSOLIDACAO.md). Implementação preliminar em `lung_nodule_ga/`: proveniência, ingestão, expansão, curadoria, EDA e split/recibos de partição. Não existe motor evolutivo implementado.
+O recorte R-GEO utiliza diâmetro, área de superfície e volume. O NSGA-II investiga o compromisso entre suporte empírico e novidade geométrica; a avaliação pós-geração examina fidelidade, cobertura, diversidade, plausibilidade e discriminação.
 
-Fotografia histórica de G-RA-02B (anterior a G-RA-03–07 e aos encerramentos B2/B3): G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/25 objetos no [acervo privado B4–B8](https://drive.google.com/drive/folders/1ITUA9FyQmSEXRfRP8yAiZ4y6jhxxRUsO), 882.273 bytes, hashes e tamanhos integralmente conferidos após recuperação independente do Drive; inventário SHA-256 `ecc105145b10ae05a5f42a68326b669514f40db5b76904d75ccaf79df9d8d541`. Permissões privadas verificadas; triagem por seis padrões sem sinalizações, sem certificação de ausência de informações sensíveis. Restavam 43 pendências (7 administrativas, 16 tecnológicas, 10 científicas P001–P010 e 10 propostas DC006–DC015). Naquela fotografia, a matriz, o clone local e as referências ChatGPT ainda exigiam reconciliação; PA01–PA07 permaneciam abertas nessa fotografia. Nenhuma autorização de uso do CSV real, mudança científica, merge ou release decorreu daquela atualização documental.
+| Método | Gerador |
+|---|---|
+| M01 | NSGA-II |
+| M02 | Reamostragem empírica conjunta |
+| M03 | Marginais independentes |
+| M04 | Gaussiana multivariada |
+| M05 | Mistura de gaussianas diagonal |
 
-Estado vigente: G-RA-01–07 encerrada, PA01–PA12 resolvidas; restam 30 pendências (10 tecnológicas B4.6–B8.7, 10 científicas P001–P010 e 10 propostas DC006–DC015). Consulte o [registro da Fundação](docs/governanca/REGISTRO_DE_IMPLEMENTACAO_DA_FUNDACAO.md).
+O piloto experimental real e sua auditoria foram encerrados no escopo exploratório. A validação tecnológica final também foi encerrada. A consolidação demonstrativa está em andamento; não há release nem validação clínica. A versão declarativa permanece `0.1.0.dev0` até deliberação específica. O acervo e os resultados detalhados reais permanecem sob custódia privada; a reserva final (holdout) não participou do piloto.
 
-## Ambiente e estrutura
+## Fluxo demonstrativo
 
-- **Ferramentas** · CPython 3.11.18, uv 0.13.13 e Git.
-- **Dependência direta** · pandas. **Transitiva** · NumPy, via pandas. **Desenvolvimento** · pytest, no grupo `dev`. O `uv.lock` registra as versões resolvidas por plataforma.
-- **Versionáveis** · `lung_nodule_ga/` contém o namespace da aplicação na raiz. `tests/` contém os testes de infraestrutura e da fundação B2–B8, `docs/` reúne a documentação e `.github/workflows/` contém o workflow. A configuração usa `package = false`.
-- **Locais e ignorados** · `.venv/` e `data/raw/`, `data/interim/` e `data/processed/`. As pastas de artefatos e resultados também são protegidas conforme a política de dados.
+```text
+Ingestão → expansão por anotação → curadoria → segregação por paciente
+  Treino → referência R → escala robusta → NSGA-II e quatro baselines
+  Validação → avaliação de qualidade e discriminação pós-geração
+  Holdout → isolado
+```
 
-## Início rápido
+A avaliação discriminativa não realimenta o fitness. O recorte usa a estratégia A+C, curadoria preserve-only, peso uniforme por anotação, segregação agrupada 70:15:15 por paciente, cinco sementes principais, população de 64 indivíduos e 20 gerações do NSGA-II. A configuração científica é preservada como referência exploratória. O parecer registra novidade geométrica, mas evidência desfavorável à indistinguibilidade operacional do NSGA-II; a superioridade evolutiva não foi demonstrada. A hipótese de concentração populacional merece investigação futura, não uma alteração retrospectiva do piloto. Métricas próximas de 0,5 não demonstram indistinguibilidade geral. A demonstração não encerra automaticamente as etapas científicas do roadmap histórico.
 
-Em um checkout Git autorizado que contenha os arquivos da infraestrutura e um índice real preenchido, execute na raiz do projeto. Os comandos pressupõem que o CPython 3.11.18 gerenciado pelo uv já esteja disponível. Confira o SHA e os caminhos rastreados antes dos testes; não sobrescreva uma venv válida.
+## Ambiente e reprodução
+
+- Git, CPython 3.11.18 gerenciado pelo uv e uv 0.13.13.
+- pandas como dependência direta, NumPy transitivo; pytest no grupo `dev`.
+- O grupo `notebook` contém matplotlib, IPython, ipykernel, nbformat e nbclient. As versões resolvidas estão em `uv.lock`.
+- Layout plano, `package = false`.
+
+Em um checkout autorizado, a partir da raiz e com o interpretador gerenciado disponível:
 
 ```text
 uv --version
-uv sync --locked --group dev --python 3.11.18 --managed-python --no-python-downloads --no-build
-uv run --no-sync --no-python-downloads --offline python -B -m pytest tests/ -v -p no:cacheprovider
+uv sync --locked --group dev --group notebook --python 3.11.18 --managed-python --no-python-downloads --no-build
+uv lock --check --offline
+uv pip check --offline
+uv sync --locked --check --offline --group dev --group notebook
 ```
 
-A sincronização acima pode obter dependências quando houver autorização de rede. O guia cobre o procedimento exclusivamente offline, a criação dos ambientes e a verificação do lock. [Guia de reprodução](docs/REPRODUCAO_DO_AMBIENTE.md)
+A sincronização pode obter dependências quando houver autorização de rede. Não sobrescrever ambientes ou acervos existentes. Para executar os testes artificiais, seguir as condições de custódia temporária do [guia de reprodução](docs/REPRODUCAO_DO_AMBIENTE.md#reprodução-do-candidato-demonstrativo) e do [workflow](.github/workflows/ci.yml).
 
-## Testes, dados e CI
+## Notebook demonstrativo artificial
 
-A [baseline tecnológica B8](https://github.com/fmfelipemartins/lung-nodule-ga/tree/93052c13dd66e26f8892dc129e9c68131898ebd1) de 05/12/2026 possui commit `93052c13dd66e26f8892dc129e9c68131898ebd1`, árvore `29b80f0ad789814b7e21587f64a1e1593b61835b`, 47 blobs (699.896 bytes). A suíte nessa fotografia contém 503 casos distintos; a [CI definitiva](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47579962227) aprovou 503/503 em Windows e Ubuntu no candidato `036b8152ddeda3fc98bfe22f83e2ae47553d9cf8`, cuja árvore é idêntica à do merge. Não houve execução adicional no SHA de merge. Distribuição incremental B1–B8: 47 + 54 + 71 + 72 + 79 + 56 + 64 + 60. A política PP01–PP10 rege os testes com registros artificiais. [Política de proteção dos dados](docs/governanca/POLITICA_PROTECAO_DADOS.md).
+[Notebook R-GEO](notebooks/Lung_Nodule_GA_Demo_Artificial.ipynb): 82 células (51 Markdown e 31 de código). A cópia versionável não contém saídas de execução. Selecionar o kernel Python 3.11.18 da `.venv` e abrir na raiz do checkout ou em `notebooks`.
 
-O [workflow de CI](.github/workflows/ci.yml) para PRs destinados a `main` fixa actions por SHA e checksums do uv por plataforma. A [execução 47513785304](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47513785304) aprovou 47/47 em Windows 2025 e 47/47 em Ubuntu 24.04 no [commit candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/8d16ae9c2c92edd4fd1d022dfa39b3e46c9ff634); o [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/9c3f1b9d0d241af2f652af0338b6d881bf5ef8c8) preservou integralmente sua árvore. TD39 verifica caminhos do índice, não conteúdo ou controle de acesso; um índice vazio não constitui validação útil.
+**Limite de reprodução:** o notebook lê um acervo artificial específico, previamente selado, verificando a identidade do manifesto. Não gera o acervo nem reexecuta experimentos. O acervo não acompanha o candidato remoto. A variável `LUNG_NODULE_GA_NOTEBOOK_ARCHIVE` permite informar a localização de uma cópia íntegra do acervo esperado. Sem ele, o notebook exibe diagnóstico de indisponibilidade e não produz as figuras empíricas. A execução visual em checkout novo não integra a evidência da CI abaixo. Consulte o [roteiro de demonstração](docs/metodologia/DEMONSTRACAO_ARTIFICIAL_DO_PROTOTIPO.md).
 
-A reprodução local offline passou nas duas condições descartáveis R01/R02, com 47 testes aprovados em cada uma, usando cache existente. RC01 reportou 47/47 após o PR #6; C.4 reportou 47/47 após o PR #7. A [CI do PR #7](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47521535715) aprovou os mesmos 47 casos em cada plataforma. Até a baseline `23b2fa6`, foram registradas 14 execuções integrais, 658 aprovações acumuladas, 188 em CI; não são casos independentes ou benchmarks. A evidência final de G-B1-09D consta de ENT-B1-08 e dos registros de aceite. A sincronização posterior a B1 foi registrada e aceita em G-RA-05, em 06/12/2026 ([LNG-EVT0032](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A35:L35)): fast-forward para `542bbb57bd322a26573547f6b7b60c0d788b9b70`, 48 caminhos, 503/503 testes em 22,46 s e Git limpo, conforme evidência de terminal fornecida pelo pesquisador; sem acesso direto à máquina. Não inferir sincronização posterior a essa baseline. Essas verificações são tecnológicas, não experimentos científicos.
+## Validação tecnológica
 
-Contagem histórica até B8 (antes da CI de G-RA-03): 40 execuções de suíte por plataforma, das quais 38 integralmente aprovadas e duas com uma falha cada; 6.820 aprovações acumuladas (564 locais e 6.256 remotas), não casos distintos, evoluções independentes, benchmarks ou resultados científicos. À fotografia G-RD-02 (28 execuções, 2.032 aprovações) somam-se 12 execuções, 4.788 aprovações e duas falhas históricas de B4–B8.
+O [candidato 65d2147](https://github.com/fmfelipemartins/lung-nodule-ga/commit/65d2147fcfa2b7742d82558d8052b0c21c3fbf17) foi validado em 09/12/2026 na branch `codex/v0.1-validation`, com [CI 48217433869](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48217433869):
 
-## Governança
+| Plataforma | Testes artificiais | Tempo pytest |
+|---|---:|---:|
+| Ubuntu 24.04 | 1.494/1.494 | 262,43 s |
+| Windows Server 2025 | 1.494/1.494 | 300,63 s |
 
-[Roadmap](docs/governanca/ROADMAP_DO_PROJETO.md) · [Registro de implementação B1](docs/governanca/REGISTRO_DE_IMPLEMENTACAO_B1.md) · [Registro consolidado da Fundação](docs/governanca/REGISTRO_DE_IMPLEMENTACAO_DA_FUNDACAO.md) · [Referências oficiais](docs/governanca/REFERENCIAS_OFICIAIS_DO_PROJETO.md) · [Matriz de transferência do legado](docs/legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md)
+São 1.494 casos distintos e 2.988 aprovações nas duas plataformas, não execuções científicas independentes. Localmente, 1.492 casos passaram na suíte e dois na revalidação dirigida após alinhamento de TEMP, TMP e TMPDIR, sem mudança de código. A evidência refere-se ao SHA candidato e aos runners declarados, não a qualquer ambiente ou ao desempenho científico.
+
+## Estrutura e governança
+
+- `lung_nodule_ga/`: implementação da preparação de dados, motores e piloto.
+- `tests/`: verificações com fixtures artificiais.
+- `notebooks/`: notebooks versionáveis de demonstração artificial.
+- `docs/`: contratos, protocolos, decisões, evidências e legado.
+- `.github/workflows/`: integração contínua.
+
+Dados brutos, processados, sintéticos derivados de dados reais, configurações privadas, notebooks reais e acervos protegidos não integram o escopo versionável nem a CI. A política PP01–PP10 permanece aplicável; exclusão do Git não equivale a anonimização ou controle de acesso.
+
+[Roadmap](docs/governanca/ROADMAP_DO_PROJETO.md) · [Decisões científicas](docs/governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md) · [Contexto científico](docs/governanca/CONTEXTO_CIENTIFICO_DO_PROJETO.md) · [Proveniência](docs/dados/PROVENIENCIA_DO_DATASET.md) · [Referências](docs/governanca/REFERENCIAS_OFICIAIS_DO_PROJETO.md) · [Política de proteção](docs/governanca/POLITICA_PROTECAO_DADOS.md) · [Reprodução](docs/REPRODUCAO_DO_AMBIENTE.md) · [Matriz experimental](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit)
+
+Os registros anteriores do README permanecem no histórico Git.

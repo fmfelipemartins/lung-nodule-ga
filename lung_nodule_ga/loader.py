@@ -181,6 +181,10 @@ def _read_text(path: Path, limits: IngestionLimits) -> str:  # Lê um arquivo ex
             data = stream.read(limits.max_file_bytes + 1)  # Lê no máximo o limite mais um byte de controle.
     except OSError:  # Trata falhas de acesso ao sistema de arquivos.
         raise IngestionError("ING-E001") from None  # Não inclui caminhos ou exceções brutas.
+    return _decode_text(data, limits)
+
+
+def _decode_text(data: bytes, limits: IngestionLimits) -> str:
     if len(data) > limits.max_file_bytes:  # Confere o tamanho efetivamente lido.
         raise IngestionError("ING-E013")  # Não tenta ingerir uma entrada excessiva.
     try:  # Interpreta exclusivamente UTF-8 estrito.
@@ -233,6 +237,10 @@ def load_records(path: Path, schema: dict[str, Any], limits: IngestionLimits | N
     limits = IngestionLimits() if limits is None else limits  # Resolve limites operacionais.
     _validate_contract(schema)  # Valida o contrato antes de acessar a entrada.
     text = _read_text(path, limits)  # Obtém uma cópia em memória sem modificar o bruto.
+    return _parse_records(text, schema, limits)
+
+
+def _parse_records(text: str, schema: dict[str, Any], limits: IngestionLimits) -> IngestionResult:
     records: list[dict[str, Any]] = []  # Acumula registros, sem devolver resultados parciais.
     diagnostics: list[Diagnostic] = []  # Acumula sinalizações estruturadas.
     seen_keys: set[tuple[str, ...]] = set()  # Detecta possíveis duplicidades sem deduplicar.

@@ -338,3 +338,41 @@ Portão real **candidato**: identidade e proveniência adequadas ao recorte; sem
 Registro tecnológico autorizado em G-T3.5-E, após aceite expresso CT3.5-01–14 e merge controlado do PR #35. Não promove as minutas científicas anteriores, não altera contratos aceitos ou encerra T3.5/T3. Fonte: [registro de reconciliação](REGISTRO_RECONCILIACAO_T3_5.md), [LNG-EVT0098](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A101:L101).
 
 T3.1–T3.4 encerradas no escopo artificial conforme registros anteriores; T3.5 integrada e tecnologicamente aceita (14/15), CT3.5-15 pendente. Trilha T3 formal 4/5. Main tecnológica de referência `bfa29c0eebb84f662aeed5f453cd84ca8c5d0a13`, árvore `570fb95033a56c66e432c2813544719a544af0b2`, 101 blobs; CI37 no candidato 997/997 por plataforma, 35 PRs integrados, 37.843 aprovações acumuladas, 83/87 suítes integrais. Indicadores acumulados são atualização aritmética do histórico, não resultados científicos. Fundação 47/57, B4–B8 abertas, F1–F7 científicas Proposta. Próximo portão: concluir custódia/documentação/matriz/VS Code/ChatGPT e auditar CT3.5-15; aceite final separado. T1 e T2 conservam pendências acadêmicas e de Fundação; T4–T6 não autorizadas. Nenhuma ativação de revisão candidata ou congelamento de split.
+
+## Sequência operacional do protótipo demonstrativo (08/12/2026)
+
+A tabela a seguir registra o estado anterior à execução de 06.6. O encerramento do piloto consta na seção seguinte.
+
+O pesquisador autorizou a execução antecipada das atividades independentes de dados reais em 06.7, 06.8, 07 e 08. O enquadramento ético do CSV específico é uma pendência externa restrita ao uso de dados reais. A declaração de procedência e o perfil local de execução estão registrados. [Proveniência](../dados/PROVENIENCIA_DO_DATASET.md#9-declaração-de-procedência-para-o-piloto-066-08122026) · [Adendo operacional](../dados/ADENDO_CONTRATUAL_TRANSICAO_REAL.md#perfil-local-do-protótipo-066-08122026)
+
+| Etapa | Estado no recorte autorizado | Dependência de dados reais |
+|---|---|---|
+| 06.6 — Primeira execução demonstrativa real | Pendente. Procedimento local pronto para retomada. | Esclarecer o enquadramento ético aplicável ao CSV e cumprir a exigência externa, se houver. |
+| 06.7 — Auditoria dos resultados reais | Roteiro de auditoria conferido com o acervo artificial existente. | A auditoria do piloto real depende do recibo e dos resultados de 06.6. |
+| 06.8 — Integridade e parecer final | Integridade artificial conferida. Parecer tecnológico favorável à demonstração artificial. | Integridade e parecer sobre o piloto real permanecem pendentes. |
+| 07 | Síntese demonstrativa e limites de interpretação consolidados a partir das evidências artificiais. | A análise científica que depender do dataset permanece aberta. |
+| 08 | Roteiro de apresentação local preparado com o notebook artificial validado. | A apresentação de resultados reais depende de 06.6 e de sua auditoria. |
+
+O [roteiro da demonstração](../metodologia/DEMONSTRACAO_ARTIFICIAL_DO_PROTOTIPO.md) reúne as evidências reutilizadas, a sequência de exibição e a retomada do piloto real. A deliberação mantém os critérios científicos e seus estados de aceite.
+
+### Encerramento da etapa 06 — piloto experimental real (08/12/2026)
+
+| Etapa | Estado e evidência |
+|---|---|
+| 06.6 — Piloto experimental real | Aceita pelo pesquisador no escopo exploratório. A primeira tentativa e seu recibo `FAILED` foram preservados. A avaliação revisada reutilizou a geração original em acervo distinto com recibo `COMPLETED`. |
+| 06.7 — Auditoria | Concluída. Integridade, completude, vínculo à geração original, protocolo, revisão V1–V4, selo SG01 e contabilidade foram conferidos. |
+| 06.8 — Consolidação e parecer | Concluída. Métricas por método e semente, controles, sensibilidade C-E, resultados favoráveis, desfavoráveis e inconclusivos e limitações estão no relatório privado `AUDITORIA_06_7_06_8.md`. |
+
+A etapa 06 está encerrada no recorte exploratório do piloto. O parecer trata separadamente da completude e das hipóteses científicas. O acervo real, o relatório com valores e o notebook real permanecem em custódia privada. O holdout ficou fora da execução e da auditoria. A orientação acadêmica sobre dispensa permanece registrada conforme declaração do pesquisador. [Procedência](../dados/PROVENIENCIA_DO_DATASET.md#9-declaração-de-procedência-para-o-piloto-066-08122026) · [Revisão dos papéis](REGISTRO_DE_DECISOES_CIENTIFICAS.md#revisão-da-alocação-discriminativa-de-066)
+
+### Encerramento da etapa 07 — validação tecnológica final (09/12/2026)
+
+O candidato `65d2147fcfa2b7742d82558d8052b0c21c3fbf17` foi validado na branch dedicada `codex/v0.1-validation`. A CI conferiu o SHA, sincronizou os grupos `dev` e `notebook` pelo lock e aprovou 1.494 casos artificiais em cada plataforma, Windows Server 2025 e Ubuntu 24.04. A revisão confirmou os 30 caminhos do candidato e a preservação da implementação científica. A cópia candidata do notebook artificial mantém as células e omite as saídas gravadas. O notebook aprovado, o acervo, os dados, o holdout e as configurações privadas ficaram fora da CI. [Execução 48217433869](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48217433869) · [Evidências do ambiente](../REPRODUCAO_DO_AMBIENTE.md#etapa-07--candidato-da-versão-demonstrativa-01)
+
+A etapa 07 está encerrada. A etapa 08 aguarda autorização para consolidar a versão demonstrativa 0.1. A branch `main` permanece na base anterior ao candidato.
+
+### Início da etapa 08 — consolidação da versão demonstrativa 0.1 (09/12/2026)
+
+Após a aceitação do encerramento da etapa 07, o pesquisador autorizou iniciar a consolidação. Progresso demonstrativo: 7 de 8 etapas concluídas (87,5%, contagem de etapas, não estimativa de esforço). O candidato de referência é `65d2147fcfa2b7742d82558d8052b0c21c3fbf17`; a CI anterior aprovou 1.494 casos artificiais por plataforma. Os adendos recentes e o README são conciliados sem alteração da implementação, notebook, testes, dependências ou protocolo. Os registros históricos anteriores não descrevem o estado corrente do protótipo nem são promovidos a aceites acadêmicos definitivos.
+
+A etapa 08 compreende revisão do candidato, consolidação documental, PR e CI artificial, integração somente mediante autorização, atualização da matriz e reconciliação dos ambientes. Mantém-se a versão declarativa `0.1.0.dev0` enquanto não houver deliberação específica de versionamento. Não há autorização implícita de merge, release, divulgação de dados reais ou acesso ao holdout. O fechamento da versão demonstrativa não encerra automaticamente a Fundação científica ou as fases F1–F7.
