@@ -120,3 +120,36 @@ Contagem histórica até B8 (antes da CI de G-RA-03): 40 execuções de suíte p
 | 0.3 | 05/12/2026 | Evidências do PR #7 e C.4, condição de encerramento G-B1-09; procedimentos técnicos preservados. |
 | 0.4 | 05/12/2026 | Baselines históricas e expectativa de 172 casos; evidências B2/B3 e limites de reprodução local. Candidata. |
 | 0.5 | 06/12/2026 | Baseline B8, 503 casos e custódia; sincronização local pendente. Candidata. |
+
+## Etapa 07 — Candidato da versão demonstrativa 0.1
+
+Em 09/12/2026, a validação tecnológica usou CPython 3.11.18, uv 0.13.13, pytest 9.2.0 e os grupos `dev` e `notebook` já definidos no lock. As verificações locais `uv lock --check`, `uv pip check` e `uv sync --locked --check` passaram em modo offline após apontar o cache para um temporário gravável e explicitar a `.venv`. A validação local preservou as instalações.
+
+| Execução | Resultado |
+|---|---|
+| CI Ubuntu 24.04 | 1.494 aprovados em 262,43 s |
+| CI Windows Server 2025 | 1.494 aprovados em 300,63 s |
+| Windows local | 1.492 aprovados e duas recusas de custódia artificial na primeira rodada. Os dois casos passaram na revalidação dirigida. |
+
+Os dois casos locais recusaram um `--basetemp` fora da raiz temporária reconhecida pelo processo (`INT-E007`). A revalidação alinhou `TEMP`, `TMP` e `TMPDIR` ao temporário dedicado. As duas plataformas da CI executaram a suíte integral, inclusive o teste de persistência do acervo artificial, sem falhas ou saltos. A evidência de compatibilidade se refere aos runners e ao candidato validados. [CI 48217433869](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48217433869)
+
+O workflow preservou a matriz e as actions fixadas. O gatilho adicional de push é restrito à branch de validação. A raiz legada de custódia foi expressa como caminho relativo ao checkout no candidato, preservando o checkout operacional e a configuração científica. Nenhum artefato privado foi enviado. [Estado no roadmap](governanca/ROADMAP_DO_PROJETO.md#encerramento-da-etapa-07--validação-tecnológica-final-09122026)
+
+### Reprodução do candidato demonstrativo
+
+Para a versão demonstrativa, use o procedimento atualizado abaixo em checkout Git autorizado, com o Python gerenciado já instalado. As seções anteriores são evidências históricas das respectivas baselines, não expectativas para o candidato atual.
+
+```text
+uv sync --locked --group dev --group notebook --python 3.11.18 --managed-python --no-python-downloads --no-build
+uv lock --check --offline
+uv pip check --offline
+uv sync --locked --check --offline --group dev --group notebook
+```
+
+A sincronização pode obter dependências quando a rede estiver autorizada. O [workflow](../.github/workflows/ci.yml) usa `LUNG_NODULE_GA_ARCHIVE_ROOT` na raiz temporária do runner, nome de acervo artificial exclusivo e o comando abaixo. Em execução local equivalente, escolher temporário dedicado gravável reconhecido pelo processo (alinhar TEMP, TMP e TMPDIR quando necessário), preservar acervos existentes e não indicar dados reais.
+
+```text
+uv run --no-sync --no-python-downloads python -B -m pytest tests/ -v -p no:cacheprovider
+```
+
+Expectativa no candidato validado da etapa 07: 1.494 casos. A execução de testes não reproduz por si as figuras do [notebook artificial](../notebooks/Lung_Nodule_GA_Demo_Artificial.ipynb), que depende do acervo artificial selado descrito no [roteiro](metodologia/DEMONSTRACAO_ARTIFICIAL_DO_PROTOTIPO.md). O acervo específico não acompanha o candidato remoto; sua ausência impede a renderização empírica, sem invalidar a CI de infraestrutura. Não reexecutar o piloto real como parte da reprodução tecnológica.
