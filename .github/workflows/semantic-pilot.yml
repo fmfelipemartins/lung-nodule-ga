@@ -48,10 +48,19 @@ jobs:
           uv run --no-sync --no-python-downloads
           python -B -m lung_nodule_ga.semantic_pilot
           --output "${{ runner.temp }}/sem9-artificial"
+      - name: Execute the R-SEM9 demonstration notebook
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >-
+          uv run --no-sync --no-python-downloads
+          python -B -m lung_nodule_ga.semantic_notebook
+          --report "${{ runner.temp }}/sem9-artificial/report.json"
+          --output "${{ runner.temp }}/sem9-artificial/Lung_Nodule_GA_Demo_SEM9_Artificial_Executed.ipynb"
+          --commit "$CANDIDATE_SHA"
       - name: Upload aggregate artificial results
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: sem9-artificial-${{ github.sha }}-${{ github.run_attempt }}
+          name: sem9-artificial-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/sem9-artificial/
           if-no-files-found: error
           retention-days: 14
