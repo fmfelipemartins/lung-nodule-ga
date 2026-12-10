@@ -5,7 +5,7 @@ from pathlib import Path  # Fonte do notebook.
 
 import nbformat  # Estrutura do notebook.
 import pytest  # Testes.
-from lung_nodule_ga.semantic_notebook import validate_report  # Validador.
+from lung_nodule_ga.semantic_notebook import configuration_rows, validate_report  # Apresentação e validação.
 from lung_nodule_ga.semantic_pilot import METHODS, VERSION  # Contrato.
 
 
@@ -48,3 +48,27 @@ def test_notebook_executes_complete_artificial_report(tmp_path):  # Regressão d
     assert len(code_cells)==13 and all(c.execution_count is not None for c in code_cells)  # Nenhuma célula omitida.
     assert all(o.output_type!="error" for c in code_cells for o in c.outputs)  # Sem erros silenciosos.
     assert sum("image/png" in o.get("data",{}) for c in code_cells for o in c.outputs)==9  # Nove figuras efetivamente incorporadas.
+
+
+@pytest.mark.parametrize("mode,kind", [("reduced", "artificial"), ("full", "artificial"), ("reduced", "real-local-protected"), ("full", "real-local-protected")])  # Combina modalidades e origens sem dados reais.
+def test_configuration_rows_applicability(mode, kind):  # Garante que alvo e tamanho efetivo não sejam confundidos.
+    from dataclasses import asdict  # Configuração declarativa.
+    from lung_nodule_ga.semantic_pilot import SemanticPlan  # Somente parâmetros, sem geração.
+    plan = asdict(SemanticPlan(reference_mode=mode))  # Valores originais.
+    report = {"plan": plan, "source": {"kind": kind}, "reference_size": 1234 if mode == "full" else 516}  # Cardinalidades fictícias.
+    original = deepcopy(report)  # Oráculo de imutabilidade.
+    rows = configuration_rows(report)  # Tabela de consulta.
+    values = {key: value for key, value, _ in rows}  # Todos os valores.
+    labels = {key: label for key, _, label in rows}  # Aplicabilidade.
+    assert [r[0] for r in rows[:2]] == ["reference_mode", "reference_size"]  # Ordem de destaque.
+    assert values == dict(plan, reference_size=report["reference_size"])  # Preserva o plano integral.
+    assert ("full" in labels["reference_target"]) == (mode == "full")  # Alvo não limita R integral.
+    assert ("full" in labels["reference_maximum"]) == (mode == "full")  # Teto não limita R integral.
+    assert ("full" in labels["reference_seed"]) == (mode == "full")  # Semente não seleciona R integral.
+    assert ("Não aplicado" in labels["fixture_seed"]) == (kind == "real-local-protected")  # Origem correta.
+    assert report == original  # Nenhuma alteração de entrada.
+
+
+def test_configuration_rows_legacy_mode():  # Preserva leitura de planos anteriores à modalidade.
+    report = {"plan": {"reference_target": 512}, "reference_size": 516, "source": {"kind": "artificial"}}  # Dados inventados.
+    assert configuration_rows(report)[0] == ("reference_mode", "reduced", "Modalidade histórica implícita")  # Não atribui campo inexistente ao relatório.
