@@ -8,9 +8,10 @@ from lung_nodule_ga import semantic_local_notebook as local_nb, semantic_noteboo
 from lung_nodule_ga.semantic_pilot import SemanticPlan, run_artificial  # Apenas fixture inventada.
 
 
-def test_local_notebook_template():  # Adaptação sem dados e sem saídas.
+@pytest.mark.parametrize("mode",("reduced","full"))  # As duas modalidades mantêm o demonstrativo.
+def test_local_notebook_template(mode):  # Adaptação sem dados e sem saídas.
     source = local_nb.local.ROOT/"notebooks"/"Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb"  # Template.
-    notebook = local_nb._real_template(nbformat.read(source,as_version=4))  # Converte.
+    notebook = local_nb._real_template(nbformat.read(source,as_version=4),mode)  # Converte.
     nbformat.validate(notebook)  # Estrutura válida.
     assert len(notebook.cells)==31 and sum(c.cell_type=="code" for c in notebook.cells)==13  # Mesma estrutura.
     assert all(not c.outputs and c.execution_count is None for c in notebook.cells if c.cell_type=="code")  # Nada publicado.
@@ -18,6 +19,9 @@ def test_local_notebook_template():  # Adaptação sem dados e sem saídas.
         if c.cell_type=="code":  # Python.
             compile(c.source,"<real-template>","exec")  # Não abre dados.
     assert "read_completed" in notebook.cells[4].source and "piloto exploratório com metadados reais" in notebook.cells[0].source  # Rótulo explícito.
+    assert sum(c.source.count("plt.show()") for c in notebook.cells if c.cell_type=="code")==9  # Mesmas figuras.
+    assert any("utiliza integralmente a partição" in c.source for c in notebook.cells)==(mode=="full")  # Texto da modalidade.
+    assert any("Distâncias de qualidade (custo lógico)" in c.source for c in notebook.cells)==(mode=="full")  # Rótulo correto.
 
 
 def test_local_notebook_ci_guard(monkeypatch,tmp_path):  # Antes de qualquer leitura.

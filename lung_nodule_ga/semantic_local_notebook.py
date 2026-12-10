@@ -60,7 +60,8 @@ def read_completed(directory: Path,expected_sha256: str):  # Fronteira de leitur
     return report,preflight,digest  # Sem CSV nem holdout.
 
 
-def _real_template(notebook):  # Reutiliza a fonte artificial sem publicar resultados reais.
+def _real_template(notebook,reference_mode="reduced"):  # Reutiliza a fonte artificial sem publicar resultados reais.
+    _require(reference_mode in ("reduced","full"))  # Modalidade explícita.
     changes = {  # Texto específico da origem, não resultados.
         "piloto exclusivamente artificial. Este notebook consulta um relatório já produzido pelo executor, sem executar novamente o gerador. Nenhuma observação clínica é utilizada.":"piloto exploratório com metadados reais, em custódia local. Este notebook lê exclusivamente o relatório concluído, sem regenerar populações. Saídas protegidas; não publicar sem revisão e autorização.",
         "a origem artificial permite verificar a expansão sem comprovar o pareamento semântico do CSV real.":"a expansão posicional não comprova o pareamento semântico entre listas do CSV real.",
@@ -83,6 +84,16 @@ def _real_template(notebook):  # Reutiliza a fonte artificial sem publicar resul
         for cell in notebook.cells:  # Somente fonte.
             cell.source = cell.source.replace(old,new)  # Não usa resultados externos.
     _require(all(not c.outputs and c.execution_count is None for c in notebook.cells if c.cell_type=="code"))  # Fonte sem saídas.
+    if reference_mode=="full":  # Somente ajustes textuais e rótulo do custo.
+        labels = {  # Preserva células, figuras e tabelas.
+            "O relatório conserva as cardinalidades efetivas da referência R e da validação.":"A referência R utiliza integralmente a partição de treinamento. O relatório conserva as cardinalidades efetivas da referência R e da validação.",  # Escopo de R.
+            '"Distâncias de qualidade":':'"Distâncias de qualidade (custo lógico)":',  # Não confunde custo lógico com execução.
+            "Os custos exibidos são contagens registradas nesta execução real; não constituem benchmark de tempo entre plataformas.":"Os custos de qualidade exibidos são contagens lógicas; o termo interno constante de R é calculado uma única vez e contabilizado separadamente no relatório. As contagens não constituem benchmark de tempo entre plataformas.",  # Explicita reutilização.
+        }  # Não acrescenta comparação A × B.
+        for old,new in labels.items():  # Substituições precisas.
+            _require(sum(c.source.count(old) for c in notebook.cells)==1)  # Detecta deriva do template.
+            for cell in notebook.cells:  # Mesma estrutura.
+                cell.source = cell.source.replace(old,new)  # Atualiza somente texto ou rótulo.
     return notebook  # Mesmas seis partes e nove figuras.
 
 
@@ -93,13 +104,7 @@ def render(directory: Path,expected_sha256: str) -> dict:  # Não executa evolu�
     import nbformat  # Dependência instalada.
     from nbclient import NotebookClient  # Kernel local.
     source = local.ROOT/"notebooks"/"Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb"  # Fonte sem resultados.
-    notebook = _real_template(nbformat.read(source,as_version=4))  # Adaptação local.
-    if report["plan"].get("reference_mode","reduced")=="full":  # Só explicita a referência na mesma célula.
-        phrase = "O relatório conserva as cardinalidades efetivas da referência R e da validação."  # Texto já existente.
-        _require(sum(c.source.count(phrase) for c in notebook.cells)==1)  # Sem mudança estrutural.
-        for cell in notebook.cells:  # Mantém todas as células.
-            cell.source = cell.source.replace(phrase,"A referência R utiliza integralmente a partição de treinamento. "+phrase)  # Modalidade efetiva.
-    nbformat.validate(notebook)  # Estrutura.
+    notebook = _real_template(nbformat.read(source,as_version=4),report["plan"].get("reference_mode","reduced"))  # Adaptação local.    nbformat.validate(notebook)  # Estrutura.
     env = dict(os.environ,LUNG_NODULE_GA_SEM9_LOCAL_RUN=str(directory),LUNG_NODULE_GA_SEM9_REPORT_SHA256=digest,MPLBACKEND="Agg")  # Pin obrigatório no kernel.
     executed = NotebookClient(notebook,timeout=120,kernel_name="python3",allow_errors=False,resources={"metadata":{"path":str(local.ROOT)}}).execute(env=env)  # Somente leitura.
     code_cells = [c for c in executed.cells if c.cell_type=="code"]  # Todas as células.

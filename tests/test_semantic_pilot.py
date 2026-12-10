@@ -51,7 +51,7 @@ def test_semantic_pilot_rejects_bad_plan():  # Sem parâmetros arbitrários.
 
 
 def test_semantic_full_above_reduced_limit():  # Fixture acima de 607, sem dados reais.
-    plan = replace(PLAN,reference_mode="full",generations=0,mixture_iterations=2)  # Agenda pequena.
+    plan = replace(PLAN,reference_mode="full",mixture_iterations=2)  # Agenda pequena com evolução efetiva.
     reduced = pilot.run_artificial(plan=replace(plan,reference_mode="reduced"),patients=240)  # Controle histórico.
     full = pilot.run_artificial(plan=plan,patients=240)  # 672 anotações de treino.
     assert full["reference_size"]==672 and full["reference_patients"]==168  # Todos os grupos.
