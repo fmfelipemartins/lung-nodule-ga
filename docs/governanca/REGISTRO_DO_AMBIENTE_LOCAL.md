@@ -228,3 +228,7 @@ G-RA-02B foi aceito pelo pesquisador em 06/12/2026. PA08–PA12 encerradas: 25/2
 | 0.3 | 05/12/2026 | Evidência C.4 e condições de encerramento; não presume novo checkout. |
 | 0.4 | 05/12/2026 | Última evidência local de B1 e baseline remota de B3; sincronização posterior não verificada. Candidata. |
 | 0.5 | 06/12/2026 | Baseline remota B8 e custódia local assistida; estado do clone não revalidado. Candidata. |
+
+## 14. Referência de sincronização v0.3.0 (10/12/2026)
+
+A [release v0.3.0](https://github.com/fmfelipemartins/lung-nodule-ga/releases/tag/v0.3.0) aponta para `7d234c1fb24d8720d2e4001e255ff781b92b73ed` (árvore `4d19a143d85f4b23237b86f27b07f00b589a78ed`), idêntica à do candidato `be6fef1aa0106811655f14ac5027e1e09268adb3` aprovado na CI final. Python 3.11.18, uv 0.13.13, 54 entradas do lock, grupos dev/notebook e 1.538 casos artificiais por plataforma. Ver [guia de reprodução](../REPRODUCAO_DO_AMBIENTE.md#baseline-publicada-v030--103-e-104-10122026). A fotografia local reportada para o piloto integral permanece vinculada ao commit original; não foi inspecionado o estado atual do checkout, venv ou notebook. Na 10.5.2, conferir status e SHA, sincronizar de forma não destrutiva com a tag publicada, conferir lock e dependências, manter CSV e acervo privado intactos e confirmar visualmente o notebook real já existente, sem reexecutá-lo. A publicação não implica sincronização local nem autoriza alterar a proveniência original.

@@ -2,9 +2,9 @@
 
 Projeto de pesquisa de mestrado em Ciência da Computação — PPGCC/IFCE. Autor: Felipe Martins. Orientador: Prof. Dr. Saulo Anderson Freitas de Oliveira.
 
-## Versão 0.3.0 — candidato R-SEM9
+## Versão 0.3.0 — R-SEM9
 
-**Estado:** preparação da release no [PR #40](https://github.com/fmfelipemartins/lung-nodule-ga/pull/40). A versão declarada é 0.3.0; merge, tag e publicação ainda não realizados. A release v0.2.0 permanece histórica e intacta.
+**Estado:** [release v0.3.0](https://github.com/fmfelipemartins/lung-nodule-ga/releases/tag/v0.3.0) publicada em 10/12/2026 (Latest). O [PR #40](https://github.com/fmfelipemartins/lung-nodule-ga/pull/40) foi integrado em `7d234c1fb24d8720d2e4001e255ff781b92b73ed`; a tag aponta para esse commit, cuja árvore é idêntica à do candidato aprovado `be6fef1aa0106811655f14ac5027e1e09268adb3`. A release v0.2.0 permanece histórica e intacta. A documentação corrente em main pode receber adendos posteriores; para reproduzir a distribuição congelada, usar a tag v0.3.0.
 
 O projeto investiga a geração tabular sintética por computação evolutiva (NatGenAI), com metadados derivados do LIDC-IDRI. O recorte exploratório R-SEM9 usa sete ordinais (incluindo a suspeita radiológica de malignidade) e dois nominais, em embedding fixo de 17 dimensões, sem identificadores ou atributos geométricos. Cada anotação é uma amostra, com vínculo por paciente/nódulo e hipótese de pareamento posicional A+C; observações relacionadas não são independentes. Malignidade radiológica não é diagnóstico clínico.
 
@@ -32,11 +32,11 @@ O [template artificial](notebooks/Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb) tem
 
 ### Evidência tecnológica e governança
 
-O candidato anterior `3fe81b69b1742842a575e79c1d5b3491ec8d07ba` foi aprovado na [Infrastructure CI 48463286846](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48463286846) (1.538 casos artificiais em cada plataforma) e no [piloto artificial 48463286859](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48463286859). A Etapa 09B foi encerrada; o [registro operacional](docs/governanca/REGISTRO_CONSOLIDACAO_SEM9_09B.md) e o [protocolo](docs/metodologia/PROTOCOLO_SEM9_09B.md) preservam evidências e limites. A nova preparação de versão requer revalidação no SHA final; não representa nova execução científica.
+O candidato final `be6fef1aa0106811655f14ac5027e1e09268adb3` foi aprovado na [Infrastructure CI 48466704980](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48466704980) (1.538 casos artificiais por plataforma) e no [piloto artificial 48466704990](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48466704990), com igualdade das 70 medianas artificiais em relação à execução anterior. O conteúdo integrado é idêntico ao validado. A Etapa 09B foi encerrada; o [registro operacional](docs/governanca/REGISTRO_CONSOLIDACAO_SEM9_09B.md) e o [protocolo](docs/metodologia/PROTOCOLO_SEM9_09B.md) preservam evidências e limites. A reconciliação dos ambientes (10.5) está em andamento, sem nova execução científica.
 
-A visibilidade pública do repositório é deliberada pelo pesquisador. Ela não amplia as autorizações de distribuição de artefatos reais. Dados brutos, derivados, relatórios, notebook real R-SEM9 e comparação A/B permanecem em custódia local. A exceção histórica da edição agregada R-GEO foi restrita ao acesso privado; sua distribuição pública na release precisa de revisão e autorização específica, conforme PP07/PP10. Não presumir permissão de redistribuição, conformidade ética ou anonimização. A publicação da nova release permanece condicionada à resolução desse item e à autorização de integração.
+A visibilidade pública do repositório é deliberada pelo pesquisador. Ela não amplia as autorizações de distribuição de artefatos reais. Dados brutos, derivados, relatórios, notebook real R-SEM9 e comparação A/B permanecem em custódia local. A autorização inicialmente privada da edição agregada histórica R-GEO foi ratificada pelo pesquisador para distribuição pública em 10/12/2026, exclusivamente para a edição existente, observadas as condições aplicáveis (PP07/PP10). Não presumir autorização para outros artefatos, conformidade ética ou anonimização.
 
-[Notas preparatórias da v0.3.0](docs/RELEASE_NOTES_V030.md) · [Política de proteção](docs/governanca/POLITICA_PROTECAO_DADOS.md)
+[Notas e evidências da v0.3.0](docs/RELEASE_NOTES_V030.md) · [Política de proteção](docs/governanca/POLITICA_PROTECAO_DADOS.md)
 
 ## Histórico — versão 0.2.0 (R-GEO)
 
@@ -85,9 +85,9 @@ uv sync --locked --check --offline --group dev --group notebook
 
 A sincronização pode obter dependências quando houver autorização de rede. Não sobrescrever ambientes ou acervos existentes. Para executar os testes artificiais, seguir as condições de custódia temporária do [guia de reprodução](docs/REPRODUCAO_DO_AMBIENTE.md#reprodução-do-candidato-demonstrativo) e do [workflow](.github/workflows/ci.yml).
 
-### Edição agregada histórica — distribuição sob revisão
+### Edição agregada histórica — autorização específica
 
-A edição histórica agregada do piloto R-GEO é uma edição de consulta, com sete gráficos incorporados e tabelas de métricas agregadas já calculadas. Seis figuras preservam os pixels originais; a sétima reorganiza medianas existentes. Não é um executor do piloto nem requer acesso ao acervo privado. A autorização expressa do pesquisador de 09/12/2026 limita-se a esta edição de agregados no repositório privado e não substitui condições de uso ou exigências institucionais aplicáveis. Não há dados por observação, gráficos de dispersão de registros individuais, carregador privado ou configuração de custódia. O notebook real original, os acervos e os dados derivados permanecem protegidos. Não executar esta edição na CI. A release v0.2.0 continua congelada; os resultados são exploratórios, sem validação clínica ou superioridade geral demonstrada.
+A [edição histórica agregada do piloto R-GEO](https://github.com/fmfelipemartins/lung-nodule-ga/blob/v0.3.0/notebooks/Lung_Nodule_GA_Demo_Real_Agregados.ipynb) é uma edição de consulta, com sete gráficos incorporados e tabelas de métricas agregadas já calculadas. Seis figuras preservam os pixels originais; a sétima reorganiza medianas existentes. Não é um executor do piloto nem requer acesso ao acervo privado. A autorização de 09/12/2026, inicialmente restrita ao repositório privado, foi ratificada para distribuição pública desta edição existente em 10/12/2026. Não substitui condições de uso ou exigências institucionais aplicáveis. Não há dados por observação, gráficos de dispersão de registros individuais, carregador privado ou configuração de custódia. O notebook real original, os acervos e os dados derivados permanecem protegidos. Não executar esta edição na CI. A release v0.2.0 continua congelada; os resultados são exploratórios, sem validação clínica ou superioridade geral demonstrada.
 
 ### Notebook demonstrativo artificial R-GEO
 
@@ -110,7 +110,7 @@ São 1.494 casos distintos e 2.988 aprovações nas duas plataformas, não execu
 
 - `lung_nodule_ga/`: implementação da preparação de dados, motores e piloto.
 - `tests/`: verificações com fixtures artificiais.
-- `notebooks/`: demonstração artificial e edição de consulta de resultados reais agregados, especificamente autorizada para acesso restrito.
+- `notebooks/`: demonstração artificial e edição de consulta de resultados reais agregados, com autorização específica de distribuição, limitada à edição histórica existente.
 - `docs/`: contratos, protocolos, decisões, evidências e legado.
 - `.github/workflows/`: integração contínua.
 

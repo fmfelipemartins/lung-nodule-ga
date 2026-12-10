@@ -181,3 +181,18 @@ A revisão 0.5 atualiza o índice de implementação e custódia, sem nova revis
 Registro tecnológico autorizado em G-T3.5-E, após aceite expresso CT3.5-01–14 e merge controlado do PR #35. Não promove as minutas científicas anteriores, não altera contratos aceitos ou encerra T3.5/T3. Fonte: [registro de reconciliação](REGISTRO_RECONCILIACAO_T3_5.md), [LNG-EVT0098](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A101:L101).
 
 Fontes canônicas: [PR #35](https://github.com/fmfelipemartins/lung-nodule-ga/pull/35), [candidato](https://github.com/fmfelipemartins/lung-nodule-ga/commit/6bab5d38758903bd246033d6226253a2d2438e71), [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/bfa29c0eebb84f662aeed5f453cd84ca8c5d0a13), [contrato T3.5](../metodologia/CONTRATO_T3_5_VALIDACAO_INTEGRADA.md), [plano T3.5](../metodologia/PLANO_T3_5_VALIDACAO_INTEGRADA.md), [CI35](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47874085546), [CI36 reprovada](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47904898050), [CI37](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/47908599174), [acervo privado](https://drive.google.com/drive/folders/1moZ0aK6JGlvFQ2s4dB69temI3lzoH8Ow), [manifesto](https://docs.google.com/document/d/1VUuWA2z99n0XPWRzobvnRNtCWA-J5cXHTSgqws8PcdA/edit), [parecer](https://docs.google.com/document/d/1dc7OVuuA_fDJCS6wh_tHhXhWj_zhvI813_p0BVw130Q/edit). Seis Docs com 612 marcadores sanitizados, 1.907.121 bytes de texto UTF-8/LF, releitura e SHA-256 coincidentes; não logs integrais nem armazenamento imutável. Sem nova revisão bibliográfica, sem publicação de dados. A referência tecnológica de T3.5 e as minutas de transição real não se confundem.
+
+## Referências canônicas — v0.3.0 publicada (10/12/2026)
+
+| Recurso | Referência |
+|---|---|
+| Release oficial atual | [release v0.3.0](https://github.com/fmfelipemartins/lung-nodule-ga/releases/tag/v0.3.0) |
+| Snapshot reproduzível | [tag v0.3.0](https://github.com/fmfelipemartins/lung-nodule-ga/tree/v0.3.0) |
+| Integração | [PR #40](https://github.com/fmfelipemartins/lung-nodule-ga/pull/40) / [merge](https://github.com/fmfelipemartins/lung-nodule-ga/commit/7d234c1fb24d8720d2e4001e255ff781b92b73ed) |
+| Candidato validado | [be6fef1](https://github.com/fmfelipemartins/lung-nodule-ga/commit/be6fef1aa0106811655f14ac5027e1e09268adb3) |
+| Evidências tecnológicas | [Infrastructure CI 48466704980](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48466704980) / [piloto artificial 48466704990](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48466704990) |
+| Notas e limites | [Notas v0.3.0](../RELEASE_NOTES_V030.md) / [Consolidação 09B](REGISTRO_CONSOLIDACAO_SEM9_09B.md) / [Protocolo 09B](../metodologia/PROTOCOLO_SEM9_09B.md) |
+| Notebook versionável | [R-SEM9 artificial na tag](https://github.com/fmfelipemartins/lung-nodule-ga/blob/v0.3.0/notebooks/Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb) |
+| Baseline anterior | [v0.2.0](https://github.com/fmfelipemartins/lung-nodule-ga/releases/tag/v0.2.0) |
+
+GitHub permanece fonte canônica; a documentação em main é atualizável, a tag é a fotografia da distribuição. Nenhuma revisão bibliográfica nova ou transferência de acervo real decorre deste índice. Matriz, Drive, contexto ChatGPT e aplicação local serão reconciliados nas atividades 10.5 restantes.
