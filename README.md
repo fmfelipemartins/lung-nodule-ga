@@ -82,3 +82,9 @@ Dados brutos, processados, sintéticos derivados de dados reais, configurações
 [Roadmap](docs/governanca/ROADMAP_DO_PROJETO.md) · [Decisões científicas](docs/governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md) · [Contexto científico](docs/governanca/CONTEXTO_CIENTIFICO_DO_PROJETO.md) · [Proveniência](docs/dados/PROVENIENCIA_DO_DATASET.md) · [Referências](docs/governanca/REFERENCIAS_OFICIAIS_DO_PROJETO.md) · [Política de proteção](docs/governanca/POLITICA_PROTECAO_DADOS.md) · [Reprodução](docs/REPRODUCAO_DO_AMBIENTE.md) · [Matriz experimental](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit)
 
 Os registros anteriores do README permanecem no histórico Git.
+
+## R-SEM9 — candidato da v0.3
+
+O PR [#40](https://github.com/fmfelipemartins/lung-nodule-ga/pull/40) introduz R-SEM9 (sete genes ordinais, incluindo os cinco níveis de suspeita radiológica de malignidade, e dois nominais), NSGA-II e quatro baselines estatísticos. O [template demonstrativo artificial](notebooks/Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb) conserva 31 células, 13 de código e nove figuras, sem saídas gravadas na fonte. O modo local `--reference-mode full` permite utilizar todo o treino, mantendo a modalidade reduzida histórica e os papéis externos. O [protocolo 09B](docs/metodologia/PROTOCOLO_SEM9_09B.md) e o [registro de consolidação](docs/governanca/REGISTRO_CONSOLIDACAO_SEM9_09B.md) descrevem o escopo.
+
+O candidato `949e03e` passou nas duas suítes artificiais de infraestrutura (1.537 testes por plataforma) e no piloto artificial integrado. A execução real integral e o notebook local concluíram, conforme evidências do pesquisador; os resultados detalhados e a comparação A/B permanecem privados. A correção de validação do renderizador está em revalidação. Esta seção não anuncia release, merge, validação acadêmica ou publicação de resultados. As seções R-GEO e a versão 0.2.0 permanecem como referência histórica.

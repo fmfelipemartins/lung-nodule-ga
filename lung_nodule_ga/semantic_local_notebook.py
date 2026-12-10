@@ -104,7 +104,8 @@ def render(directory: Path,expected_sha256: str) -> dict:  # Não executa evolu�
     import nbformat  # Dependência instalada.
     from nbclient import NotebookClient  # Kernel local.
     source = local.ROOT/"notebooks"/"Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb"  # Fonte sem resultados.
-    notebook = _real_template(nbformat.read(source,as_version=4),report["plan"].get("reference_mode","reduced"))  # Adaptação local.    nbformat.validate(notebook)  # Estrutura.
+    notebook = _real_template(nbformat.read(source,as_version=4),report["plan"].get("reference_mode","reduced"))  # Adaptação local.
+    nbformat.validate(notebook)  # Valida a estrutura antes de iniciar o kernel.
     env = dict(os.environ,LUNG_NODULE_GA_SEM9_LOCAL_RUN=str(directory),LUNG_NODULE_GA_SEM9_REPORT_SHA256=digest,MPLBACKEND="Agg")  # Pin obrigatório no kernel.
     executed = NotebookClient(notebook,timeout=120,kernel_name="python3",allow_errors=False,resources={"metadata":{"path":str(local.ROOT)}}).execute(env=env)  # Somente leitura.
     code_cells = [c for c in executed.cells if c.cell_type=="code"]  # Todas as células.

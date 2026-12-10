@@ -52,3 +52,22 @@ def test_local_notebook_completed_contract():  # Envelope sintético para testar
     bad["medians"]["nsga2"]["knn_balanced_accuracy"] += .1  # Mediana inconsistente.
     with pytest.raises(ValueError,match="SEM-LN001"):  # Reconciliação.
         local_nb._validate_completed(bad,preflight,terminal,started,"6"*64,"3"*64)  # Falha.
+
+def test_render_validates_before_kernel(monkeypatch,tmp_path):  # Regressão da chamada de validação antes da execução.
+    import nbclient  # Kernel que não deve ser iniciado neste teste.
+    source = local_nb.local.ROOT/"notebooks"/"Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb"  # Fonte inventada.
+    notebook = nbformat.read(source,as_version=4)  # Lê antes de instrumentar a validação.
+    monkeypatch.setattr(local_nb,"read_completed",lambda *_: ({"plan":{"reference_mode":"full"}},{},"0"*64))  # Envelope simulado, sem dados reais.
+    monkeypatch.setattr(nbformat,"read",lambda *args,**kwargs: notebook)  # Isola a chamada explícita.
+    calls = []  # Observa a fronteira anterior ao kernel.
+    def reject(candidate):  # Recusa sintética da estrutura.
+        calls.append(candidate)  # Registra a validação.
+        raise ValueError("synthetic-invalid-notebook")  # Falha controlada.
+    def forbidden(*args,**kwargs):  # Recusa qualquer tentativa de iniciar kernel.
+        pytest.fail("kernel iniciado antes da validação")  # Oráculo de ordem.
+    monkeypatch.setattr(nbformat,"validate",reject)  # Instrumenta a validação explícita.
+    monkeypatch.setattr(nbclient,"NotebookClient",forbidden)  # Nenhum kernel é criado.
+    with pytest.raises(ValueError,match="synthetic-invalid-notebook"):  # Falha deve propagar.
+        local_nb.render(tmp_path,"0"*64)  # Somente fixture artificial.
+    assert len(calls)==1 and calls[0] is notebook  # Validação efetivamente chamada.
+    assert not (tmp_path/local_nb.FILENAME).exists()  # Nenhuma saída gravada.

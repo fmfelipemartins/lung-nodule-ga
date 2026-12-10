@@ -153,3 +153,7 @@ uv run --no-sync --no-python-downloads python -B -m pytest tests/ -v -p no:cache
 ```
 
 Expectativa no candidato validado da etapa 07: 1.494 casos. A execução de testes não reproduz por si as figuras do [notebook artificial](../notebooks/Lung_Nodule_GA_Demo_Artificial.ipynb), que depende do acervo artificial selado descrito no [roteiro](metodologia/DEMONSTRACAO_ARTIFICIAL_DO_PROTOTIPO.md). O acervo específico não acompanha o candidato remoto; sua ausência impede a renderização empírica, sem invalidar a CI de infraestrutura. Não reexecutar o piloto real como parte da reprodução tecnológica.
+
+## R-SEM9 — evidência da Etapa 09B
+
+Candidato `949e03e65a0ba4f6d33bff1cb44605474de0382d`, Python 3.11.18, uv 0.13.13, dependências travadas. [Infrastructure CI 48449012327](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48449012327): 1.537 testes aprovados em cada plataforma (Ubuntu 24.04: 180,88 s; Windows Server 2025: 245,09 s, um aviso ZeroMQ). [Piloto artificial 48449012364](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48449012364): notebook de 31 células, 13 de código e nove figuras executadas. Evidência válida para aquele SHA; a correção posterior de nbformat.validate requer nova CI artificial. O piloto e o notebook reais foram executados em ambiente local autorizado, conforme terminal reportado, sem reexecução na CI. Não copiar CSV, artefatos, caminhos particulares ou métricas reais para o Git. Ver [registro de consolidação](governanca/REGISTRO_CONSOLIDACAO_SEM9_09B.md) para ressalvas do kernel e custódia.
