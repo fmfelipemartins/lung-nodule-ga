@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="345" viewBox="0 0 1200 345" role="img" aria-labelledby="title desc">
+<title id="title">Cromossomo R-SEM9</title><desc id="desc">G1 Subtlety ordinal; G2 Internal Structure nominal; G3 Calcification nominal; G4 Sphericity; G5 Margin; G6 Lobulation; G7 Spiculation; G8 Texture; G9 Malignancy, demais ordinais. Domínios ordinais 1 a 5, Internal Structure 1 a 4 e Calcification 1 a 6.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L9 4.5 L0 9 Z" fill="#55738a"/></marker></defs>
+<rect x="1" y="1" width="1198" height="343" rx="14" fill="#ffffff" stroke="#dce5ed" stroke-width="1.5" />
+<text x="25" y="37" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="28" font-weight="700" fill="#17324d">Cromossomo R-SEM9</text>
+<text x="25" y="64" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#425a70">9 genes discretos · 7 ordinais · 2 nominais</text>
+<rect x="21" y="83" width="124" height="146" rx="10" fill="#eaf4fb" stroke="#85b7d6" stroke-width="1.5" />
+<rect x="22" y="84" width="122" height="34" rx="8" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="83" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G1</text>
+<text x="83" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Subtlety</text>
+<rect x="28" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#85b7d6" stroke-width="1.5" />
+<text x="83" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#17659a">1–5</text>
+<rect x="150" y="83" width="124" height="146" rx="10" fill="#e8f6ed" stroke="#81b699" stroke-width="1.5" />
+<rect x="151" y="84" width="122" height="34" rx="8" fill="#237b56" stroke="none" stroke-width="1.5" />
+<text x="212" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G2</text>
+<text x="212" y="147" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Internal</text>
+<text x="212" y="169" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Structure</text>
+<rect x="157" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#81b699" stroke-width="1.5" />
+<text x="212" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#237b56">{1, 2, 3, 4}</text>
+<rect x="279" y="83" width="124" height="146" rx="10" fill="#e8f6ed" stroke="#81b699" stroke-width="1.5" />
+<rect x="280" y="84" width="122" height="34" rx="8" fill="#237b56" stroke="none" stroke-width="1.5" />
+<text x="341" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G3</text>
+<text x="341" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Calcification</text>
+<rect x="286" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#81b699" stroke-width="1.5" />
+<text x="341" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#237b56">{1,…,6}</text>
+<rect x="408" y="83" width="124" height="146" rx="10" fill="#eaf4fb" stroke="#85b7d6" stroke-width="1.5" />
+<rect x="409" y="84" width="122" height="34" rx="8" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="470" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G4</text>
+<text x="470" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Sphericity</text>
+<rect x="415" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#85b7d6" stroke-width="1.5" />
+<text x="470" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#17659a">1–5</text>
+<rect x="537" y="83" width="124" height="146" rx="10" fill="#eaf4fb" stroke="#85b7d6" stroke-width="1.5" />
+<rect x="538" y="84" width="122" height="34" rx="8" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="599" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G5</text>
+<text x="599" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Margin</text>
+<rect x="544" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#85b7d6" stroke-width="1.5" />
+<text x="599" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#17659a">1–5</text>
+<rect x="666" y="83" width="124" height="146" rx="10" fill="#eaf4fb" stroke="#85b7d6" stroke-width="1.5" />
+<rect x="667" y="84" width="122" height="34" rx="8" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="728" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G6</text>
+<text x="728" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Lobulation</text>
+<rect x="673" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#85b7d6" stroke-width="1.5" />
+<text x="728" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#17659a">1–5</text>
+<rect x="795" y="83" width="124" height="146" rx="10" fill="#eaf4fb" stroke="#85b7d6" stroke-width="1.5" />
+<rect x="796" y="84" width="122" height="34" rx="8" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="857" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G7</text>
+<text x="857" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Spiculation</text>
+<rect x="802" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#85b7d6" stroke-width="1.5" />
+<text x="857" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#17659a">1–5</text>
+<rect x="924" y="83" width="124" height="146" rx="10" fill="#eaf4fb" stroke="#85b7d6" stroke-width="1.5" />
+<rect x="925" y="84" width="122" height="34" rx="8" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="986" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G8</text>
+<text x="986" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Texture</text>
+<rect x="931" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#85b7d6" stroke-width="1.5" />
+<text x="986" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#17659a">1–5</text>
+<rect x="1053" y="83" width="124" height="146" rx="10" fill="#eaf4fb" stroke="#85b7d6" stroke-width="1.5" />
+<rect x="1054" y="84" width="122" height="34" rx="8" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="1115" y="107" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#ffffff">G9</text>
+<text x="1115" y="158" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#17324d">Malignancy</text>
+<rect x="1060" y="192" width="110" height="28" rx="6" fill="#ffffff" stroke="#85b7d6" stroke-width="1.5" />
+<text x="1115" y="212" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="500" fill="#17659a">1–5</text>
+<rect x="27" y="249" width="19" height="19" rx="4" fill="#17659a" stroke="none" stroke-width="1.5" />
+<text x="55" y="264" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="500" fill="#17324d">Ordinal · categorias ordenadas</text>
+<rect x="531" y="249" width="19" height="19" rx="4" fill="#237b56" stroke="none" stroke-width="1.5" />
+<text x="560" y="264" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="500" fill="#17324d">Nominal · categorias sem ordem</text>
+<text x="25" y="298" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#425a70">Domínios de emissão do protótipo · não são valores de uma amostra real.</text>
+<text x="25" y="323" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#425a70">Identificadores e atributos geométricos ficam fora do cromossomo.</text>
+</svg>
