@@ -56,7 +56,7 @@ def _integer(x,lo,hi):  # Valida limite inteiro.
 @_guard("TYP-E001")  # Confere descritor canônico.
 def _spec(spec):  # Recusa recortes fora do contrato.
     spec = adapter._canonical_spec(spec)  # Reutiliza validação exata T3.2.
-    _require(spec.name in ("R-SEM","R-MIX"),"TYP-E001")  # Exclui GEO.
+    _require(spec.name in ("R-SEM","R-MIX","R-SEM9"),"TYP-E001")  # Exclui GEO.
     return spec  # Entrega descritor conhecido.
 
 
@@ -79,7 +79,7 @@ class TypedDomain:  # Domínio de emissão.
 
     @property  # Deriva dimensão do embedding.
     def dimension(self):  # Expande nominais completos.
-        return self.continuous+16  # 6 ordinais e 10 indicadores.
+        return sum(len(g.reference_domain) if g.nature=="nominal" else 1 for g in self.spec.genes)  # Deriva os eixos do contrato, incluindo one-hot.
 
     def contains(self,row: Row) -> bool:  # Valida sem coerção.
         if type(row) is not tuple or len(row)!=len(self.spec.genes):  # Confere forma.
@@ -108,7 +108,7 @@ class TypedDomain:  # Domínio de emissão.
         return tuple(values)  # Congela embedding.
 
 
-_LIMITS = {"reference":(6,8192),"population":(2,256),"generations":(0,1000),"proposals":(1,100000),"fitness_distances":(1,10000000),"dominance_pairs":(0,20000000),"profiles":(1,8192),"mean_terms":(0,49152),"covariance_terms":(0,147456),"factorizations":(0,8193),"sampling_attempts":(1,6400),"quality_distances":(1,10000000),"contingency_terms":(1,1000000),"knn_distances":(1,1000000),"gradient_terms":(1,3000000),"auc_pairs":(1,1000000)}  # Tetos do contrato.
+_LIMITS = {"reference":(6,8192),"population":(2,256),"generations":(0,1000),"proposals":(1,100000),"fitness_distances":(1,10000000),"dominance_pairs":(0,20000000),"profiles":(1,8192),"mean_terms":(0,49152),"covariance_terms":(0,147456),"factorizations":(0,8193),"sampling_attempts":(1,6400),"quality_distances":(1,25000000),"contingency_terms":(1,1000000),"knn_distances":(1,1000000),"gradient_terms":(1,3000000),"auc_pairs":(1,1000000)}  # Tetos do contrato.
 
 
 @dataclass(frozen=True)  # Configuração de engenharia.
@@ -198,7 +198,7 @@ def _raw(context,budget=None):  # Revalida relação sem novo ajuste.
 
 @_guard("TYP-E001")  # Sanitiza preparo.
 def prepare_typed(view: PartitionView,receipt: PartitionReceipt,schema: dict,representation: dict,*,recorte: str,domain: TypedDomain,budget: TypedBudget):  # Projeta somente treino.
-    _require(type(recorte) is str and recorte in ("R-SEM","R-MIX") and type(domain) is TypedDomain and type(budget) is TypedBudget,"TYP-E001")  # Recorte explícito.
+    _require(type(recorte) is str and recorte in ("R-SEM","R-MIX","R-SEM9") and type(domain) is TypedDomain and type(budget) is TypedBudget,"TYP-E001")  # Recorte explícito.
     domain.__post_init__()  # Confere domínio.
     budget.__post_init__()  # Confere teto.
     _require(domain.spec.name==recorte,"TYP-E001")  # Não combina recortes.
@@ -247,7 +247,7 @@ def _vary(first,second,context,config,rng):  # Varia por tipo na ordem do contra
     n = context.domain.continuous  # Eixos contínuos.
     active = rng.random()<config.crossover  # Bernoulli único.
     alpha = rng.random() if active and n else None  # SEM não consome alfa.
-    donors = tuple(rng.randrange(2) if active else 0 for _ in range(8))  # Doadores canônicos.
+    donors = tuple(rng.randrange(2) if active else 0 for _ in range(len(context.domain.spec.genes)-n))  # Um doador por gene discreto.
     mask = tuple(rng.random()<config.mutation for _ in first)  # Sorteia máscaras antes das mutações.
     a,b = (context.transform.transform(first),context.transform.transform(second)) if n else (first,second)  # Escala sem fit; SEM identidade.
     z = list(a)  # Começa no primeiro pai.
@@ -351,7 +351,7 @@ def evolve_typed(context: TypedTrainingContext,config: TypedConfig) -> TypedEvol
         if q.generation==0:  # G0.
             _require(q.parents is None and q.donors==() and q.alpha is None and _integer(q.source,0,len(rows)-1) and q.genes==rows[q.source],"TYP-E008")  # Fonte exata.
         else:  # Descendente.
-            _require(q.source is None and q.parents is not None and all(v in history[q.generation-1] for v in q.parents) and len(q.donors)==8 and all(_integer(v,0,1) for v in q.donors) and q.unchanged==(q.genes==ledger[q.parents[0]].genes),"TYP-E008")  # Pais e doadores.
+            _require(q.source is None and q.parents is not None and all(v in history[q.generation-1] for v in q.parents) and len(q.donors)==len(context.domain.spec.genes)-context.domain.continuous and all(_integer(v,0,1) for v in q.donors) and q.unchanged==(q.genes==ledger[q.parents[0]].genes),"TYP-E008")  # Pais e doadores.
     _require(tuple(q.id for q in result.final)==history[-1],"TYP-E008")  # Final.
     return result  # Sucesso integral.
 

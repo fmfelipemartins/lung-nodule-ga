@@ -1,6 +1,6 @@
 [project]
 name = "lung-nodule-ga"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evolutionary computation for synthetic lung nodule tabular data"
 requires-python = ">=3.11,<3.12"
 

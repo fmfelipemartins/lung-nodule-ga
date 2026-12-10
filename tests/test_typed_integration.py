@@ -40,7 +40,7 @@ def external(seed,size=16):  # Referência externa da mesma lei.
     return tuple(law(1+rng.randrange(64),rng.randrange(2),rng) for _ in range(size))  # Não materializa partição.
 
 
-def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=None):  # Constrói origem inventada.
+def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=None,semantic9=False):  # Constrói origem inventada.
     schema = read_schema(DOCS/"schema.json")  # Contrato.
     representation = json.loads((DOCS/"representacao_candidata.json").read_text(encoding="utf-8"))  # Representação.
     rng = Random(701)  # Lei.
@@ -48,7 +48,7 @@ def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=
     for p in range(1,65):  # 64 pacientes.
         pid = f"FAKE-T-P{p:03d}"  # Identificador fictício.
         row = dict(zip(schema["identifiers"],(pid,"FAKE-T-STUDY","FAKE-T-SERIES","FAKE-T-NODULE"),strict=True))  # Chave.
-        pair = tuple(law(p,a,rng) for a in (0,1))  # Duas anotações.
+        pair = tuple(law(p,a,rng) for a in range(4 if semantic9 else 2))  # Duas ou quatro anotações fictícias.
         for field,spec in schema["annotation_fields"].items():  # Campos de origem.
             if field in FIELDS:  # Genes.
                 values = [r[FIELDS.index(field)] for r in pair]  # Ordem simultânea.
@@ -57,9 +57,9 @@ def _chain(tmp_path,*,name="typed",unknown=None,metadata=False,external_patient=
                 if external_patient==pid and field==FIELDS[0]:  # Perturba somente origem externa fictícia.
                     values[0] = 17.  # Dentro do domínio.
             elif spec["type"]=="vector3":  # Centroide excluído.
-                values = [[9,8,7] if metadata else [1,2,3] for _ in range(2)]  # Fictício.
-            else:  # Malignidade excluída.
-                values = [5,5] if metadata else [1,1]  # Não diagnóstico.
+                values = [[9,8,7] if metadata else [1,2,3] for _ in pair]  # Fictício.
+            else:  # Suspeita radiológica, fora dos recortes históricos.
+                values = [1+(p+a)%5 for a in range(len(pair))] if semantic9 else [5,5] if metadata else [1,1]  # Níveis artificiais.
             row[field] = repr(values)  # Serializa listas.
         records.append(row)  # Ordem.
     path = tmp_path/f"{name}.csv"  # Arquivo temporário.
@@ -546,3 +546,166 @@ def test_conditional_retry_exact(chain,monkeypatch):  # AT02/04; novo sorteio e 
     events.clear()  # Repete com teto insuficiente.
     _reject("TYP-E006",lambda:typed.sample_typed(ctx,model,size=2,seed=17,budget=replace(BUDGET,sampling_attempts=2)))  # Sem resultado parcial.
     assert len(events)==4  # Exatamente duas tentativas.
+
+
+SEM9 = typed.TypedDomain(adapter._SPECS["R-SEM9"],(),())  # Novo domínio discreto.
+SEM9_FIELDS = tuple("Nodule "+name for name in ("Subtlety","Internal Structure","Calcification","Sphericity","Margin","Lobulation","Spiculation","Texture","Malignancy"))  # Oráculo independente.
+
+
+@pytest.fixture(scope="module")  # Cadeia artificial exclusiva da v0.3.
+def chain_sem9(tmp_path_factory):  # Quatro anotações por origem fictícia.
+    return _chain(tmp_path_factory.mktemp("sem9"),semantic9=True)  # Usa ingestão, expansão, curadoria e segregação.
+
+
+def test_sem9_projection(chain_sem9):  # Confere unidade de análise e ordem canônica.
+    curated,split,view,receipt,_,_ = chain_sem9  # Evidência artificial.
+    assert len(curated.records)==256 and len(view.records)==128 and receipt.patient_count==32  # Quatro por registro.
+    assert len(adapter._SPECS["R-SEM"].genes)==8 and len(adapter._SPECS["R-MIX"].genes)==11  # Não altera históricos.
+    assert tuple(g.name for g in SEM9.spec.genes)==SEM9_FIELDS  # Nove genes na ordem do CSV.
+    assert sum(g.nature=="ordinal" for g in SEM9.spec.genes)==7 and sum(g.nature=="nominal" for g in SEM9.spec.genes)==2  # Tipos.
+    context,evidence = _prepare(chain_sem9,SEM9)  # Projeta somente treino.
+    expected = tuple(tuple(row[name] for name in SEM9_FIELDS) for row in view.records)  # Oráculo por nome.
+    assert context.reference.generator_rows()==context.reference_z==expected  # Sem escala contínua.
+    assert evidence.localizers==tuple((row["source_record_number"],row["annotation_index"]) for row in view.records)  # Vínculo separado.
+    for source in {r["source_record_number"] for r in view.records}:  # Confere cada origem.
+        group = [r for r in view.records if r["source_record_number"]==source]  # Anotações do mesmo registro.
+        assert sorted(r["annotation_index"] for r in group)==[0,1,2,3]  # Sem consenso ou perda.
+        assert len({r["Nodule Malignancy"] for r in group})==4  # Valores diferentes preservados.
+    assert not evidence.semantic_alignment_confirmed and not evidence.real_data_authorized  # Pareamento posicional não confirma semântica.
+
+
+def test_sem9_embedding():  # Oráculos de distância e validade.
+    low = (1,)*9  # Perfil artificial válido.
+    high = (5,4,6,5,5,5,5,5,5)  # Extremos válidos.
+    assert SEM9.dimension==17 and len(SEM9.embed(low))==17  # Sete ordinais e dez indicadores.
+    assert dist(SEM9.embed(low),SEM9.embed(high))==pytest.approx(1)  # Peso máximo igual por gene.
+    assert dist(SEM9.embed(low),SEM9.embed(low[:-1]+(2,)))==pytest.approx(1/12)  # Passo ordinal.
+    for category in (2,3,4):  # Não há ordem nominal.
+        assert dist(SEM9.embed(low),SEM9.embed((1,category)+low[2:]))==pytest.approx(1/3)  # Mesma diferença por categoria.
+    for row in (low[:-1],(1,5)+low[2:],low[:-1]+(6,),low[:-1]+(True,),low[:-1]+(1.,)):  # Formas e valores inválidos.
+        assert not SEM9.contains(row)  # Sem coerção.
+
+
+def test_sem9_invalid_reference(chain_sem9,tmp_path):  # Código desconhecido não vira categoria gerativa.
+    pid = chain_sem9[2].records[0]["Patient ID"]  # Identificador inventado.
+    changed = _chain(tmp_path,name="sem9_invalid",unknown=pid,semantic9=True)  # Introduz somente código inválido artificial.
+    ref,evidence = adapter.prepare_reference(*changed[2:],"R-SEM9")  # Inspeção sem apagar linhas.
+    assert len(ref.inspection_rows)==128 and evidence.projected_domain_exceptions  # Preserva ocorrência.
+    assert not ref.ready_for_artificial_use  # Bloqueia emissão.
+    _reject("TYP-E002",lambda:_prepare(changed,SEM9))  # Falha explícita.
+
+
+def test_sem9_engine_smoke(chain_sem9):  # Teste mínimo de compatibilidade do motor, não piloto.
+    ctx,_ = _prepare(chain_sem9,SEM9)  # Contexto artificial.
+    config = typed.TypedConfig(4,2,17,5,.9,1/9,0.)  # Pequeno orçamento fixo.
+    first = typed.evolve_typed(ctx,config)  # Executa duas gerações.
+    second = typed.evolve_typed(ctx,config)  # Replay.
+    assert first.proposals==second.proposals and first.generations==second.generations  # Determinismo no mesmo ambiente.
+    assert len(first.proposals)==12 and first.evaluated==12 and first.rejected==0  # Propostas válidas.
+    assert len(first.final)==4 and len(first.generations)==3  # População completa.
+    assert all(SEM9.contains(q.genes) and len(q.mask)==9 for q in first.proposals)  # Nove genes.
+    assert all(len(q.donors)==9 for q in first.proposals if q.generation)  # Genealogia discreta.
+
+
+def test_sem9_quality_shape(chain_sem9):  # Evita omissão de genes na avaliação tipada existente.
+    from lung_nodule_ga import typed_evaluation as evaluation  # Reutiliza avaliação externa.
+    ctx,_ = _prepare(chain_sem9,SEM9)  # Contexto artificial.
+    rows = ctx.reference.generator_rows()  # Referência completa fictícia.
+    result = evaluation.describe_typed(ctx,rows,budget=BUDGET)["train"]  # Identidade como oráculo.
+    assert len(result["ordinal_w1"])==7 and len(result["nominal_tv"])==2  # Todos os genes.
+    assert len(result["spearman"])==21 and len(result["discrete_contingency_tv"])==36  # Todos os pares relevantes.
+    assert result["ordinal_w1_mean"]==result["nominal_tv_mean"]==result["discrete_contingency_tv_mean"]==0  # Identidade.
+
+
+def test_sem9_uniform_crossover(chain_sem9):  # Verifica herança em todos os nove eixos.
+    ctx,_ = _prepare(chain_sem9,SEM9)  # Contexto exclusivamente artificial.
+    first = (1,1,1,1,1,1,1,1,1)  # Limites inferiores.
+    second = (5,4,6,5,5,5,5,5,5)  # Limites superiores.
+    for choices in ((0,1,0,1,0,1,0,1,0),(1,0,1,0,1,0,1,0,1)):  # Testa ambas as origens em cada eixo.
+        class Controlled:  # RNG com doadores conhecidos.
+            def __init__(self):  # Inicializa sequência.
+                self.donors = iter(choices)  # Um sorteio por eixo.
+            def random(self):  # Bernoulli do crossover e máscaras.
+                return .5  # Ativa crossover se p=1, não muta se p=0.
+            def randrange(self,n):  # Doador uniforme controlado.
+                assert n==2  # Apenas dois progenitores.
+                return next(self.donors)  # Recupera escolha.
+        cfg = typed.TypedConfig(4,2,101,5,1.,0.,0.)  # Crossover puro.
+        row,alpha,donors,mask,unchanged = typed._vary(first,second,ctx,cfg,Controlled())  # Executa operador.
+        assert row==tuple((first,second)[d][i] for i,d in enumerate(choices))  # Oráculo por eixo.
+        assert donors==choices and alpha is None and not any(mask) and not unchanged  # Sem aritmética.
+        assert SEM9.contains(row)  # Emissão válida.
+    cfg = typed.TypedConfig(4,2,101,5,0.,0.,0.)  # Desativa ambos os operadores.
+    assert typed._vary(first,second,ctx,cfg,Random(101))==(first,None,(0,)*9,(False,)*9,True)  # Cópia exata.
+
+
+def test_sem9_mutation_all_levels(chain_sem9):  # Exercita todos os níveis documentais.
+    ctx,_ = _prepare(chain_sem9,SEM9)  # Contexto fictício.
+    nominal = {1:tuple(range(1,5)),2:tuple(range(1,7))}  # Domínios independentes do código.
+    cfg = typed.TypedConfig(4,2,101,5,0.,1/9,0.)  # Isola mutação de um eixo.
+    for axis in range(9):  # Percorre todos os genes, inclusive malignidade.
+        levels = nominal.get(axis,(1,2,3,4,5))  # Domínio do eixo.
+        for level in levels:  # Testa extremos e interior.
+            first = (1,)*axis+(level,)+(1,)*(8-axis)  # Linha inicial válida.
+            expected = tuple(v for v in levels if v!=level and (axis in nominal or abs(v-level)==1))  # Oráculo de destinos.
+            for target in expected:  # Todos os destinos admissíveis.
+                class Controlled:  # RNG determinístico por eixo.
+                    def __init__(self):  # Prepara Bernoulli e nove máscaras.
+                        self.draws = iter((.5,)+tuple(0. if i==axis else .5 for i in range(9)))  # Sem crossover, uma mutação.
+                    def random(self):  # Sorteio controlado.
+                        return next(self.draws)  # Consome máscara.
+                    def choice(self,options):  # Verifica conjunto de opções.
+                        assert options==expected  # Sem destino inválido ou repetido.
+                        return target  # Escolhe destino testado.
+                row,alpha,donors,mask,unchanged = typed._vary(first,first,ctx,cfg,Controlled())  # Aplica mutação.
+                assert row==first[:axis]+(target,)+first[axis+1:]  # Só altera eixo selecionado.
+                assert alpha is None and donors==(0,)*9 and mask==tuple(i==axis for i in range(9))  # Registro fiel.
+                assert SEM9.contains(row) and not unchanged  # Mudança válida.
+
+
+def _sem9_distance_oracle(a,b):  # Dissimilaridade diretamente nos nove genes, sem embedding.
+    return sqrt(sum(float(x!=y) if i in (1,2) else ((x-y)/4)**2 for i,(x,y) in enumerate(zip(a,b,strict=True)))/9)  # RMS ponderada.
+
+
+def test_sem9_fitness_oracle():  # Verifica escala, ordenação e multiplicidade do suporte.
+    first = (1,)*9  # Perfil artificial.
+    ordinal = first[:-1]+(2,)  # Distância ordinal de um nível.
+    nominal = (1,4)+first[2:]  # Distância nominal de uma categoria.
+    refs = (first,first,ordinal,nominal,(5,4,6,5,5,5,5,5,5))  # Cinco observações com repetição.
+    for candidate in (first,ordinal,nominal,(1,2,1,1,1,1,1,1,3)):  # Casos observados e inéditos.
+        distances = sorted(_sem9_distance_oracle(candidate,r) for r in refs)  # Oráculo em genes brutos.
+        actual = typed._objective(SEM9.embed(candidate),tuple(SEM9.embed(r) for r in refs),5)  # Custos do motor.
+        assert actual==pytest.approx((mean(distances),-distances[0]),abs=1e-12)  # Suporte mínimo e novidade máxima.
+    assert typed._objective(SEM9.embed(first),tuple(SEM9.embed(r) for r in refs),2)==(0.,0.)  # Duplicatas mantidas.
+
+
+def test_sem9_full_evolution(chain_sem9):  # Valida orçamento 64×20 antes do piloto comparativo.
+    ctx,_ = _prepare(chain_sem9,SEM9)  # Referência de 128 anotações inventadas.
+    refs = ctx.reference.generator_rows()  # Referência fixa.
+    cfg = typed.TypedConfig(64,20,101,5,.9,1/9,0.)  # Configuração candidata da v0.3.
+    state = random.getstate()  # RNG global antes da execução.
+    first = typed.evolve_typed(ctx,cfg)  # Evolução G0–G20.
+    replay = typed.evolve_typed(ctx,cfg)  # Replay no mesmo ambiente.
+    assert (first.proposals,first.generations,first.final)==(replay.proposals,replay.generations,replay.final)  # Determinismo sem tempos.
+    assert len(first.proposals)==1344 and first.evaluated==1344 and first.rejected==0  # N*(G+1) propostas.
+    assert len(first.generations)==21 and all(len(set(ids))==64 for ids in first.generations)  # Populações completas.
+    assert first.fitness_distances==1344*len(refs) and len(first.final)==64  # Contabilidade.
+    assert random.getstate()==state  # Isolamento do fluxo aleatório.
+    for proposal in first.proposals:  # Confere todos os descendentes e seus custos.
+        assert SEM9.contains(proposal.genes) and len(proposal.mask)==9  # Domínio e dimensionalidade.
+        ds = sorted(_sem9_distance_oracle(proposal.genes,r) for r in refs)  # Oráculo independente de embedding.
+        assert proposal.costs==pytest.approx((mean(ds[:5]),-ds[0]),abs=1e-12)  # Fitness efetivo.
+        if not proposal.generation:  # População inicial.
+            assert proposal.genes==refs[proposal.source] and proposal.costs[1]==0.  # Reamostragem completa.
+            continue  # Sem progenitores.
+        assert len(proposal.donors)==9 and proposal.alpha is None  # Herança discreta.
+        assert all(p in first.generations[proposal.generation-1] for p in proposal.parents)  # Progenitores sobreviventes.
+        for axis,(donor,mutated,value) in enumerate(zip(proposal.donors,proposal.mask,proposal.genes,strict=True)):  # Reconstrói herança.
+            inherited = first.proposals[proposal.parents[donor]].genes[axis]  # Valor antes da mutação.
+            if not mutated:  # Sem alteração.
+                assert value==inherited  # Herança exata.
+            elif axis in (1,2):  # Nominal.
+                assert value!=inherited  # Outra categoria.
+            else:  # Ordinal.
+                assert abs(value-inherited)==1  # Passo adjacente.
+    assert tuple(q.id for q in first.final)==first.generations[-1]  # Saída G20.

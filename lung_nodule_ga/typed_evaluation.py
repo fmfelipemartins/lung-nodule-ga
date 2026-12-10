@@ -1,5 +1,6 @@
 """Avaliação externa T3.4 em espaço tipado, somente fixtures artificiais."""  # Não realimenta evolução.
 from collections import Counter  # Conta categorias e contingências observadas.
+from dataclasses import dataclass  # Vincula o termo interno ao contexto imutável.
 from itertools import combinations  # Enumera pares de genes.
 from math import dist,isfinite,sqrt  # Calcula distâncias.
 from statistics import mean,median  # Resume populações.
@@ -31,36 +32,65 @@ def _bin(value,lo,hi):  # Limiar fixado pelo domínio.
     return int(value>=lo+(hi-lo)/2)  # Inclui igualdade na classe superior.
 
 
-def _quality(domain,reference,population,rz,pz):  # Compara conjuntos completos.
+@dataclass(frozen=True,repr=False)  # Evidência interna, sem persistência das linhas.
+class _ReferenceEnergy:  # Termo constante vinculado ao contexto efetivo.
+    context: TypedTrainingContext  # Identidade do contexto imutável.
+    within: float  # Média dos pares ordenados, diagonais incluídas.
+    seconds: float  # Custo único medido.
+
+
+@_guard("TYP-E007")  # Protege o cálculo do termo constante.
+def _prepare_reference_energy(context,budget):  # Calcula uma vez, sem cache global.
+    limits = _budget(context,budget)  # Orçamento efetivo.
+    rows = _raw(context,limits)  # Revalida antes de percorrer.
+    _require(len(rows)**2<=limits.quality_distances,"TYP-E004")  # Não excede teto.
+    start = perf_counter()  # Mede apenas o termo constante.
+    within = mean(dist(x,y) for x in context.embeddings for y in context.embeddings)  # Mesma ordem e multiplicidade da energia histórica.
+    return _ReferenceEnergy(context,within,perf_counter()-start)  # Mantém apenas em memória.
+
+
+def _energy_within(rz,pz,within):  # Mesma estatística V, com termo interno já calculado.
+    cross = mean(dist(x,y) for x in rz for y in pz)  # Todos os pares cruzados.
+    within_b = mean(dist(x,y) for x in pz for y in pz)  # Inclui diagonais.
+    value = 2*cross-within-within_b  # Mesma ordem aritmética histórica.
+    if value < -1e-12*max(1.0,cross,within,within_b):  # Mesmo tratamento de arredondamento.
+        raise ArithmeticError("F3_ENERGIA")  # Recusa discrepância substancial.
+    return value  # Preserva pequenos negativos.
+
+
+def _quality(domain,reference,population,rz,pz,*,_within=None):  # Compara conjuntos completos.
     n = domain.continuous  # Número de contínuos.
     c = tuple(wasserstein([r[i] for r in reference],[r[i] for r in population])/(domain.upper[i]-domain.lower[i]) for i in range(n))  # W1 contínua normalizada.
-    o = tuple(wasserstein([r[i] for r in reference],[r[i] for r in population])/4 for i in range(n,n+6))  # W1 ordinal.
-    nominal = tuple(_tv([r[i] for r in reference],[r[i] for r in population]) for i in range(n+6,n+8))  # TV nominal.
-    joint = energy(rz,pz)  # Energia V tipada.
+    ordinal_axes = tuple(i for i,g in enumerate(domain.spec.genes) if g.nature=="ordinal")  # Deriva posições ordinais.
+    nominal_axes = tuple(i for i,g in enumerate(domain.spec.genes) if g.nature=="nominal")  # Deriva posições nominais.
+    discrete_axes = tuple(i for i,g in enumerate(domain.spec.genes) if g.nature!="continuous")  # Mantém ordem canônica.
+    o = tuple(wasserstein([r[i] for r in reference],[r[i] for r in population])/4 for i in ordinal_axes)  # W1 ordinal.
+    nominal = tuple(_tv([r[i] for r in reference],[r[i] for r in population]) for i in nominal_axes)  # TV nominal.
+    joint = energy(rz,pz) if _within is None else _energy_within(rz,pz,_within)  # Energia V tipada, sem aproximação.
     correlations = {}  # Dependências não nominais.
-    for i,j in combinations(range(n+6),2):  # Todos os pares.
+    for i,j in combinations((*range(n),*ordinal_axes),2):  # Pares contínuos e ordinais.
         correlations[f"{i+1}-{j+1}"] = {"reference":spearman([r[i] for r in reference],[r[j] for r in reference]),"population":spearman([r[i] for r in population],[r[j] for r in population])}  # Preserva null.
     contingency = {}  # Dependências discretas.
-    for i,j in combinations(range(n,n+8),2):  # 28 pares.
+    for i,j in combinations(discrete_axes,2):  # Todos os pares discretos.
         contingency[f"{i+1}-{j+1}"] = _tv([(r[i],r[j]) for r in reference],[(r[i],r[j]) for r in population])  # TV conjunta.
     mixed = {}  # Pares contínuo-discreto.
     for i in range(n):  # Contínuos.
-        for j in range(n,n+8):  # Discretos.
+        for j in discrete_axes:  # Discretos.
             mixed[f"{i+1}-{j+1}"] = _tv([(_bin(r[i],domain.lower[i],domain.upper[i]),r[j]) for r in reference],[(_bin(r[i],domain.lower[i],domain.upper[i]),r[j]) for r in population])  # Bins fixos.
     _require(all(isfinite(x) for x in (*c,*o,*nominal,joint,*contingency.values(),*mixed.values())) and all(v is None or isfinite(v) for pair in correlations.values() for v in pair.values()),"TYP-E007")  # Valida resultados.
     return {"reference_size":len(reference),"continuous_w1":c,"continuous_w1_mean":mean(c) if c else None,"ordinal_w1":o,"ordinal_w1_mean":mean(o),"nominal_tv":nominal,"nominal_tv_mean":mean(nominal),"energy_v":joint,"energy_negative_roundoff":joint<0,"spearman":correlations,"discrete_contingency_tv":contingency,"discrete_contingency_tv_mean":mean(contingency.values()),"mixed_contingency_tv":mixed,"mixed_contingency_tv_mean":mean(mixed.values()) if mixed else None}  # Sem linhas brutas.
 
 
-def _quality_counts(m,n,r,continuous,budget):  # Preflight antes de operações quadráticas.
+def _quality_counts(m,n,r,continuous,budget,discrete=8):  # Preflight antes de operações quadráticas.
     typed = m*m+n*n+3*m*n+(r*r+n*n+r*n if r else 0)  # Energia, ida e volta.
     geometric = m*n if continuous else 0  # Busca geométrica independente.
-    terms = (52 if continuous else 28)*(m+n+(r+n if r else 0))  # Contingências.
+    terms = (discrete*(discrete-1)//2+continuous*discrete)*(m+n+(r+n if r else 0))  # Deriva custo de contingências.
     _require(typed+geometric<=budget.quality_distances and terms<=budget.contingency_terms,"TYP-E004")  # Recusa antes de avaliar.
     return typed,geometric,terms  # Contadores.
 
 
 @_guard("TYP-E007")  # Protege avaliação.
-def describe_typed(context: TypedTrainingContext,population: Rows,*,comparison: Rows | None=None,budget: TypedBudget) -> dict:  # Qualidade externa ao fitness.
+def describe_typed(context: TypedTrainingContext,population: Rows,*,comparison: Rows | None=None,budget: TypedBudget,_reference_energy=None) -> dict:  # Qualidade externa ao fitness.
     _require(type(budget) is TypedBudget,"TYP-E004")  # Exige orçamento explícito.
     limits = _budget(context,budget)  # Confere limite efetivo.
     raw = _raw(context,limits)  # Valida sem novo fit nem referência excessiva.
@@ -70,10 +100,12 @@ def describe_typed(context: TypedTrainingContext,population: Rows,*,comparison: 
     if comparison is not None:  # Valida comparação explícita.
         _population(comparison,domain,limits.reference)  # Mesmo domínio.
     m,n = len(raw),len(population)  # Denominadores.
-    typed,geometric,terms = _quality_counts(m,n,len(comparison) if comparison is not None else 0,domain.continuous,limits)  # Preflight.
+    typed,geometric,terms = _quality_counts(m,n,len(comparison) if comparison is not None else 0,domain.continuous,limits,len(domain.spec.genes)-domain.continuous)  # Preflight.
     start = perf_counter()  # Mede avaliação.
     rz,pz = context.embeddings,tuple(domain.embed(row) for row in population)  # Embedding fixo.
-    train = _quality(domain,raw,population,rz,pz)  # Comparação de ajuste.
+    if _reference_energy is not None:  # Cache privado da execução corrente.
+        _require(type(_reference_energy) is _ReferenceEnergy and _reference_energy.context is context and isfinite(_reference_energy.within) and _reference_energy.within>=0,"TYP-E007")  # Não reutiliza contexto distinto.
+    train = _quality(domain,raw,population,rz,pz,_within=None if _reference_energy is None else _reference_energy.within)  # Comparação de ajuste.
     external = _quality(domain,comparison,population,tuple(domain.embed(r) for r in comparison),pz) if comparison is not None else None  # Comparação externa.
     nearest = tuple(min(dist(p,r) for r in rz) for p in pz)  # Novidade tipada.
     reverse = mean(min(dist(r,p) for p in pz) for r in rz)  # Cobertura reversa.

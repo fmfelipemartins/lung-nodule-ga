@@ -1,0 +1,66 @@
+name: R-SEM9 artificial pilot
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'lung_nodule_ga/semantic_*.py'
+      - 'lung_nodule_ga/typed_*.py'
+      - 'lung_nodule_ga/integration.py'
+      - 'notebooks/Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb'
+      - '.github/workflows/semantic-pilot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semantic-pilot:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout candidate commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify candidate commit
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.13"
+          enable-cache: false
+          require-checksums: true
+          checksum: "f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
+      - name: Install Python
+        run: uv python install 3.11.18
+      - name: Synchronize locked dependencies
+        run: >-
+          uv sync --locked --group dev --group notebook
+          --python 3.11.18 --managed-python --no-python-downloads --no-build
+      - name: Run exclusively artificial R-SEM9 pilot
+        run: >-
+          uv run --no-sync --no-python-downloads
+          python -B -m lung_nodule_ga.semantic_pilot
+          --output "${{ runner.temp }}/sem9-artificial"
+      - name: Execute the R-SEM9 demonstration notebook
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >-
+          uv run --no-sync --no-python-downloads
+          python -B -m lung_nodule_ga.semantic_notebook
+          --report "${{ runner.temp }}/sem9-artificial/report.json"
+          --output "${{ runner.temp }}/sem9-artificial/Lung_Nodule_GA_Demo_SEM9_Artificial_Executed.ipynb"
+          --commit "$CANDIDATE_SHA"
+      - name: Upload aggregate artificial results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sem9-artificial-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sem9-artificial/
+          if-no-files-found: error
+          retention-days: 14

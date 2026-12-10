@@ -46,6 +46,8 @@ _CONTINUOUS = tuple(GeneSpec(f"Nodule {name}", "continuous", None) for name in (
 _ORDINAL = tuple(GeneSpec(f"Nodule {name}", "ordinal", _LEVELS) for name in ("Subtlety", "Sphericity", "Margin", "Lobulation", "Spiculation", "Texture"))  # Preserva ordem declarada.
 _NOMINAL = (GeneSpec("Nodule Internal Structure", "nominal", (1, 2, 3, 4)), GeneSpec("Nodule Calcification", "nominal", (1, 2, 3, 4, 5, 6)))  # Não atribui magnitude.
 _SPECS = {name: RepresentationSpec(name, "0.1-candidate", genes) for name, genes in (("R-GEO", _CONTINUOUS), ("R-SEM", _ORDINAL + _NOMINAL), ("R-MIX", _CONTINUOUS + _ORDINAL + _NOMINAL))}  # Define recortes fixos.
+_SEM9 = (_ORDINAL[0], *_NOMINAL, *_ORDINAL[1:], GeneSpec("Nodule Malignancy", "ordinal", _LEVELS))  # Usa a ordem semântica do CSV e inclui suspeita radiológica.
+_SPECS["R-SEM9"] = RepresentationSpec("R-SEM9", "0.3-candidate", _SEM9)  # Novo recorte sem alterar as representações históricas.
 
 
 def _canonical_spec(spec: RepresentationSpec) -> RepresentationSpec:  # Valida o descritor recebido.
