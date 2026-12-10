@@ -95,3 +95,24 @@ def test_semantic_genealogy(monkeypatch):  # Avaliação do histórico sem nova 
     assert report["proposals"]==report["evaluated"]==32 and report["rejected"]==0  # Contagem.
     assert report["mutated_loci"]==tuple(sum(q.mask[i] for q in result.proposals if q.generation) for i in range(9))  # Genealogia.
     assert all(1<=g["distinct_founder_sources"]<=6 and 0<g["unique_fraction"]<=1 for g in report["history"])  # Agregados válidos.
+
+
+@pytest.mark.parametrize("rows",[(LOW,)*6,(LOW,)*3+(HIGH,)*3,(LOW,HIGH,LOW,HIGH,HIGH,LOW)])  # Constantes e multiplicidades.
+def test_reference_energy_reuse(rows):  # Equivalência com a definição histórica.
+    ctx = _ctx(rows,SEM9)  # Contexto inventado.
+    cache = ev._prepare_reference_energy(ctx,BUDGET)  # Termo único.
+    for pop in ((LOW,),(LOW,HIGH),(HIGH,HIGH,LOW)):  # Vários tamanhos.
+        expected = sem.describe_semantic(ctx,pop,comparison=(LOW,HIGH),budget=BUDGET)  # Caminho histórico.
+        actual = sem.describe_semantic(ctx,pop,comparison=(LOW,HIGH),budget=BUDGET,_reference_energy=cache)  # Reutiliza.
+        assert actual["train"]==expected["train"] and actual["comparison"]==expected["comparison"]  # Igualdade numérica integral.
+        assert actual["quality_distances_computed"]==actual["quality_distances_total"]-len(rows)**2  # Contabilidade.
+    with pytest.raises(typed.TypedError,match="TYP-E007"):  # Não reutiliza outro contexto.
+        sem.describe_semantic(_ctx(rows,SEM9),(LOW,),budget=BUDGET,_reference_energy=cache)  # Mesmo conteúdo, outra identidade.
+
+
+def test_integral_quality_budget():  # Escala analítica sem dados clínicos.
+    budget = replace(BUDGET,quality_distances=25_000_000)  # Limite explícito.
+    logical,_,terms = ev._quality_counts(4817,64,256,0,budget,9)  # Pior papel admissível.
+    assert logical+2016==24_220_481 and terms==187_236  # Oráculo independente.
+    with pytest.raises(typed.TypedError,match="TYP-E004"):  # Limite histórico.
+        ev._quality_counts(4817,64,256,0,BUDGET,9)  # Recusa antes de cálculo.

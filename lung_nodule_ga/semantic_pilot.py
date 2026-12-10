@@ -10,7 +10,8 @@ from random import Random  # Lei artificial reproduzível.
 from statistics import median  # Agrega cinco sementes.
 from tempfile import TemporaryDirectory  # Custódia descartável da fixture.
 
-from . import integration, typed_integration as typed, semantic_baselines as baselines, semantic_evaluation as evaluation  # Motor e avaliação.
+from . import integration, typed_integration as typed, semantic_baselines as baselines, semantic_evaluation as evaluation, typed_evaluation as ev  # Motor e avaliação.
+from math import comb  # Orçamento de dispersão.
 from .curation import curate_records  # Preserva anotações.
 from .demo_selection import DemoSelectionConfig, prepare_demo_reference, _patient_order  # Seleção de referência agrupada.
 from .expansion import expand_records  # Expansão simultânea.
@@ -21,7 +22,8 @@ from .split import SplitConfig, split_records, prepare_partition, validate_parti
 METHODS = ("nsga2","empirical","independent_marginals","joint_discrete","categorical_mixture")  # Ordem M01–M05.
 DOMAIN = typed.TypedDomain(integration._SPECS["R-SEM9"],(),())  # Nove genes, sem medidas contínuas.
 GENES = tuple(g.name for g in DOMAIN.spec.genes)  # Projeção em ordem do CSV.
-VERSION = "sem9-pilot-v0.3-candidate"  # Identifica protocolo tecnológico exploratório.
+VERSION = "sem9-pilot-v0.3-candidate"  # Preserva domínio histórico das sementes.
+FULL_QUALITY_LIMIT = 25_000_000  # Teto explícito do piloto integral.
 
 
 @dataclass(frozen=True)  # Parâmetros da execução.
@@ -38,12 +40,29 @@ class SemanticPlan:  # Configuração inicial do piloto.
     split_seed: int = 20261206  # Segregação artificial.
     fixture_seed: int = 701  # Lei artificial.
     mixture_iterations: int = 100  # Teto do EM.
+    reference_mode: str = "reduced"  # Seleção histórica ou treinamento integral.
 
     def __post_init__(self):  # Valida configuração antes da execução.
+        typed._require(type(self.reference_mode) is str and self.reference_mode in ("reduced","full"),"SEM-P001")  # Modalidade explícita.
         typed._require(type(self.seeds) is tuple and 1<=len(self.seeds)<=5 and all(typed._integer(s,0,2**64-1) for s in self.seeds) and len(set(self.seeds))==len(self.seeds),"SEM-P001")  # Seeds distintas.
         typed._require(typed._integer(self.population,4,64) and typed._integer(self.generations,0,20) and typed._integer(self.reference_target,6,607) and typed._integer(self.reference_maximum,self.reference_target,607),"SEM-P001")  # Limites operacionais.
         typed._require(all(typed._integer(s,0,2**64-1) for s in (self.reference_seed,self.split_seed,self.fixture_seed)) and typed._integer(self.k,1,self.reference_target),"SEM-P001")  # Vizinhança e seeds.
         typed._require(all(typed._number(p) and 0<=p<=1 for p in (self.crossover,self.mutation)) and typed._integer(self.mixture_iterations,1,100),"SEM-P001")  # Operadores e EM.
+
+
+def budget_for_plan(plan):  # Escolhe o orçamento sem modificar os padrões históricos.
+    plan.__post_init__()  # Revalida modalidade.
+    return typed.TypedBudget(quality_distances=FULL_QUALITY_LIMIT) if plan.reference_mode=="full" else typed.TypedBudget()  # Apenas qualidade muda.
+
+
+def select_reference(train,train_receipt,schema,plan):  # Mesma seleção no preflight e no executor.
+    plan.__post_init__()  # Valida modalidade.
+    typed._require(train.partition=="train" and train_receipt.partition=="train","SEM-P002")  # Somente treino.
+    if plan.reference_mode=="full":  # Usa recibo e visão nativos.
+        validate_partition(train,train_receipt,schema)  # Confere vínculo sem selecionar linhas.
+        return train,train_receipt  # Preserva ordem e multiplicidade.
+    reference,receipt,_ = prepare_demo_reference(train,train_receipt,schema,DemoSelectionConfig(plan.reference_seed,plan.reference_target,plan.reference_maximum))  # Caminho histórico.
+    return reference,receipt  # Sem modificar a origem.
 
 
 def derive_seed(seed: int, purpose: str, method: str = "") -> int:  # Fluxos aleatórios separados.
@@ -114,10 +133,21 @@ def run_semantic_pilot(train,train_receipt,validation,validation_receipt,schema,
     validate_partition(validation,validation_receipt,schema)  # Recibos nativos.
     typed._require((train.snapshot_sha256,train.schema_sha256,train.manifest_sha256)==(validation.snapshot_sha256,validation.schema_sha256,validation.manifest_sha256),"SEM-P002")  # Mesma origem.
     typed._require(not ({r[GROUP_BY] for r in train.records}&{r[GROUP_BY] for r in validation.records}),"SEM-P002")  # Disjunção por paciente.
-    reference,receipt,_ = prepare_demo_reference(train,train_receipt,schema,DemoSelectionConfig(plan.reference_seed,plan.reference_target,plan.reference_maximum))  # Referência agrupada.
+    reference,receipt = select_reference(train,train_receipt,schema,plan)  # Uma referência comum aos cinco métodos.
     context,_ = typed.prepare_typed(reference,receipt,schema,representation,recorte="R-SEM9",domain=DOMAIN,budget=budget)  # Ajuste somente R.
     _project(validation.records)  # Valida integralmente o recorte externo antes de gerar.
     allocations = {s:_allocate_roles(validation.records,derive_seed(s,"roles"),plan.population,budget.population) for s in plan.seeds}  # Todos os papéis antes da geração.
+    reference_energy = None  # Comportamento histórico reduzido.
+    if plan.reference_mode=="full":  # Verifica a agenda integral antes do cálculo quadrático.
+        m,n = receipt.sample_count,plan.population  # Denominadores efetivos.
+        typed._preflight(typed.TypedConfig(n,plan.generations,plan.seeds[0],plan.k,plan.crossover,plan.mutation,0.),m,budget,0)  # Fitness inalterado.
+        for (v1,v2,v3,v4),_ in allocations.values():  # Todos os papéis já alocados.
+            a,b,c,d = map(len,(v1,v2,v3,v4))  # Cardinalidades.
+            base,_,_ = ev._quality_counts(m,n,b,0,budget,9)  # Custo lógico.
+            typed._require(base+comb(n,2)<=budget.quality_distances,"TYP-E004")  # Inclui dispersão.
+            for fit_size,test_size,auc in ((a+n,c+n,c*n),(a+b,c+d,c*d)):  # Métodos e controles.
+                typed._require(fit_size*test_size<=budget.knn_distances and evaluation.STEPS*fit_size*171<=evaluation.MAX_GRADIENT_TERMS and auc<=budget.auc_pairs,"TYP-E004")  # Discriminação.
+        reference_energy = ev._prepare_reference_energy(context,budget)  # Uma vez por execução, sem alterar a métrica.
     conditions,controls,fits = [],[],[]  # Relatórios completos.
     for seed in plan.seeds:  # Uma condição por método e seed.
         (v1,v2,v3,v4),patients = allocations[seed]  # Papéis separados.
@@ -128,7 +158,7 @@ def run_semantic_pilot(train,train_receipt,validation,validation_receipt,schema,
             fit_seed,test_seed = (derive_seed(seed,purpose,method) for purpose in ("discriminator_fit","discriminator_test"))  # Fluxos separados.
             fit,fit_info = _generate(context,model,method,fit_seed,plan,budget)  # Geração para treino discriminativo.
             test,test_info = _generate(context,model,method,test_seed,plan,budget)  # Geração para teste.
-            quality = evaluation.describe_semantic(context,test,comparison=v2,budget=budget)  # População integral.
+            quality = evaluation.describe_semantic(context,test,comparison=v2,budget=budget,_reference_energy=reference_energy)  # População integral.
             discrimination = evaluation.discriminate_semantic(context,v1,fit,v3,test,budget=budget)  # Ajuste e teste disjuntos.
             conditions.append({"seed":seed,"method":method,"fit_seed":fit_seed,"test_seed":test_seed,"generation_fit":fit_info,"generation_test":test_info,"quality":quality,"discrimination":discrimination})  # Somente agregados.
         for control,positive_fit,positive_test in (("negative",v2,v4),("positive",_positive(v2),_positive(v4))):  # Controles externos.
@@ -138,7 +168,10 @@ def run_semantic_pilot(train,train_receipt,validation,validation_receipt,schema,
             controls.append({"seed":seed,"control":control,"role_patients":patients,"metrics":metrics,"diagnostic_pass":checks})  # Preserva resultados negativos.
     expected = len(plan.seeds)*len(METHODS)  # Cardinalidade.
     typed._require(len(conditions)==expected and len(controls)==2*len(plan.seeds),"SEM-P004")  # Sem saída parcial.
-    return {"protocol":VERSION,"representation":"R-SEM9","plan":asdict(plan),"reference_size":receipt.sample_count,"reference_patients":receipt.patient_count,"validation_size":validation_receipt.sample_count,"validation_patients":validation_receipt.patient_count,"conditions":conditions,"controls":controls,"mixture_fits":fits,"medians":_medians(conditions),"flow_count":2*expected,"final_individual_count":2*expected*plan.population,"evolution_count":2*len(plan.seeds),"holdout_used":False}  # Relatório agregado.
+    report = {"protocol":VERSION,"representation":"R-SEM9","plan":asdict(plan),"reference_size":receipt.sample_count,"reference_patients":receipt.patient_count,"validation_size":validation_receipt.sample_count,"validation_patients":validation_receipt.patient_count,"conditions":conditions,"controls":controls,"mixture_fits":fits,"medians":_medians(conditions),"flow_count":2*expected,"final_individual_count":2*expected*plan.population,"evolution_count":2*len(plan.seeds),"holdout_used":False}  # Relatório agregado.
+    if reference_energy is not None:  # Separa custo único e avaliações subsequentes.
+        report["reference_energy_work"] = {"distances":receipt.sample_count**2,"seconds":reference_energy.seconds}  # Nenhum perfil ou termo privado exportado.
+    return report  # Completo.
 
 
 def _fixture(path,schema,patients,seed):  # Lei inventada, independente de qualquer CSV real.
@@ -179,7 +212,7 @@ def run_artificial(*,plan=SemanticPlan(),patients=512):  # Único ingresso usado
         split = split_records(curated,schema,SplitConfig(plan.split_seed,(70,15,15)))  # Grupos 70:15:15.
         train,train_receipt = prepare_partition(curated,split,schema,"train")  # Somente treino.
         validation,validation_receipt = prepare_partition(curated,split,schema,"validation")  # Somente validação.
-        report = run_semantic_pilot(train,train_receipt,validation,validation_receipt,schema,representation,plan=plan)  # Reserva não entregue.
+        report = run_semantic_pilot(train,train_receipt,validation,validation_receipt,schema,representation,plan=plan,budget=budget_for_plan(plan))  # Reserva não entregue.
     report["source"] = {"kind":"artificial","patients":patients,"source_records":patients,"annotations":patients*4,"split_weights":(70,15,15)}  # Proveniência da fixture.
     return report  # Agregados artificiais.
 

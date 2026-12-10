@@ -74,3 +74,13 @@ def test_local_insufficient_roles(fixture_csv):  # Sem geração antes da aloca�
     raw,schema,rep = fixture_csv  # Origem artificial.
     with pytest.raises(typed.TypedError,match="SEM-P003"):  # Validação tem 48 anotações.
         local._prepare(raw,schema,rep,replace(PLAN,population=16),BUDGET)  # Quatro papéis de 16 são inviáveis.
+
+
+def test_local_full_reference(fixture_csv):  # Preflight artificial, nenhum CSV real.
+    raw,schema,rep = fixture_csv  # Origem inventada.
+    plan = replace(PLAN,reference_mode="full")  # Modalidade integral.
+    audit,inputs = local._prepare(raw,schema,rep,plan,pilot.budget_for_plan(plan))  # Recibo nativo.
+    assert audit["state"]=="READY" and audit["domain_checks"]["reference"]==audit["domain_checks"]["train"]  # Integral.
+    assert audit["reference_sha256"]==inputs[1].partition_sha256 and audit["reference_patients"]==audit["train_patients"]  # Identidade.
+    assert audit["plan"]["reference_mode"]=="full" and audit["patient_overlap"]==0  # Configuração e segregação.
+    assert not audit["holdout_materialized_for_evaluation"]  # Reserva preservada.

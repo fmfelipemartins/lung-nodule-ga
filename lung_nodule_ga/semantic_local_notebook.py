@@ -30,6 +30,10 @@ def _validate_completed(report,preflight,terminal,started,report_hash,preflight_
     _require(provenance["commit"]==started["metadata"]["commit"] and provenance["preflight_sha256"]==preflight_hash and provenance["manifest_sha256"]==preflight["manifest_sha256"] and provenance["reference_sha256"]==preflight["reference_sha256"])  # Identidade.
     _require(report["source"]["csv_sha256"]==preflight["csv_sha256"] and report["plan"]==preflight["plan"] and report["reference_patients"]==preflight["reference_patients"] and report["validation_patients"]==preflight["validation_patients"])  # Contrato.
     _require(report["reference_size"]==preflight["domain_checks"]["reference"]["annotations"] and report["validation_size"]==preflight["domain_checks"]["validation"]["annotations"])  # Cardinalidades.
+    mode = report["plan"].get("reference_mode","reduced")  # Relatórios históricos continuam legíveis.
+    _require(mode in ("reduced","full"))  # Modalidade conhecida.
+    if mode=="full":  # Confere a referência integral declarada.
+        _require(report["reference_size"]==preflight["domain_checks"]["train"]["annotations"] and report["reference_patients"]==preflight["train_patients"])  # Mesmos totais do treino.
     _require(all(report["source"][k]==preflight[k] for k in ("patients","source_records","annotations","split_weights")))  # Origem agregada.
     _require(all(terminal[k]==report[k] for k in ("flow_count","final_individual_count")) and terminal["conditions"]==len(report["conditions"]) and terminal["controls"]==len(report["controls"]))  # Contabilidade.
     for method in METHODS:  # Todos os métodos.
@@ -90,6 +94,11 @@ def render(directory: Path,expected_sha256: str) -> dict:  # Não executa evolu�
     from nbclient import NotebookClient  # Kernel local.
     source = local.ROOT/"notebooks"/"Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb"  # Fonte sem resultados.
     notebook = _real_template(nbformat.read(source,as_version=4))  # Adaptação local.
+    if report["plan"].get("reference_mode","reduced")=="full":  # Só explicita a referência na mesma célula.
+        phrase = "O relatório conserva as cardinalidades efetivas da referência R e da validação."  # Texto já existente.
+        _require(sum(c.source.count(phrase) for c in notebook.cells)==1)  # Sem mudança estrutural.
+        for cell in notebook.cells:  # Mantém todas as células.
+            cell.source = cell.source.replace(phrase,"A referência R utiliza integralmente a partição de treinamento. "+phrase)  # Modalidade efetiva.
     nbformat.validate(notebook)  # Estrutura.
     env = dict(os.environ,LUNG_NODULE_GA_SEM9_LOCAL_RUN=str(directory),LUNG_NODULE_GA_SEM9_REPORT_SHA256=digest,MPLBACKEND="Agg")  # Pin obrigatório no kernel.
     executed = NotebookClient(notebook,timeout=120,kernel_name="python3",allow_errors=False,resources={"metadata":{"path":str(local.ROOT)}}).execute(env=env)  # Somente leitura.

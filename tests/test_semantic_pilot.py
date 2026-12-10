@@ -48,3 +48,29 @@ def test_semantic_pilot_rejects_bad_plan():  # Sem parâmetros arbitrários.
         replace(PLAN,population=65)  # Recusa.
     with pytest.raises(typed.TypedError,match="SEM-P003"):  # Fixture insuficiente para quatro papéis.
         pilot.run_artificial(plan=replace(PLAN,population=16),patients=40)  # Não gera antes de alocar.
+
+
+def test_semantic_full_above_reduced_limit():  # Fixture acima de 607, sem dados reais.
+    plan = replace(PLAN,reference_mode="full",generations=0,mixture_iterations=2)  # Agenda pequena.
+    reduced = pilot.run_artificial(plan=replace(plan,reference_mode="reduced"),patients=240)  # Controle histórico.
+    full = pilot.run_artificial(plan=plan,patients=240)  # 672 anotações de treino.
+    assert full["reference_size"]==672 and full["reference_patients"]==168  # Todos os grupos.
+    assert reduced["reference_size"]==32 and full["flow_count"]==reduced["flow_count"]==10  # Mesma agenda.
+    assert full["reference_energy_work"]["distances"]==672**2  # Termo único.
+    for a,b in zip(reduced["conditions"],full["conditions"],strict=True):  # Todos os métodos.
+        assert (a["fit_seed"],a["test_seed"])==(b["fit_seed"],b["test_seed"])  # Sementes preservadas.
+        assert a["discrimination"]["role_sizes"]==b["discrimination"]["role_sizes"]  # Papéis preservados.
+        assert b["quality"]["quality_distances_total"]-b["quality"]["quality_distances_computed"]==672**2  # Custo separado.
+    for a,b in zip(reduced["controls"],full["controls"],strict=True):  # Controles não dependem de R.
+        assert a["role_patients"]==b["role_patients"] and a["diagnostic_pass"]==b["diagnostic_pass"]  # Mesmos papéis.
+        assert all(a["metrics"][k]==b["metrics"][k] for k in ("knn","logistic"))  # Equivalência exata.
+
+
+def test_full_budget_and_mode():  # Limites explícitos e regressão.
+    assert pilot.budget_for_plan(PLAN)==typed.TypedBudget()  # Padrão preservado.
+    budget = pilot.budget_for_plan(replace(PLAN,reference_mode="full"))  # Teto novo.
+    assert budget==replace(typed.TypedBudget(),quality_distances=25_000_000)  # Só qualidade muda.
+    with pytest.raises(typed.TypedError,match="SEM-P001"):  # Modalidade desconhecida.
+        replace(PLAN,reference_mode="automatic")  # Não seleciona automaticamente.
+    with pytest.raises(typed.TypedError,match="TYP-E004"):  # Teto continua finito.
+        replace(budget,quality_distances=25_000_001)  # Recusa.

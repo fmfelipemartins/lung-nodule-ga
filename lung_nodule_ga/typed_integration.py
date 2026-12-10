@@ -108,7 +108,7 @@ class TypedDomain:  # Domínio de emissão.
         return tuple(values)  # Congela embedding.
 
 
-_LIMITS = {"reference":(6,8192),"population":(2,256),"generations":(0,1000),"proposals":(1,100000),"fitness_distances":(1,10000000),"dominance_pairs":(0,20000000),"profiles":(1,8192),"mean_terms":(0,49152),"covariance_terms":(0,147456),"factorizations":(0,8193),"sampling_attempts":(1,6400),"quality_distances":(1,10000000),"contingency_terms":(1,1000000),"knn_distances":(1,1000000),"gradient_terms":(1,3000000),"auc_pairs":(1,1000000)}  # Tetos do contrato.
+_LIMITS = {"reference":(6,8192),"population":(2,256),"generations":(0,1000),"proposals":(1,100000),"fitness_distances":(1,10000000),"dominance_pairs":(0,20000000),"profiles":(1,8192),"mean_terms":(0,49152),"covariance_terms":(0,147456),"factorizations":(0,8193),"sampling_attempts":(1,6400),"quality_distances":(1,25000000),"contingency_terms":(1,1000000),"knn_distances":(1,1000000),"gradient_terms":(1,3000000),"auc_pairs":(1,1000000)}  # Tetos do contrato.
 
 
 @dataclass(frozen=True)  # Configuração de engenharia.

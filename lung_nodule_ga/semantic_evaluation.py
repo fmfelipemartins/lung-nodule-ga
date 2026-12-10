@@ -26,7 +26,7 @@ def _frequencies(domain, rows):  # Frequências marginais em ordem canônica.
 
 
 @typed._guard("TYP-E007")  # Não retorna avaliação parcial.
-def describe_semantic(context, population, *, comparison=None, budget):  # Complementa as métricas tipadas.
+def describe_semantic(context, population, *, comparison=None, budget, _reference_energy=None):  # Complementa as métricas tipadas.
     _require_sem9(context)  # R-SEM9.
     limits = typed._budget(context,budget)  # Limites efetivos.
     rows = typed._raw(context,limits)  # Referência de ajuste congelada.
@@ -39,11 +39,13 @@ def describe_semantic(context, population, *, comparison=None, budget):  # Compl
     internal_pairs = comb(n,2)  # Pares não ordenados, incluindo duplicatas.
     typed._require(base+internal_pairs <= limits.quality_distances,"TYP-E004")  # Preflight da métrica adicional.
     start = perf_counter()  # Mede avaliação completa.
-    report = ev.describe_typed(context,population,comparison=comparison,budget=budget)  # Fidelidade, novidade e cobertura.
+    report = ev.describe_typed(context,population,comparison=comparison,budget=budget,_reference_energy=_reference_energy)  # Fidelidade, novidade e cobertura.
     embeddings = tuple(domain.embed(row) for row in population)  # Representação para dispersão.
     report["internal_distance_mean"] = mean(dist(a,b) for a,b in combinations(embeddings,2)) if internal_pairs else None  # Distância média intrapopulacional.
     report["internal_pairs"] = internal_pairs  # Denominador explícito.
-    report["quality_distances_total"] = report["quality_distances"]+internal_pairs  # Inclui nova métrica.
+    report["quality_distances_total"] = report["quality_distances"]+internal_pairs  # Custo lógico, inclui dispersão.
+    if _reference_energy is not None:  # Termo único calculado separadamente.
+        report["quality_distances_computed"] = report["quality_distances_total"]-m*m  # Custo efetivamente calculado nesta avaliação.
     report["frequencies"] = {"reference":_frequencies(domain,rows),"population":_frequencies(domain,population),"comparison":_frequencies(domain,comparison) if comparison is not None else None}  # Frequências por gene.
     report["train"]["profile_tv"] = ev._tv(rows,population)  # TV conjunta de nove genes.
     if comparison is not None:  # Comparação independente.

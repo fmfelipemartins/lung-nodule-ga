@@ -14,7 +14,6 @@ import sys  # Ambiente Python.
 
 from . import loader, semantic_pilot as pilot, semantic_evaluation as evaluation, typed_integration as typed, typed_evaluation as ev  # Infraestrutura já testada.
 from .curation import curate_records  # Preserve-only.
-from .demo_selection import DemoSelectionConfig, prepare_demo_reference  # Prefixo de pacientes inteiros.
 from .expansion import expand_records  # Expansão posicional.
 from .pilot_local import _read_source, _contracts  # Leitura privada existente.
 from . import pilot_persistence as archive  # Proteção de destinos.
@@ -69,7 +68,7 @@ def _prepare(raw: bytes,schema: dict,representation: dict,plan: pilot.SemanticPl
     typed._require(overlap==0 and split.report.complete_coverage,"SEM-L004")  # Nenhuma sobreposição.
     train,train_receipt = prepare_partition(curated,split,schema,"train")  # Somente treino.
     validation,validation_receipt = prepare_partition(curated,split,schema,"validation")  # Somente validação.
-    reference,receipt,_ = prepare_demo_reference(train,train_receipt,schema,DemoSelectionConfig(plan.reference_seed,plan.reference_target,plan.reference_maximum))  # Seleção independente dos valores semânticos.
+    reference,receipt = pilot.select_reference(train,train_receipt,schema,plan)  # Mesma modalidade do executor.
     checks = {"train":_domain_counts(train.records),"reference":_domain_counts(reference.records),"validation":_domain_counts(validation.records)}  # Inspeção mecânica dos conjuntos admitidos.
     audit = {"state":"BLOCKED","plan":asdict(plan),"budget":asdict(budget),"source_records":ingestion.report.record_count,"annotations":len(curated.records),"patients":split.report.patient_count,"csv_sha256":sha256(raw).hexdigest(),"split_strategy":config.strategy,"split_weights":config.partition_weights,"manifest_sha256":train_receipt.manifest_sha256,"reference_sha256":receipt.partition_sha256,"validation_sha256":validation_receipt.partition_sha256,"train_patients":train_receipt.patient_count,"reference_patients":receipt.patient_count,"validation_patients":validation_receipt.patient_count,"domain_checks":checks,"patient_overlap":overlap,"holdout_materialized_for_evaluation":False,"curation":"preserve-only","semantic_alignment_confirmed":False,"warnings_ingestion":ingestion.report.warning_counts,"role_sizes":[],"blocking_reason":None}  # Evidências locais.
     inputs = (train,train_receipt,validation,validation_receipt,schema,representation)  # Não devolve holdout.
@@ -101,14 +100,15 @@ def _write_json(directory: Path,name: str,value: dict) -> str:  # Persistência 
     return sha256(data).hexdigest()  # Integridade dos bytes escritos.
 
 
-def run_local(csv_path: Path,output: Path,*,execute: bool=False) -> dict:  # Entrada explícita, fora da CI.
+def run_local(csv_path: Path,output: Path,*,execute: bool=False,reference_mode: str="reduced") -> dict:  # Entrada explícita, fora da CI.
     _local_only()  # Antes de qualquer leitura de pesquisa.
     _destination(output)  # Antes de criar arquivos.
     metadata = _metadata()  # Checkout efetivo.
     schema,representation = _contracts()  # Contratos do checkout.
     expected = schema["historical_reference"]["sha256"]  # Fixa a origem histórica conhecida.
     raw = _read_source(csv_path,expected,loader.IngestionLimits())  # Lê uma vez e confere hash.
-    plan,budget = pilot.SemanticPlan(),typed.TypedBudget()  # Sem ajuste de parâmetros pela validação.
+    plan = pilot.SemanticPlan(reference_mode=reference_mode)  # Modalidade explícita, sem alterar as sementes.
+    budget = pilot.budget_for_plan(plan)  # Sem ajuste adaptativo.
     output.mkdir(exist_ok=False)  # Reserva execução única.
     _ordinary(output,directory=True)  # Confere destino regular.
     started = {"state":"STARTED","mode":"execute" if execute else "preflight","utc":datetime.now(timezone.utc).isoformat(),"metadata":metadata,"representation":"R-SEM9","source_kind":"real-local-protected"}  # Registro inicial.
@@ -136,9 +136,10 @@ def main() -> None:  # CLI sem transmissão de dados.
     parser.add_argument("--csv",type=Path,required=True)  # Origem explícita, caminho absoluto.
     parser.add_argument("--output",type=Path,required=True)  # Diretório novo pilot-real-* fora do checkout.
     parser.add_argument("--execute",action="store_true")  # Default apenas preflight.
+    parser.add_argument("--reference-mode",choices=("reduced","full"),default="reduced")  # Integral por opção explícita.
     args = parser.parse_args()  # Argumentos.
     try:  # Não imprime dados clínicos em erros.
-        result = run_local(args.csv,args.output,execute=args.execute)  # Execução local.
+        result = run_local(args.csv,args.output,execute=args.execute,reference_mode=args.reference_mode)  # Execução local.
         print(json.dumps(result,allow_nan=False))  # Estado, hashes e contagens, sem métricas.
         if result["state"]=="BLOCKED":  # Bloqueio de domínio.
             raise SystemExit(2)  # Inspeção privada necessária.
