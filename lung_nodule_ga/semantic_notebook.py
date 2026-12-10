@@ -9,6 +9,34 @@ from pathlib import Path  # Arquivos locais.
 from .semantic_pilot import METHODS, VERSION  # Contrato, sem execução experimental.
 
 
+def configuration_rows(report: dict) -> list[tuple[str, object, str]]:  # Apresentação, sem modificar o relatório.
+    plan = report["plan"]  # Configuração registrada.
+    mode = plan.get("reference_mode", "reduced")  # Relatórios anteriores ao campo usavam seleção reduzida.
+    kind = report["source"]["kind"]  # Origem declarada.
+    if mode not in ("reduced", "full") or kind not in ("artificial", "real-local-protected"):  # Recusa rótulos desconhecidos.
+        raise ValueError("SEM-N001")  # Não infere aplicabilidade.
+    size = report["reference_size"]  # Cardinalidade efetiva, não alvo.
+    if type(size) is not int or size < 1:  # Exige contagem positiva.
+        raise ValueError("SEM-N002")  # Não inventa cardinalidade.
+    labels = {  # Explicita o escopo de cada parâmetro.
+        "seeds": "Ativo — sementes principais",  # Agenda gerativa.
+        "population": "Ativo — tamanho por fluxo",  # População.
+        "generations": "Ativo — NSGA-II",  # Evolução.
+        "reference_target": "Não seleciona R em full; valida k" if mode == "full" else "Ativo — alvo da seleção reduzida",  # Não confunde alvo e cardinalidade.
+        "reference_maximum": "Não limita R em full; valida configuração" if mode == "full" else "Ativo — teto da seleção reduzida",  # Limite operacional da seleção.
+        "reference_seed": "Não seleciona R em full" if mode == "full" else "Ativo — ordem de pacientes na seleção reduzida",  # Semente da seleção.
+        "k": "Ativo — vizinhança de suporte",  # Suporte empírico.
+        "crossover": "Ativo — NSGA-II",  # Cruzamento.
+        "mutation": "Ativo — NSGA-II, por gene",  # Mutação.
+        "split_seed": "Ativo — segregação por paciente",  # Particionamento.
+        "fixture_seed": "Ativo — origem artificial" if kind == "artificial" else "Não aplicado — exclusivo da origem artificial",  # Não usado no CSV real.
+        "mixture_iterations": "Ativo — teto do EM da mistura",  # Método M05.
+    }  # Somente rótulos de consulta.
+    rows = [("reference_mode", mode, "Ativo — modalidade da referência" if "reference_mode" in plan else "Modalidade histórica implícita"), ("reference_size", size, "Tamanho efetivo de R — anotações")]  # Destaque inicial.
+    rows.extend((key, value, labels.get(key, "Registrado — aplicabilidade não especificada")) for key, value in plan.items() if key != "reference_mode")  # Conserva todos os valores do plano.
+    return rows  # Nova tabela, sem efeitos colaterais.
+
+
 def validate_report(report: dict) -> None:  # Entrada pública artificial permanece restrita.
     _validate_structure(report,"artificial")  # Não admite relatórios reais na CI.
 
