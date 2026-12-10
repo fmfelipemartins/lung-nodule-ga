@@ -28,13 +28,16 @@ O protocolo preserva população 64, 20 gerações, cinco sementes, alocação e
 
 ### Demonstração R-SEM9
 
+**[Notebook real integral — edição de agregados renderizada](notebooks/Lung_Nodule_GA_Demo_SEM9_Real_Agregados.ipynb).** Edição de consulta do piloto com referência integral de treinamento (4.817 anotações), 31 células, 16 tabelas e nove figuras incorporadas, incluindo V08 (frequências reais e sintéticas) e V11 (avaliação discriminativa dos cinco métodos). Não executar as células: o notebook não contém o executor nem requer o acervo privado para visualização. As figuras preservam os pixels da execução original; os resultados são exploratórios. Distribuição pública desta edição específica ratificada pelo pesquisador em 10/12/2026, observadas as condições de uso e exigências institucionais aplicáveis. Publicação documental posterior à tag v0.3.0, sem alteração da implementação científica. [Registro de consolidação e auditoria](docs/governanca/REGISTRO_CONSOLIDACAO_SEM9_09B.md).
+
+
 O [template artificial](notebooks/Lung_Nodule_GA_Demo_SEM9_Artificial.ipynb) tem 31 células, 13 de código e nove visualizações, sem saídas gravadas. O [workflow artificial](.github/workflows/semantic-pilot.yml) produz seu próprio relatório e executa o notebook com fixtures inventadas, sem CSV real. Para reprodução, utilizar o [guia do ambiente](docs/REPRODUCAO_DO_AMBIENTE.md) e as instruções do workflow, em diretório temporário dedicado e novo. O módulo `semantic_local` oferece pré-verificação por padrão e exige `--execute` para a execução autorizada; `--reference-mode full` utiliza todo o treino. O módulo `semantic_local_notebook` renderiza a partir do relatório local concluído e de seu SHA-256, sem repetir a geração. As duas operações reais exigem custódia local autorizada. A análise A/B permanece interna, fora do notebook.
 
 ### Evidência tecnológica e governança
 
 O candidato final `be6fef1aa0106811655f14ac5027e1e09268adb3` foi aprovado na [Infrastructure CI 48466704980](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48466704980) (1.538 casos artificiais por plataforma) e no [piloto artificial 48466704990](https://github.com/fmfelipemartins/lung-nodule-ga/actions/runs/48466704990), com igualdade das 70 medianas artificiais em relação à execução anterior. O conteúdo integrado é idêntico ao validado. A Etapa 09B foi encerrada; o [registro operacional](docs/governanca/REGISTRO_CONSOLIDACAO_SEM9_09B.md) e o [protocolo](docs/metodologia/PROTOCOLO_SEM9_09B.md) preservam evidências e limites. A reconciliação dos ambientes (10.5) está em andamento, sem nova execução científica.
 
-A visibilidade pública do repositório é deliberada pelo pesquisador. Ela não amplia as autorizações de distribuição de artefatos reais. Dados brutos, derivados, relatórios, notebook real R-SEM9 e comparação A/B permanecem em custódia local. A autorização inicialmente privada da edição agregada histórica R-GEO foi ratificada pelo pesquisador para distribuição pública em 10/12/2026, exclusivamente para a edição existente, observadas as condições aplicáveis (PP07/PP10). Não presumir autorização para outros artefatos, conformidade ética ou anonimização.
+A visibilidade pública do repositório é deliberada pelo pesquisador. Ela não amplia as autorizações de distribuição de artefatos reais. Dados brutos, derivados individuais, relatórios protegidos, notebook real R-SEM9 original e comparação A/B permanecem em custódia local. A edição agregada R-SEM9 especificamente ratificada é uma exceção documental adicional à edição histórica R-GEO. A autorização inicialmente privada da edição agregada histórica R-GEO foi ratificada pelo pesquisador para distribuição pública em 10/12/2026, exclusivamente para a edição existente, observadas as condições aplicáveis (PP07/PP10). Não presumir autorização para outros artefatos, conformidade ética ou anonimização.
 
 [Notas e evidências da v0.3.0](docs/RELEASE_NOTES_V030.md) · [Política de proteção](docs/governanca/POLITICA_PROTECAO_DADOS.md)
 
@@ -110,11 +113,11 @@ São 1.494 casos distintos e 2.988 aprovações nas duas plataformas, não execu
 
 - `lung_nodule_ga/`: implementação da preparação de dados, motores e piloto.
 - `tests/`: verificações com fixtures artificiais.
-- `notebooks/`: demonstração artificial e edição de consulta de resultados reais agregados, com autorização específica de distribuição, limitada à edição histórica existente.
+- `notebooks/`: demonstração artificial e edição de consulta de resultados reais agregados, com autorização específica de distribuição, limitada às duas edições agregadas especificamente ratificadas.
 - `docs/`: contratos, protocolos, decisões, evidências e legado.
 - `.github/workflows/`: integração contínua.
 
-Dados brutos, processados, sintéticos derivados de dados reais, configurações privadas, notebooks reais originais e acervos protegidos não integram o escopo versionável nem a CI. A edição de consulta de agregados é uma exceção documental restrita, sem acesso a dados individuais e sem ampliação automática de autorização. A política PP01–PP10 permanece aplicável; exclusão do Git não equivale a anonimização ou controle de acesso.
+Dados brutos, processados, sintéticos derivados de dados reais, configurações privadas, notebooks reais originais e acervos protegidos não integram o escopo versionável nem a CI. As edições de consulta de agregados são exceções documentais restritas, sem acesso a dados individuais e sem ampliação automática de autorização. A política PP01–PP10 permanece aplicável; exclusão do Git não equivale a anonimização ou controle de acesso.
 
 [Roadmap](docs/governanca/ROADMAP_DO_PROJETO.md) · [Decisões científicas](docs/governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md) · [Contexto científico](docs/governanca/CONTEXTO_CIENTIFICO_DO_PROJETO.md) · [Proveniência](docs/dados/PROVENIENCIA_DO_DATASET.md) · [Referências](docs/governanca/REFERENCIAS_OFICIAIS_DO_PROJETO.md) · [Política de proteção](docs/governanca/POLITICA_PROTECAO_DADOS.md) · [Reprodução](docs/REPRODUCAO_DO_AMBIENTE.md) · [Matriz experimental](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit)
 

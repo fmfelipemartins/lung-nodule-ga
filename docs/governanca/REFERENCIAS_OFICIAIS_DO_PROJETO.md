@@ -196,3 +196,11 @@ Fontes canônicas: [PR #35](https://github.com/fmfelipemartins/lung-nodule-ga/pu
 | Baseline anterior | [v0.2.0](https://github.com/fmfelipemartins/lung-nodule-ga/releases/tag/v0.2.0) |
 
 GitHub permanece fonte canônica; a documentação em main é atualizável, a tag é a fotografia da distribuição. Nenhuma revisão bibliográfica nova ou transferência de acervo real decorre deste índice. Matriz, Drive, contexto ChatGPT e aplicação local serão reconciliados nas atividades 10.5 restantes.
+
+## Referência demonstrativa posterior à tag — R-SEM9 real (10/12/2026)
+
+- [edição agregada R-SEM9](../../notebooks/Lung_Nodule_GA_Demo_SEM9_Real_Agregados.ipynb): edição de consulta da referência integral, com 16 tabelas e nove figuras renderizadas, derivada da execução original sem nova geração. [Commit de publicação na branch dedicada](https://github.com/fmfelipemartins/lung-nodule-ga/commit/6a6a215a9ca59a41c3000f4f3ca7b5bac1003e6e).
+- [Registro da revisão e autorização](REGISTRO_CONSOLIDACAO_SEM9_09B.md#edição-agregada-real-integral--revisão-e-distribuição-específica-10122026).
+- [Diário de pesquisa — reconciliação anterior](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit#gid=1512&range=A111:L115).
+
+O snapshot v0.3.0 permanece congelado; consultar a documentação corrente para a edição posterior à tag. A ratificação é específica à edição agregada auditada, observadas as condições de uso e exigências institucionais aplicáveis; não constitui certificação independente de conformidade, anonimização ou validação clínica. PP01–PP10 e DC013 permanecem aplicáveis. CSV, derivados individuais, notebook original, relatórios privados, recibo local e comparação A/B permanecem protegidos. Nenhuma nova geração, alteração de fitness, protocolo, dependências, holdout ou tag.
