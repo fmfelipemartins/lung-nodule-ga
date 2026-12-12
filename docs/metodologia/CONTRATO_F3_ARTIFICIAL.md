@@ -1,5 +1,7 @@
 # Lung Nodule GA — Contrato técnico candidato F3 artificial
 
+**Adendo de delimitação — 12/12/2026.** Conforme [DC016](../governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026), as referências históricas à Iris e aos identificadores TR documentam exclusivamente a origem de escolhas de engenharia, não fundamentação científica, validação metodológica ou evidência do mestrado. O corpo original deste documento é preservado como registro de sua data. Métodos e condições próprias do Lung Nodule GA requerem fundamentação independente na literatura pertinente e evidências do domínio. Nenhum parâmetro, protocolo, condição experimental, critério de aceite ou resultado é alterado por este adendo; não há autorização de reexecução, acesso ao holdout ou divulgação.
+
 **Revisão:** 0.1 · 06/12/2026 · **Estado:** contrato aprovado pelo pesquisador para implementação artificial; candidato a integração.  
 **Base canônica:** `1af6c6aad44cee7431680304a887d1499417db27` (PR #20).  
 **Revisão prospectiva:** [PR #21](https://github.com/fmfelipemartins/lung-nodule-ga/pull/21), candidato `36393426b99c544bfdadcc2ee4674c512021b981`. A implementação só poderá começar após integração autorizada do adendo do roadmap.  

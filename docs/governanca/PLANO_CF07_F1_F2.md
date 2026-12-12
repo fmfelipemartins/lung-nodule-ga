@@ -1,5 +1,7 @@
 # Lung Nodule GA — Transição CF07 → F1/F2
 
+**Adendo de delimitação — 12/12/2026.** Conforme [DC016](REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026), as referências históricas à Iris e aos identificadores TR documentam exclusivamente a origem de escolhas de engenharia, não fundamentação científica, validação metodológica ou evidência do mestrado. O corpo original deste documento é preservado como registro de sua data. Métodos e condições próprias do Lung Nodule GA requerem fundamentação independente na literatura pertinente e evidências do domínio. Nenhum parâmetro, protocolo, condição experimental, critério de aceite ou resultado é alterado por este adendo; não há autorização de reexecução, acesso ao holdout ou divulgação.
+
 **Aceite posterior — 06/12/2026:** o pesquisador aprovou expressamente esta minuta, as escolhas metodológicas provisórias e a revisão proposta do roadmap; autorizou publicação em branch, PR, CI e preparação do contrato F3 artificial. O corpo abaixo preserva a fotografia histórica anterior ao aceite. Não é protocolo congelado, autorização de execução real ou autorização de merge. A permissão de prototipação artificial só se torna operante após integração autorizada da revisão do roadmap.
 
 **Data:** 06/12/2026 · **Revisão:** 0.1 (minuta de trabalho, não publicada)  
