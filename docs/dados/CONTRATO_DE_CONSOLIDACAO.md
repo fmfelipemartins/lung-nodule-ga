@@ -1,5 +1,7 @@
 # Contrato de consolidação da Fundação de Dados — LNG-D001
 
+**Adendo de delimitação — 12/12/2026.** Conforme [DC016](../governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026), as referências históricas à Iris e aos identificadores TR documentam exclusivamente a origem de escolhas de engenharia, não fundamentação científica, validação metodológica ou evidência do mestrado. O corpo original deste documento é preservado como registro de sua data. Métodos e condições próprias do Lung Nodule GA requerem fundamentação independente na literatura pertinente e evidências do domínio. Nenhum parâmetro, protocolo, condição experimental, critério de aceite ou resultado é alterado por este adendo; não há autorização de reexecução, acesso ao holdout ou divulgação.
+
 **Revisão 0.1 (minuta tecnológica) · 05/12/2026 · G-B8-01/02**
 
 ## 1. Escopo e governança

@@ -1,5 +1,7 @@
 # Roadmap — Lung Nodule GA
 
+**Delimitação científica — 12/12/2026.** A [DC016](REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026) exclui o percurso Iris da investigação do mestrado. Os registros Genesis, ACL e demais marcos anteriores são mantidos como fotografias históricas de aprendizagem, organização e engenharia. Não se altera o roadmap experimental, seus portões ou os resultados próprios do Lung Nodule GA. A identidade científica será fundamentada independentemente; nenhuma etapa ou novo experimento se considera concluído por este adendo.
+
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
 **Revisão candidata:** 0.15 · 06/12/2026 — P002/P010 e portões revisados **[MINUTA — não vigente]**
@@ -8,7 +10,7 @@
 
 ## 1. Finalidade e estado
 
-Plano incremental, sem cronograma de datas ou releases prometidas. As versões e etapas futuras são propostas sujeitas a revisão científica. Não confundir tarefas de engenharia com experimentos de pesquisa. Nenhum ID histórico da Iris será reutilizado automaticamente no Lung Nodule. E01–E08 são antecedentes, AV-01/02, E10/E11/E14 são estudos posteriores concluídos na Iris, E09 adiado e E12/E13 dispensados. NC13 é consolidação tecnológica/editorial, não nova ciência. A convenção própria `LNG-E###` integra a arquitetura aprovada da matriz; nenhum experimento Lung Nodule foi cadastrado.
+Plano incremental, sem cronograma de datas ou releases prometidas. As versões e etapas futuras são propostas sujeitas a revisão científica. Não confundir tarefas de engenharia com experimentos de pesquisa. Nenhum ID histórico da Iris será reutilizado automaticamente no Lung Nodule. E01–E08, AV-01/02 e E10/E11/E14 são registros didáticos históricos da Iris, não antecedentes do mestrado; E09 adiado e E12/E13 dispensados no percurso didático. NC13 é consolidação tecnológica/editorial, não nova ciência. A convenção própria `LNG-E###` integra a arquitetura aprovada da matriz; nenhum experimento Lung Nodule foi cadastrado.
 
 Recursos oficiais: [GitHub](https://github.com/fmfelipemartins/lung-nodule-ga) | [Drive](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) | [Matriz](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit).
 
@@ -94,7 +96,7 @@ O fluxo prescrito na revisão 0.4 exigia aceite do escopo, autorização de publ
 | B7 — Segregação | Protocolo de split e manifesto | Grupos disjuntos, distribuição reportada e transformações ajustadas apenas onde permitido |
 | B8 — Consolidação | Testes, documentação, revisão e release candidata | Todos os testes aprovados no ambiente declarado; decisão explícita de release |
 
-Reaproveitar GEN-16 em B1, que consolida dependências, configuração e documentação versionáveis. Não duplicar a configuração ou contabilizar B1 concluído por clone/venv. O escopo pode ser reduzido ou repartido por PR. Não iniciar motor evolutivo nessa fase. Registrar limitações de proveniência e decisão explícita de prosseguir ou não. A [matriz de transferência proposta](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) vincula TR01–TR40 às etapas, sem alterar os critérios de aceite ou promover sua implementação. A proteção contra vazamento deve ser planejada antes da EDA que possa orientar modelagem, mesmo que o manifesto formal do split seja entregue em B7; esta é uma salvaguarda proposta, não mudança de numeração.
+Reaproveitar GEN-16 em B1, que consolida dependências, configuração e documentação versionáveis. Não duplicar a configuração ou contabilizar B1 concluído por clone/venv. O escopo pode ser reduzido ou repartido por PR. Não iniciar motor evolutivo nessa fase. Registrar limitações de proveniência e decisão explícita de prosseguir ou não. A [matriz de transferência histórica](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) registra a origem de decisões de engenharia TR01–TR40, sem função de fundamentação científica, sem alterar critérios de aceite ou promover implementação. A proteção contra vazamento deve ser planejada antes da EDA que possa orientar modelagem, mesmo que o manifesto formal do split seja entregue em B7; esta é uma salvaguarda proposta, não mudança de numeração.
 
 ## 4. Fases científicas posteriores (sem versão comprometida)
 
@@ -140,7 +142,7 @@ Total inicial 70 registros tabulares, anterior às reconciliações GEN-15/16. S
 - Registrar hipótese, objetivo, condição/controle, unidades experimental e inferencial, protocolo/revisão/hash, commit, dataset/hash/split, sementes, orçamento, métricas primárias, critérios de adoção, artefatos, resultados, incerteza, limites e decisão. Repetições subordinadas ao gerador não são evoluções independentes.
 - Ciclo: proposto → planejado → protocolo aprovado e congelado → em execução → executado → auditado → decisão registrada. Preservar bloqueios, adiamentos, cancelamentos, dispensas, tentativas malsucedidas; distinguir operação, auditoria, resultado e aprovação acadêmica.
 - Filtros, cabeçalhos congelados, validação de formato/unicidade, listas suspensas, vínculos por IDs, formatação condicional e painel calculado; proteção de fórmulas por aviso, não integridade referencial relacional. Não há sincronização automática com GitHub. Matriz organiza e referencia fontes canônicas.
-- A matriz Iris é histórica, somente leitura na ACL. Não transferir automaticamente resultados, hipóteses, operadores, métricas ou parâmetros.
+- A matriz Iris permanece exclusivamente didática e histórica, somente leitura na ACL. Não utilizar seus resultados, hipóteses, avaliações, operadores, métricas ou parâmetros como justificativa científica; escolhas próprias requerem fundamentação independente.
 
 ### 5.3. Evidência técnica e limites
 
@@ -155,13 +157,13 @@ Revisão 0.3 exigia aceite, publicação em branch/PR, merge autorizado, atualiz
 - Discussão no ChatGPT; decisão científica com origem; planejamento na matriz; branch/PR; testes locais e CI; evidências, revisão e atualização de registros. Merge, releases e divulgação exigem autorização pertinente.
 - Engenharia: preservar lógica e validar equivalência no mesmo ambiente. Ciência: nova condição e protocolo, sem alterações retrospectivas. Separar aprovação, congelamento, preflight, autorização de execução, resultado, auditoria e decisão.
 - Reprodutibilidade: dataset/hash, split, commits, ambiente, seeds, parâmetros, orçamento e artefatos; não misturar plataformas sem análise. Integridade não equivale a validade científica.
-- Antes de cada marco, consultar [decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md), [contexto](CONTEXTO_CIENTIFICO_DO_PROJETO.md), [índice](REFERENCIAS_OFICIAIS_DO_PROJETO.md), [matriz de transferência](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) e [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md).
+- Antes de cada marco, consultar [decisões](REGISTRO_DE_DECISOES_CIENTIFICAS.md), [contexto](CONTEXTO_CIENTIFICO_DO_PROJETO.md), [índice](REFERENCIAS_OFICIAIS_DO_PROJETO.md) e fontes próprias do Lung Nodule GA. A [matriz de transferência](../legado/MATRIZ_DE_TRANSFERENCIA_IRIS_LUNG_NODULE.md) e o [relatório ACL](../legado/RELATORIO_AUDITORIA_COMPLEMENTAR_IRIS.md) ficam restritos à rastreabilidade histórica e tecnológica.
 
 Esta revisão reconcilia os avanços tecnológicos de B1–B8 e a custódia de evidências, sem alterar DC006–DC015, P001–P010 ou os critérios científicos e de encerramento. Revisões científicas exigem justificativa e aprovação específica. Nenhum registro de experimento fictício deve representar a ACL ou as etapas de infraestrutura.
 
 ## 7. Auditoria complementar — encerrada
 
-A ACL é uma trilha documental entre Genesis e fundação de dados, não uma 17ª atividade Genesis. Seu próprio denominador é 24 subatividades, distinto de progresso científico. A cobertura científica encerra-se na v1.0.0; NC13 é referência tecnológica/editorial. A ACL não reexecuta ciência Iris e não valida portabilidade.
+A ACL é uma trilha documental entre Genesis e fundação de dados, não uma 17ª atividade Genesis. Seu próprio denominador é 24 subatividades, distinto de progresso científico. A cobertura histórica do percurso didático chega à v1.0.0; NC13 é referência tecnológica/editorial. A ACL não reexecuta estudos Iris e não valida portabilidade ou mérito científico no domínio pulmonar.
 
 | Etapa | Subatividades | Estado reconciliado na minuta 0.6 |
 |---|---:|---|

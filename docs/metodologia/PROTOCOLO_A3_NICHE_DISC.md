@@ -1,5 +1,7 @@
 # A3-NICHE-DISC-v0.1 — cobertura e discriminação complementar
 
+**Adendo de delimitação — 12/12/2026.** Conforme [DC016](../governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026), as referências históricas à Iris e aos identificadores TR documentam exclusivamente a origem de escolhas de engenharia, não fundamentação científica, validação metodológica ou evidência do mestrado. O corpo original deste documento é preservado como registro de sua data. Métodos e condições próprias do Lung Nodule GA requerem fundamentação independente na literatura pertinente e evidências do domínio. Nenhum parâmetro, protocolo, condição experimental, critério de aceite ou resultado é alterado por este adendo; não há autorização de reexecução, acesso ao holdout ou divulgação.
+
 Baseline PR #24 integrado: 927719211b407f59a11133f2ecea57bdcb226036. Protocolo artificial pré-especificado, sem dados reais. Transferência TR21/TR23/TR24: cobertura e avaliação externa; não copiar parâmetros Iris.
 
 ## Intervenção isolada

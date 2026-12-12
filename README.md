@@ -1,5 +1,7 @@
 # Lung Nodule GA
 
+**Delimitação científica — 12/12/2026.** Conforme [DC016](docs/governanca/REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026), a pesquisa de mestrado tem como objeto o Lung Nodule GA. Os trabalhos com o dataset Iris são exclusivamente didáticos e formativos: não integram a fundamentação, os antecedentes científicos, os resultados, os baselines ou as contribuições do mestrado. O acervo histórico de aprendizagem e engenharia permanece segregado. Métodos comuns exigem fundamentação independente na literatura pertinente e evidências próprias do Lung Nodule GA.
+
 Projeto de pesquisa de mestrado em Ciência da Computação — PPGCC/IFCE. Autor: Felipe Martins. Orientador: Prof. Dr. Saulo Anderson Freitas de Oliveira.
 
 ## Versão 0.3.0 — R-SEM9
@@ -116,7 +118,7 @@ São 1.494 casos distintos e 2.988 aprovações nas duas plataformas, não execu
 - `lung_nodule_ga/`: implementação da preparação de dados, motores e piloto.
 - `tests/`: verificações com fixtures artificiais.
 - `notebooks/`: demonstração artificial e edição de consulta de resultados reais agregados, com autorização específica de distribuição, limitada às duas edições agregadas especificamente ratificadas.
-- `docs/`: contratos, protocolos, decisões, evidências e legado.
+- `docs/`: contratos, protocolos, decisões e evidências do Lung Nodule GA; `docs/legado/` preserva exclusivamente o histórico didático e tecnológico da Iris, sem função de fonte científica do mestrado.
 - `.github/workflows/`: integração contínua.
 
 Dados brutos, processados, sintéticos derivados de dados reais, configurações privadas, notebooks reais originais e acervos protegidos não integram o escopo versionável nem a CI. As edições de consulta de agregados são exceções documentais restritas, sem acesso a dados individuais e sem ampliação automática de autorização. A política PP01–PP10 permanece aplicável; exclusão do Git não equivale a anonimização ou controle de acesso.

@@ -1,5 +1,7 @@
 # Referências e fontes de verdade — Lung Nodule GA
 
+**Delimitação científica — 12/12/2026.** Conforme [DC016](REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026), o acervo Iris está segregado exclusivamente para rastreabilidade histórica e tecnológica. Não integra as referências científicas admissíveis. O índice de literatura primária e as fontes próprias do Lung Nodule GA conservam seus papéis e limitações. As fotografias históricas, revisões e aceites anteriores permanecem como registros de suas datas; a interpretação científica do percurso Iris é superada pela DC016, sem alteração de protocolos ou resultados.
+
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
 **Revisão:** 06/12/2026 · 0.5 — reconciliação de evidências B8 e custódia; candidata  
@@ -38,15 +40,18 @@ SHA-256 verificado: `742f927821230fced1459ed19795ed38da093e9d8c921c58a8de606dcc3
 - `resultados-26-06-2024.pdf` (Saulo Oliveira): p. 2 e 4–7, estratégias de consenso; p. 9, configuração; p. 11, resultados de classificação; p. 12–13, limitações de classes minoritárias. A estratégia mais provável apresentou BA binária 0,85 com SMOTE e 0,80 sem SMOTE; quatro classes, BA 0,66 e 0,68. São números históricos, não reproduzidos. O relatório não confirma split agrupado por paciente.
 - `22-07-2024.pdf` (Saulo Oliveira): p. 2, média dos atributos e moda da malignidade; p. 5, dificuldades sem consenso; p. 9, cenário agregado CVAE com teste discriminativo 100% e insucesso reportado nos testes KS; p. 10–11, CEVAE; p. 13, próximos passos propostos. Não tratar todos os modelos como se tivessem obtido a mesma métrica ou protocolo. A orientação posterior (comunicação do pesquisador em 04/12/2026) é: “Quando tiver um nódulo com mais de uma anotação, considerar nódulos diferentes”. Prevalece na preparação do novo dataset; não altera os resultados de 2024.
 
-## 5. Projetos predecessores e legado
+## 5. Acervo histórico exclusivamente didático — fora da fundamentação científica
 
-- [Iris Generativa/NatGenAI](https://github.com/fmfelipemartins/iris-generativa-natgenai): marco histórico v2.5, investigação exploratória distinta; não fundir resultados.
-- [Iris GA Minimal](https://github.com/fmfelipemartins/iris-ga-minimal): [release v0.4.0](https://github.com/fmfelipemartins/iris-ga-minimal/releases/tag/v0.4.0) histórica e [commit de referência](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884), após PR #13. E01–E08 concluídos em seus escopos; E09 condicional. A formulação de 21/11/2026 foi adotada pelo pesquisador, pendente de validação acadêmica.
+- [Iris Generativa/NatGenAI](https://github.com/fmfelipemartins/iris-generativa-natgenai): marco histórico v2.5, exercício exclusivamente didático; não utilizar seus resultados no mestrado.
+- [Iris GA Minimal](https://github.com/fmfelipemartins/iris-ga-minimal): [release v0.4.0](https://github.com/fmfelipemartins/iris-ga-minimal/releases/tag/v0.4.0) histórica e [commit de referência](https://github.com/fmfelipemartins/iris-ga-minimal/commit/384821c0963eb5e5fd1fbb028d1ecfcca006b884), após PR #13. E01–E08 concluídos em seus escopos; E09 condicional. A formulação histórica de 21/11/2026 pertence ao percurso didático e não orienta a identidade científica do mestrado.
 - [README.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/README.md), [docs/problema_e_objetivos_pesquisa.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/problema_e_objetivos_pesquisa.md), [docs/arquitetura_v04.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/arquitetura_v04.md), [docs/avaliacao_discriminativa_v04.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/avaliacao_discriminativa_v04.md), [docs/linha_base_engenharia_v04.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/linha_base_engenharia_v04.md).
 - [docs/relatorio_auditoria_e05.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/relatorio_auditoria_e05.md), [docs/relatorio_auditoria_e06.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/relatorio_auditoria_e06.md), [docs/relatorio_auditoria_e07.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/relatorio_auditoria_e07.md), [docs/relatorio_auditoria_e08.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/relatorio_auditoria_e08.md), [docs/relatorio_regressao_historica_v04.md](https://github.com/fmfelipemartins/iris-ga-minimal/blob/384821c0963eb5e5fd1fbb028d1ecfcca006b884/docs/relatorio_regressao_historica_v04.md).
-- [Matriz experimental Iris v0.3](https://docs.google.com/spreadsheets/d/1G1vaUTJHm-T406Hp-w_qTzt_wdo4lRNZHUSa0FFbMbI/edit#gid=1467817284) — histórico, não matriz ativa da nova pesquisa.
+- [Matriz experimental Iris v0.3](https://docs.google.com/spreadsheets/d/1G1vaUTJHm-T406Hp-w_qTzt_wdo4lRNZHUSa0FFbMbI/edit#gid=1467817284) — acervo exclusivamente didático, não matriz ativa nem fonte de evidência científica.
+- Os cinco arquivos em `docs/legado/` preservam a trajetória didática e a rastreabilidade histórica de engenharia. Não constituem fontes científicas do mestrado.
+
+### 5.1. Referência arquitetural independente
+
 - [Exemplo cclw-mlm](https://github.com/sauloafoliveira/cclw-mlm), indicado pelo orientador como organização arquitetural, não validação de equivalência de métodos.
-- Os quatro arquivos em `docs/legado/` consolidam a transferência. Fontes primárias prevalecem sobre resumos.
 
 ## 6. Fundamentação científica prioritária
 
@@ -60,7 +65,7 @@ SHA-256 verificado: `742f927821230fced1459ed19795ed38da093e9d8c921c58a8de606dcc3
 | Darrell Whitley (1994), *A Genetic Algorithm Tutorial* | PDF anexado | Fundamentos de AG e dinâmica evolutiva |
 | Melián, Moreno Pérez e Moreno Vega (2003), *Metaheuristics: A Global View* | PDF anexado | Conceituação e taxonomia |
 
-Referências históricas adicionais do índice Iris: Holland (1975), Goldberg (1989) e demais obras podem integrar a bibliografia após consulta à edição apropriada. Não afirmar que PDFs não listados estão anexados. NatGenAI e NSGA-II ficam como links; não duplicar em PDF sem necessidade. O índice não substitui leitura integral das fontes para citações acadêmicas.
+Obras primárias adicionais, como Holland (1975) e Goldberg (1989), podem integrar a bibliografia por pertinência própria, após consulta à edição apropriada, sem recorrer ao acervo didático como fonte científica. Não afirmar que PDFs não listados estão anexados. NatGenAI e NSGA-II ficam como links; não duplicar em PDF sem necessidade. O índice não substitui leitura integral das fontes para citações acadêmicas.
 
 ## 7. Documentação técnica e metodologia
 

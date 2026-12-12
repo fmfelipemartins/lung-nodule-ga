@@ -1,5 +1,7 @@
 # Contexto científico — Lung Nodule GA
 
+**Delimitação científica — 12/12/2026.** A [DC016](REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026) estabelece que Iris Generativa/NatGenAI e Iris GA Minimal foram exclusivamente didáticos e não são antecedentes ou fontes científicas do mestrado. A formulação candidata abaixo permanece sujeita a fundamentação independente e avaliação acadêmica. As fotografias históricas, revisões e aceites anteriores permanecem como registros de suas datas; a interpretação científica do percurso Iris é superada pela DC016, sem alteração de protocolos ou resultados.
+
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
 **Revisão candidata:** 0.8 · 06/12/2026 — referência operacional A+C **[MINUTA — não vigente]**
@@ -7,7 +9,7 @@
 
 ## 1. Identidade e situação inicial
 
-Projeto principal da pesquisa de mestrado no PPGCC/IFCE, sob orientação do Prof. Dr. Saulo Anderson Freitas de Oliveira. Em 04/12/2026 o pesquisador definiu a base `lung_nodule_image_metadata.csv` como objeto de estudo de agora em diante. Iris Generativa/NatGenAI e Iris GA Minimal permanecem antecedentes exploratórios e de prototipação. Não existe resultado experimental Lung Nodule GA validado nesta data. A fundação tecnológica B1–B8 está implementada preliminarmente; B1–B3 encerradas, B4–B8 formalmente abertas. G-RA-01–07 encerrada; B2.3 realizou validação protegida, reaproveitada em B3.6. Após B2/B3, houve execução protegida exploratória e auditoria CF05 aceita com ressalvas, sem encerramento de B4–B8. Esta revisão documental não executa nova validação real. F1–F7 não iniciadas.
+Projeto principal da pesquisa de mestrado no PPGCC/IFCE, sob orientação do Prof. Dr. Saulo Anderson Freitas de Oliveira. Em 04/12/2026 o pesquisador definiu a base `lung_nodule_image_metadata.csv` como objeto de estudo de agora em diante. Iris Generativa/NatGenAI e Iris GA Minimal permanecem apenas como histórico didático e tecnológico, fora do escopo científico. Não existe resultado experimental Lung Nodule GA validado nesta data. A fundação tecnológica B1–B8 está implementada preliminarmente; B1–B3 encerradas, B4–B8 formalmente abertas. G-RA-01–07 encerrada; B2.3 realizou validação protegida, reaproveitada em B3.6. Após B2/B3, houve execução protegida exploratória e auditoria CF05 aceita com ressalvas, sem encerramento de B4–B8. Esta revisão documental não executa nova validação real. F1–F7 não iniciadas.
 
 Infraestrutura: [GitHub](https://github.com/fmfelipemartins/lung-nodule-ga), [pasta Drive](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun), [matriz experimental](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit). O pesquisador informou criação do projeto ChatGPT e anexação de oito arquivos (CSV, dois relatórios de 2024 e cinco textos clássicos); a captura de tela confirma a lista. O GitHub é canônico para código e documentos; a matriz é canônica para acompanhamento, vinculando evidências. Ver [referências oficiais](REFERENCIAS_OFICIAIS_DO_PROJETO.md).
 
@@ -59,11 +61,11 @@ Preservar cinco classes na versão bruta/expandida; eventual representação bin
 
 A representação geométrica, semântica ou mista permanece uma alternativa a deliberar. Investigar, como hipóteses e não decisões, transformação de escalas, fidelidade conjunta, operadores por tipo e novidade em suporte discreto. A caracterização empírica específica do treino fica em custódia local até aprovação de divulgação; esta minuta não incorpora seus valores ou conclusões quantitativas. A avaliação é por anotação, sem pressupor independência por paciente ou nódulo.
 
-## 4. Formulação de pesquisa — proposta herdada, não aprovada nesta etapa
+## 4. Formulação de pesquisa — candidata à revisão científica independente
 
 **Problema candidato:** como desenvolver e avaliar um método evolutivo para geração de metadados tabulares sintéticos de nódulos pulmonares, tornando populações sintéticas difíceis de distinguir de observações reais sob avaliação independente, preservando fidelidade estatística, novidade e plausibilidade diante de atributos heterogêneos e dependência entre anotações?
 
-**Objetivo geral candidato:** desenvolver, aperfeiçoar e avaliar experimentalmente um método evolutivo multiobjetivo para geração tabular sintética no domínio Lung Nodule, visando indistinguibilidade operacional demonstrável, preservando fidelidade, novidade e plausibilidade. A formulação de 21/11 da Iris orienta esta proposta; falta validação acadêmica específica.
+**Objetivo geral candidato:** desenvolver, aperfeiçoar e avaliar experimentalmente um método evolutivo multiobjetivo para geração tabular sintética no domínio Lung Nodule, visando indistinguibilidade operacional demonstrável, preservando fidelidade, novidade e plausibilidade. Esta formulação candidata requer fundamentação independente na literatura pertinente, nas propriedades do domínio pulmonar e nas evidências próprias do projeto, além de validação acadêmica.
 
 | Objetivo específico candidato | Evidência esperada |
 |---|---|
@@ -73,19 +75,19 @@ A representação geométrica, semântica ou mista permanece uma alternativa a d
 | OE-L4 — Avaliar e aperfeiçoar | Comparações controladas de variantes e baselines |
 | OE-L5 — Avaliar qualidade e robustez | Populações completas, avaliadores independentes, incerteza e limites |
 
-Os códigos OE-L são rótulos provisórios desta minuta, não substituem OE1–OE7 históricos. Hipóteses, métricas primárias e tamanho amostral precisam ser pré-especificados para cada estudo. Não existe expectativa obrigatória de superioridade evolutiva.
+Os códigos OE-L são rótulos provisórios desta minuta do Lung Nodule GA; não são objetivos definitivamente aprovados. Hipóteses, métricas primárias e tamanho amostral precisam ser pré-especificados para cada estudo. Não existe expectativa obrigatória de superioridade evolutiva.
 
 ## 5. Antecedentes científicos relevantes
 
-Os relatórios de 26/06/2024 e 22/07/2024 estudaram consenso, classificação, SMOTE, CVAE e CEVAE. O primeiro reportou melhor BA com anotação mais provável em determinados cenários; o segundo reportou dificuldades de fidelidade e discriminação (p. 9: 100% do discriminador no cenário agregado). São antecedentes úteis, não comparações equivalentes à representação expandida. O legado Iris mostra trade-offs entre novidade e fidelidade e vantagem de GMM em energia 4D no protocolo E08. Ver arquivos de legado e fontes originais.
+Os relatórios de 26/06/2024 e 22/07/2024 estudaram consenso, classificação, SMOTE, CVAE e CEVAE. O primeiro reportou melhor BA com anotação mais provável em determinados cenários; o segundo reportou dificuldades de fidelidade e discriminação (p. 9: 100% do discriminador no cenário agregado). São antecedentes úteis, não comparações equivalentes à representação expandida. Consultar as fontes originais pertinentes ao domínio e explicitar as limitações; o acervo didático Iris não constitui evidência científica.
 
 ## 6. Metodologia candidata e salvaguardas
 
 - Arquivo bruto imutável, parsing seguro, expansão alinhada, registro de origem, curadoria documentada; verificar extração e condições de uso.
 - Definir representação: geométrica (3 medidas), semântica (8 atributos preditores), ou mista (11) sem centroide; uso da malignidade como alvo, condicionante ou variável gerada fica aberto.
 - Propor split agrupado por paciente, com controle da distribuição das classes, treino/validação para escolha do método e holdout final reservado. Estatísticas ajustadas apenas nos conjuntos autorizados. A EDA global já realizada deve ser declarada; não usar o futuro holdout em ajuste adaptativo. Se viável, avaliar em dados externos realmente independentes.
-- Portar núcleo de AG/NSGA-II apenas após definição de contratos de dados; distinguir tipos e restrições. Considerar distâncias e operadores específicos e baselines apropriados. Não importar hiperparâmetros da Iris.
-- Avaliar fidelidade marginal/conjunta, novidade e plausibilidade; BA, ROC-AUC e incerteza no teste real × sintético; utilidade downstream e privacidade apenas se estudadas separadamente. Discriminador não integra fitness por padrão herdado; eventual mudança requer protocolo explícito.
+- Desenvolver e avaliar o núcleo de AG/NSGA-II conforme contratos de dados; distinguir tipos e restrições. Considerar distâncias e operadores específicos e baselines apropriados, com justificativa própria e sem importar parâmetros didáticos.
+- Avaliar fidelidade marginal/conjunta, novidade e plausibilidade; BA, ROC-AUC e incerteza no teste real × sintético; utilidade downstream e privacidade apenas se estudadas separadamente. Avaliação discriminativa pós-geração, sem integração automática ao fitness, conforme deliberação própria DC014; eventual mudança requer justificativa e protocolo explícito.
 
 ## 7. Próximo marco e pendências
 

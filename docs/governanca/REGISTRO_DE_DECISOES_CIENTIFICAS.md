@@ -1,5 +1,7 @@
 # Registro de decisões científicas e operacionais
 
+**Adendo de delimitação científica — 12/12/2026.** A [DC016](REGISTRO_DE_DECISOES_CIENTIFICAS.md#dc016--delimitação-científica-do-mestrado-12122026) é decisão expressa do pesquisador; sua integração documental não implica validação pelo orientador. Os cabeçalhos de revisões anteriores e as tabelas históricas permanecem preservados. A decisão supera a interpretação científica da Iris em DC001/DC003 e nas justificativas históricas de DC010/DC014, sem revogar as escolhas próprias do domínio pulmonar.
+
 **Projeto:** Lung Nodule GA — PPGCC/IFCE  
 **Orientação:** Prof. Dr. Saulo Anderson Freitas de Oliveira  
 **Revisão candidata:** 0.6 · 06/12/2026 — P002 deliberada e P010 dispensada internamente **[MINUTA — não vigente]**
@@ -18,6 +20,7 @@ Registro vivo canônico proposto para o GitHub. IDs estáveis; incluir data, ori
 | DC003 | 04/12/2026, pesquisador | Repositório e projeto ChatGPT independentes `lung-nodule-ga` | Preservação dos projetos Iris. Repositório privado main e captura da lista de anexos; ambiente local ainda não validado. |
 | DC004 | 04/12/2026, pesquisador | Pasta Drive e matriz de experimentos integram configuração base | [Pasta](https://drive.google.com/drive/folders/1Swbyr6A10-B50b641zj7eRZBNKTmAgun) e [matriz](https://docs.google.com/spreadsheets/d/1511HRhUUEToCI4SlZRKPrtSzz7qdobdM9W8Ma5DEHpo/edit); acesso e pertencimento verificados. |
 | DC005 | 04/12/2026, pesquisador | Referenciar NatGenAI e NSGA-II por links, não exigir PDFs | Índice mestre com versão e DOI. Orientação organizacional; obter originais legítimos para leitura. |
+| DC016 | 12/12/2026, pesquisador; definida | Exclusão integral do percurso didático com a Iris do escopo científico do mestrado | Ver [delimitação, efeitos e limites](#dc016--delimitação-científica-do-mestrado-12122026); validação acadêmica das formulações do Lung Nodule GA permanece distinta. |
 
 ## 3. Propostas e deliberações (histórico preservado)
 
@@ -203,3 +206,15 @@ A [release v0.3.0](https://github.com/fmfelipemartins/lung-nodule-ga/releases/ta
 ## Ratificação específica — edição agregada real integral R-SEM9 (10/12/2026)
 
 O pesquisador ratificou expressamente a distribuição pública da edição agregada auditada do notebook real integral R-SEM9 e autorizou criação de branch dedicada e Pull Request, preservando as tags, a implementação científica e os demais artefatos protegidos. A autorização precedeu o push do [commit 6a6a215](https://github.com/fmfelipemartins/lung-nodule-ga/commit/6a6a215a9ca59a41c3000f4f3ca7b5bac1003e6e), após revisão humana 9/9 e auditoria do recibo local 16/16 reportadas pelo pesquisador. Não autoriza merge automaticamente. Ver [edição agregada R-SEM9](../../notebooks/Lung_Nodule_GA_Demo_SEM9_Real_Agregados.ipynb) e [registro 09B](REGISTRO_CONSOLIDACAO_SEM9_09B.md). A ratificação é específica à edição agregada auditada, observadas as condições de uso e exigências institucionais aplicáveis; não constitui certificação independente de conformidade, anonimização ou validação clínica. PP01–PP10 e DC013 permanecem aplicáveis. CSV, derivados individuais, notebook original, relatórios privados, recibo local e comparação A/B permanecem protegidos. Nenhuma nova geração, alteração de fitness, protocolo, dependências, holdout ou tag.
+
+## DC016 — Delimitação científica do mestrado (12/12/2026)
+
+**Origem e estado:** decisão expressa do pesquisador em 12/12/2026, com formalização documental autorizada; definida no âmbito da condução da pesquisa. Não se atribui esta deliberação ao orientador. A integração do candidato depende de autorização própria; este registro não declara merge ou aprovação acadêmica.
+
+**Decisão:** todas as atividades desenvolvidas com o dataset Iris, incluindo os projetos Iris Generativa/NatGenAI e Iris GA Minimal, implementações, experimentos, avaliações, resultados, relatórios, matrizes e formulações, têm natureza exclusivamente didática e formativa. Não integram a investigação científica do mestrado. Não utilizar esses trabalhos como referências bibliográficas, trabalhos relacionados, antecedentes científicos ou experimentais, resultados preliminares, evidências de mérito ou validade metodológica, baselines, hipóteses confirmadas ou contribuições da qualificação, dissertação e publicações decorrentes.
+
+**Efeitos:** a pesquisa tem identidade própria no domínio Lung Nodule. A formulação, a pertinência de métodos e as escolhas metodológicas devem ser fundamentadas diretamente na literatura científica pertinente, nas propriedades dos dados e nas evidências próprias do Lung Nodule GA, observados seus escopos e limitações. Referências primárias estudadas também no percurso didático continuam candidatas por mérito próprio. Preservar aprendizagem e rastreabilidade de engenharia, sem transferir conclusões. Os cenários artificiais do próprio Lung Nodule GA não são excluídos por esta decisão; distinguir validação tecnológica, exploração e avaliação científica.
+
+**Reconciliação:** DC001 conserva a escolha do dataset pulmonar, mas sua caracterização histórica da Iris não tem vigência científica; DC003 conserva a independência dos projetos e o histórico didático. DC010, DC014 e DC015 mantêm as deliberações próprias do Lung Nodule GA, com fundamentação independente e avaliação acadêmica pendentes; esta decisão não aprova retrospectivamente problema, objetivos, hipóteses ou métodos. DC002 e demais decisões, PP01–PP10/DC013 e limites de P002/P010 permanecem preservados. O acervo em `docs/legado/` deixa de integrar o conjunto de fontes científicas admissíveis. Referências históricas a TR e ACL nos contratos documentam engenharia, não evidência científica.
+
+**Limites e próxima revisão:** nenhum protocolo, algoritmo, parâmetro, split, configuração, teste, notebook, resultado, dado, tag ou release é alterado; não há reexecução ou nova validação. Preservar resultados próprios, inclusive negativos e inconclusivos, sem presumir superioridade evolutiva, anonimização, validade clínica ou reserva historicamente intocada. A adequação acadêmica, a reconciliação administrativa e a fundamentação independente da identidade científica seguem intervenções próprias. Nenhuma ampliação de autorização de acesso, transferência ou divulgação decorre desta decisão.
